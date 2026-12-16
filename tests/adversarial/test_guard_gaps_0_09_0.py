@@ -104,17 +104,22 @@ def declare_binary(repo: Path, glob: str, rel: str, payload: bytes) -> None:
 
 
 def test_a_declared_onnx_file_passes_when_its_row_names_a_test(docs: Path) -> None:
-    declare_binary(docs, "models/planted/*.onnx", "models/planted/net.onnx", b"\x08\x07onnx\x00\xff\xfe")
+    # Keep the planted document outside the product's real ``models/**`` catalog row.
+    # The fixture starts from the current product catalog, so placing it under models/
+    # would make two rows claim one document and test the wrong invariant.
+    rel = "guard-fixtures/planted/net.onnx"
+    declare_binary(docs, "guard-fixtures/planted/*.onnx", rel, b"\x08\x07onnx\x00\xff\xfe")
     r = guard(docs, "check_documents.py")
-    assert r.returncode == 0 and "documents:" in r.stdout and "not JSON" in r.stdout and "models/planted/net.onnx" in r.stdout, r.stdout
+    assert r.returncode == 0 and "documents:" in r.stdout and "not JSON" in r.stdout and rel in r.stdout, r.stdout
 
 
 def test_a_declared_onnx_file_fails_when_its_row_names_no_test(docs: Path) -> None:
-    declare_binary(docs, "models/planted/*.onnx", "models/planted/net.onnx", b"\x08\x07onnx\x00\xff\xfe")
+    rel = "guard-fixtures/planted/net.onnx"
+    declare_binary(docs, "guard-fixtures/planted/*.onnx", rel, b"\x08\x07onnx\x00\xff\xfe")
     set_cell(docs, CATALOG, DOCUMENT_ROW, PRODUCER, "-")
     set_cell(docs, CATALOG, DOCUMENT_ROW, CONSUMER, "")
     r = guard(docs, "check_documents.py")
-    assert r.returncode == 1 and "models/planted/net.onnx" in r.stdout and DOCUMENT_ROW in r.stdout and "producer test" in r.stdout, r.stdout
+    assert r.returncode == 1 and rel in r.stdout and DOCUMENT_ROW in r.stdout and "producer test" in r.stdout, r.stdout
 
 
 def test_a_declared_csv_table_passes_with_a_test_and_fails_without_one(docs: Path) -> None:
