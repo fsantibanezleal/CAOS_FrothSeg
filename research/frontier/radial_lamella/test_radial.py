@@ -112,3 +112,11 @@ def test_radial_model_rejects_invalid_ray_count() -> None:
 
     with pytest.raises(ValueError, match="multiple of four"):
         build_model(base_channels=8, n_rays=10)
+
+
+def test_adversarial_invalid_ray_count_is_refused() -> None:
+    test_radial_model_rejects_invalid_ray_count()
+
+
+def test_adversarial_exact_oracle_keeps_instances_distinct() -> None:
+    test_oracle_radial_target_decodes_two_nonoverlapping_instances()
