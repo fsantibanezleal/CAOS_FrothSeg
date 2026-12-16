@@ -6,14 +6,9 @@
   "readiness_excludes": [
     "readiness"
   ],
-  "stage_inputs": [
-    "data/examples/params.csv"
-  ],
+  "stage_inputs": [],
   "stage_engine_versions": {},
-  "readiness_exceptions": {
-    "params-record": "partial",
-    "api": "missing"
-  },
+  "readiness_exceptions": {},
   "readiness_check": "scripts/check_readiness.py",
   "primary_environment": ".venv-pipeline",
   "generation_environments": [

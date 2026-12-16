@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import hashlib
 import json
 import platform
 import time
@@ -13,6 +12,7 @@ import numpy as np
 from PIL import Image
 
 from ..learning.data_cache import load_cache, select_split
+from ..model_artifacts import archive_xz
 from ..registry import list_cases
 from ..science.froth_gen import generate
 from ..science.segment import (
@@ -269,15 +269,15 @@ def train(
             "peak_allocated_mib": round(torch.cuda.max_memory_allocated() / 1024**2, 1),
         },
         "duration_seconds": round(time.perf_counter() - started, 3),
-        "inference_weights": {
-            "path": str(best_path.relative_to(output)).replace("\\", "/"),
-            "bytes": best_path.stat().st_size,
-            "sha256": hashlib.sha256(best_path.read_bytes()).hexdigest(),
-        },
+        "inference_weights": {},
         "evaluation": evaluation,
         "canonical_diagnostic": {
             key: canonical[key] for key in ("mean_ap", "mean_ap50", "mean_pq")
         },
     }
+    archived = archive_xz(best_path)
+    archived["path"] = str((best_path.parent / archived["path"]).relative_to(output)).replace("\\", "/")
+    run_manifest["inference_weights"] = archived
+    best_path.unlink()
     (output / "run.json").write_text(json.dumps(run_manifest, indent=2), encoding="utf-8")
     return run_manifest

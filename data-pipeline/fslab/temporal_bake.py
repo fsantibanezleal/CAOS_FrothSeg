@@ -30,6 +30,7 @@ from pathlib import Path
 import numpy as np
 
 from .model_registry import METHODS
+from .model_artifacts import resolve_inference_weights
 from .science.froth_gen import CASES, generate_sequence
 from .science.segment import METHODS as CLASSICAL_METHODS
 from .showcase import encode_label_runs, sha256
@@ -76,11 +77,7 @@ Predictor = Callable[[np.ndarray], np.ndarray]
 
 def _verify_checkpoint(model_dir: Path, manifest: dict) -> tuple[Path, str]:
     """Refuse to publish evidence from a checkpoint that is not the one recorded in run.json."""
-    weights_path = model_dir / manifest["inference_weights"]["path"]
-    digest = hashlib.sha256(weights_path.read_bytes()).hexdigest()
-    if digest != manifest["inference_weights"]["sha256"]:
-        raise ValueError(f"{model_dir}: checkpoint checksum mismatch")
-    return weights_path, digest
+    return resolve_inference_weights(model_dir, manifest)
 
 
 def _classical_predictor(slug: str) -> tuple[Predictor, str | None]:
@@ -267,8 +264,8 @@ def _yolo_predictor(model_dir: Path) -> tuple[Predictor, str]:
 
     from .learning.train_yolo_seg import _results_to_labels
 
-    weights_path = model_dir / "weights" / "best.pt"
-    digest = hashlib.sha256(weights_path.read_bytes()).hexdigest()
+    manifest = json.loads((model_dir / "run.json").read_text(encoding="utf-8"))
+    weights_path, digest = _verify_checkpoint(model_dir, manifest)
     model = YOLO(str(weights_path))
 
     def predict(image: np.ndarray) -> np.ndarray:
