@@ -8,7 +8,7 @@
 //   node scripts/check_story_mode.mjs            serves dist/ on a free loopback port
 //   node scripts/check_story_mode.mjs <origin>   checks a running build (a preview or a deployed origin)
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -34,7 +34,14 @@ try {
   let base = process.argv[2] ? process.argv[2].replace(/\/+$/, '') : null;
   if (!base) {
     const { servePages } = await import('@fasl-work/caos-app-shell/serve');
-    server = await servePages(join(here, '..', 'dist'), process.env.VITE_BASE || '/', 0);
+    const dist = join(here, '..', 'dist');
+    for (const route of [APP_ROUTE, ...declared]) {
+      assert.ok(
+        existsSync(join(dist, route.slice(1), 'index.html')),
+        `${route}: the release build materialises every shareable App and story route`,
+      );
+    }
+    server = await servePages(dist, process.env.VITE_BASE || '/', 0);
     base = server.url.replace(/\/+$/, '');
   }
   const basePath = new URL(base).pathname.replace(/\/+$/, '');
