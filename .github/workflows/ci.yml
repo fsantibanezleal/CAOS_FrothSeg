@@ -12,6 +12,12 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  # The release builds a browser-only application. Transformers.js includes the
+  # optional Node runtime, whose install hook downloads native/CUDA binaries that
+  # are neither imported nor executed by CI or Pages.
+  ONNXRUNTIME_NODE_INSTALL: skip
+
 defaults:
   run:
     shell: bash -eo pipefail {0}
