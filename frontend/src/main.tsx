@@ -42,6 +42,8 @@ function displayVersion(semver: string): string {
 
 const config: ShellConfig = {
   product: { name: 'FrothSeg', mark: <CircleDot size={18} aria-hidden="true" /> },
+  license: 'MIT',
+  visibility: 'public',
   routes: [
     { path: '/', en: 'App', es: 'App' },
     { path: '/introduction', en: 'Introduction', es: 'Introducción' },
