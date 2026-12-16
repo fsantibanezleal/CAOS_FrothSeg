@@ -41,7 +41,25 @@
     "evaluate": "data-pipeline/fslab/stages/benchmark.py",
     "export": "data-pipeline/fslab/stages/export.py"
   },
-  "manuscripts": [],
+  "manuscripts": [
+    {
+      "kind": "technical-report",
+      "concept_doi": "10.5281/zenodo.25303620",
+      "title": "FrothSeg: Reproducible Instance Segmentation and Temporal Evidence for Flotation Froth",
+      "version": "0.06.006",
+      "covers": []
+    },
+    {
+      "kind": "manuscript",
+      "concept_doi": "10.5281/zenodo.25303624",
+      "title": "LamellaStar and a Unified Evidence Protocol for Froth Instance Segmentation",
+      "version": "0.06.006",
+      "covers": [
+        "BS-1",
+        "NC-1"
+      ]
+    }
+  ],
   "showcase": {
     "story_routes": [
       "/story/context",
