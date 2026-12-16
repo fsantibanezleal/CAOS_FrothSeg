@@ -2,12 +2,25 @@ import { copyFile, mkdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const routes = [
+  'app',
   'introduction',
   'methodology',
   'implementation',
   'experiments',
   'benchmark',
 ];
+
+// Story steps are first-class, shareable product routes. Materialise the exact
+// declaration from product.json so a direct Pages request returns 200 instead
+// of relying on the 404 fallback to boot the client router.
+const product = JSON.parse(await readFile(join('..', 'product.json'), 'utf8'));
+const storyRoute = /^\/story\/[A-Za-z0-9][A-Za-z0-9._~-]*$/;
+for (const route of product.showcase?.story_routes ?? []) {
+  if (typeof route !== 'string' || !storyRoute.test(route)) {
+    throw new Error(`invalid showcase story route: ${JSON.stringify(route)}`);
+  }
+  routes.push(route.slice(1));
+}
 
 /* ADR-0070 makes a focus view shareable per scenario, so `/focus/<case>` has to answer 200
    rather than lean on the 404 fallback. The fallback does boot the SPA and the view renders,

@@ -8,7 +8,7 @@
     "members": [
       {
         "id": "c24-e120-s20260725",
-        "path": "E:/_Temp/n1-v3/c24-e120-s20260725",
+        "path": "external-role://temp/n1-v3/c24-e120-s20260725",
         "seed": 20260725,
         "epochs": 120,
         "base_channels": 24,
@@ -17,7 +17,7 @@
       },
       {
         "id": "c24-e120-s20260726",
-        "path": "E:/_Temp/n1-v3/c24-e120-s20260726",
+        "path": "external-role://temp/n1-v3/c24-e120-s20260726",
         "seed": 20260726,
         "epochs": 120,
         "base_channels": 24,
@@ -26,7 +26,7 @@
       },
       {
         "id": "c24-e120-s20260727",
-        "path": "E:/_Temp/n1-v3/c24-e120-s20260727",
+        "path": "external-role://temp/n1-v3/c24-e120-s20260727",
         "seed": 20260727,
         "epochs": 120,
         "base_channels": 24,
@@ -35,7 +35,7 @@
       }
     ],
     "dataset_cache_sha256": "55b1ddd92237eca931ac242a662e05e97562a9cf749cf71b8f4b96229ba4340e",
-    "cache_path": "D:/_Repos/_Web_Projects/CAOS_FrothSeg/data/cache/learned-v2-192.npz",
+    "cache_path": "repo://data/cache/learned-v2-192.npz",
     "operation": "decode instances independently in each of the eight D4 frames, invert the transform on the label maps, cluster instance centroids across views, keep clusters supported by at least k of 8, resolve masks by pixel-wise majority",
     "d4_views": [
       [
@@ -97,7 +97,7 @@
   "baseline": {
     "id": "ensemble-logitmean-e120-seeds-25-26-27",
     "validation_mean_ap": 0.524,
-    "source": "CAOS_MANAGE wip/frothseg/n1-study-v3-preregistration-2026-07-27.md; E:/_Temp/n1-v3/ensemble-logitmean-e120-seeds-25-26-27/run.json",
+    "source": "CAOS_MANAGE wip/frothseg/n1-study-v3-preregistration-2026-07-27.md; external-role://temp/n1-v3/ensemble-logitmean-e120-seeds-25-26-27/run.json",
     "in_session_recheck_validation_mean_ap": 0.524,
     "in_session_recheck_matches": true
   },

@@ -5,8 +5,7 @@ button in the header. It is the fast visual map of the complete repository and
 its bounded companion website. The chrome
 (button plus modal) comes from the shared shell; the product supplies only its diagrams and copy.
 
-Binding decision: [`conventions/architecture/0-archetype/ADR-0058-in-app-architecture-modal.md`](../../../conventions/architecture/0-archetype/ADR-0058-in-app-architecture-modal.md)
-(in CAOS_MANAGE).
+Binding decision: ADR-0058, implemented here through the shell configuration, the product-owned diagrams, and the verification procedure below. The repository remains self-contained and does not link to a private control checkout.
 
 ## How FrothSeg wires it
 
@@ -14,7 +13,7 @@ Binding decision: [`conventions/architecture/0-archetype/ADR-0058-in-app-archite
   bodies), passed to the `AppShell` config in `frontend/src/main.tsx`. The shell (`@fasl-work/caos-app-shell`,
   pinned `^0.2.0`) draws the info button and the `ArchitectureModal`; the button appears because the config is
   present.
-- **Diagrams**: five themed SVGs in `frontend/public/svg/tech/`. The first
+- **Diagrams**: five themed SVGs in `frontend/src/assets/architecture/`, imported as source so shell tokens remain active. The first
   three are FrothSeg-specific: the full repository, the offline/replay/bounded
   live lanes, and the leakage-safe data-to-release flow. The method ladder and
   data-contract diagrams complete the set. Every colour is a shell CSS-variable token

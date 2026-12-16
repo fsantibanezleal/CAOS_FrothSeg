@@ -23,7 +23,7 @@ Selection rule, also fixed in advance
 
 The previously measured field-averaged TTA lane was allowed to recalibrate its decode grid on
 the calibration split, and it did move (it selected `foreground_threshold` 0.5 where the no-TTA
-baseline selected 0.6; see `E:/_Temp/n1-v3/ensemble-logitmean-tta-d4-e120-seeds-25-26-27/run.json`).
+baseline selected 0.6; see the external n1-v3 marker-TTA run record).
 Marker-space consensus is given exactly the same freedom, and no more:
 
 - PRIMARY, the pre-registered decision configuration: the point of
@@ -43,15 +43,17 @@ so lowers peak separability. Tested here by comparing marker counts and merge/sp
 and without TTA at MATCHED decode thresholds, plus a direct smoothing measure (total variation
 and peak height) on the boundary and center channels.
 
-    python scripts/run_p4_marker_tta_consensus.py --member-root E:/_Temp/n1-v3
+    python scripts/run_p4_marker_tta_consensus.py --member-root <external-root>/n1-v3
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import platform
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -85,7 +87,7 @@ from fslab.science.segment import (  # noqa: E402
 #: Pre-registered baseline and bar. Both fixed in the proposal before any run here.
 #: 0.52400 is the published validation mean AP of `ensemble-logitmean-e120-seeds-25-26-27`
 #: (CAOS_MANAGE wip/frothseg/n1-study-v3-preregistration-2026-07-27.md, and
-#: E:/_Temp/n1-v3/ensemble-logitmean-e120-seeds-25-26-27/run.json evaluation.mean_ap).
+#: external n1-v3 ensemble run record evaluation.mean_ap).
 BASELINE_VALIDATION_MEAN_AP = 0.52400
 REQUIRED_MARGIN = 0.01
 
@@ -100,7 +102,7 @@ PUBLISHED_DECODE = {
 }
 
 #: The operating point the field-averaged D4 TTA lane selected for itself on calibration
-#: (E:/_Temp/n1-v3/ensemble-logitmean-tta-d4-e120-seeds-25-26-27/run.json `calibration`).
+#: (external n1-v3 marker-TTA run record `calibration`).
 FIELD_TTA_DECODE = {
     "foreground_threshold": 0.5,
     "boundary_threshold": 0.65,
@@ -201,7 +203,11 @@ def _mean(values: list) -> float | None:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--member-root", type=Path, default=Path("E:/_Temp/n1-v3"))
+    parser.add_argument(
+        "--member-root",
+        type=Path,
+        default=Path(os.environ.get("CAOS_TEMP_ROOT", tempfile.gettempdir())) / "n1-v3",
+    )
     parser.add_argument("--cache", type=Path, default=ROOT / "data/cache/learned-v2-192.npz")
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--batch-size", type=int, default=8)
@@ -504,7 +510,7 @@ def main() -> int:
             "validation_mean_ap": BASELINE_VALIDATION_MEAN_AP,
             "source": (
                 "CAOS_MANAGE wip/frothseg/n1-study-v3-preregistration-2026-07-27.md; "
-                "E:/_Temp/n1-v3/ensemble-logitmean-e120-seeds-25-26-27/run.json"
+                "external n1-v3 ensemble run record"
             ),
             "in_session_recheck_validation_mean_ap": no_tta["mean_ap"],
             "in_session_recheck_matches": abs(

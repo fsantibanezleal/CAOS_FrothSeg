@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-labelledby="title desc">
+  <title id="title">Shared evidence chain for froth measurement</title>
+  <desc id="desc">Four professional roles surround a central evidence chain connecting process question, camera, segmentation, metrics and acceptance.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7fafc"/><stop offset="1" stop-color="#eef1fb"/></linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="7" stdDeviation="10" flood-color="#192c49" flood-opacity=".15"/></filter>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#5b6f8e"/></marker>
+    <style>
+      .label{font:700 18px system-ui,sans-serif;fill:#1c304c}.small{font:500 14px system-ui,sans-serif;fill:#5b6f8e}.role{fill:#fff;stroke:#c7d1e0;stroke-width:2}.link{stroke:#7d8eaa;stroke-width:2;fill:none;stroke-dasharray:6 6}.chain{stroke:#5b6f8e;stroke-width:3;fill:none;marker-end:url(#arrow)}
+      @media(prefers-color-scheme:dark){#back{fill:#111823}.label{fill:#f1f5fb}.small{fill:#b9c5d8}.role{fill:#1a2433;stroke:#455571}.link{stroke:#71839f}.chain{stroke:#a4b3cc}}
+    </style>
+  </defs>
+  <rect id="back" width="960" height="560" rx="28" fill="url(#bg)"/>
+  <text class="label" x="48" y="54">One decision needs one traceable chain</text>
+  <g filter="url(#shadow)">
+    <rect class="role" x="54" y="98" width="224" height="90" rx="20"/><text class="label" x="78" y="132">Process metallurgists</text><text class="small" x="78" y="158">define the process question</text>
+    <rect class="role" x="682" y="98" width="224" height="90" rx="20"/><text class="label" x="706" y="132">Control engineers</text><text class="small" x="706" y="158">define the signal contract</text>
+    <rect class="role" x="54" y="398" width="224" height="90" rx="20"/><text class="label" x="78" y="432">Vision teams</text><text class="small" x="78" y="458">validate methods and data</text>
+    <rect class="role" x="682" y="398" width="224" height="90" rx="20"/><text class="label" x="706" y="432">Operations leaders</text><text class="small" x="706" y="458">accept evidence and risk</text>
+  </g>
+  <path class="link" d="M278 144C358 144 348 216 402 232M682 144C601 144 612 216 558 232M278 443C358 443 348 353 402 337M682 443C601 443 612 353 558 337"/>
+  <g transform="translate(310 205)" filter="url(#shadow)">
+    <rect width="340" height="168" rx="28" fill="#173c57"/>
+    <text x="24" y="34" font-family="system-ui,sans-serif" font-size="14" fill="#9cd9d2">EVIDENCE CHAIN</text>
+    <g transform="translate(22 58)">
+      <circle cx="18" cy="18" r="18" fill="#2ab7a9"/><text x="18" y="23" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#fff">1</text>
+      <path class="chain" d="M42 18H88"/><circle cx="112" cy="18" r="18" fill="#5d9fd3"/><text x="112" y="23" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#fff">2</text>
+      <path class="chain" d="M136 18H182"/><circle cx="206" cy="18" r="18" fill="#8d7dd1"/><text x="206" y="23" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#fff">3</text>
+      <path class="chain" d="M230 18H276"/><circle cx="294" cy="18" r="18" fill="#ef9e43"/><text x="294" y="23" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#fff">4</text>
+      <text x="18" y="62" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#d9e7ef">data</text><text x="112" y="62" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#d9e7ef">masks</text><text x="206" y="62" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#d9e7ef">metrics</text><text x="294" y="62" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#d9e7ef">decision</text>
+    </g>
+    <text x="170" y="145" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" fill="#b8d0dc">provenance · calibration · limits</text>
+  </g>
+</svg>

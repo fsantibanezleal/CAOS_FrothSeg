@@ -1,0 +1,13 @@
+{
+  "product": "FrothSeg",
+  "technical_report": "manuscripts/frothseg-technical-report",
+  "method_paper": "manuscripts/lamellastar-evidence",
+  "files": [
+    "manuscripts/frothseg-technical-report/coverage.json",
+    "manuscripts/frothseg-technical-report/main.tex",
+    "manuscripts/frothseg-technical-report/references.bib",
+    "manuscripts/lamellastar-evidence/coverage.json",
+    "manuscripts/lamellastar-evidence/main.tex",
+    "manuscripts/lamellastar-evidence/references.bib"
+  ]
+}

@@ -1,0 +1,415 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,tabularx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\docversion}{v0.06.006}
+\newcommand{\docdate}{16 December 2026}
+\newcommand{\versiondoi}{10.5281/zenodo.25303625}
+\newcommand{\conceptdoi}{10.5281/zenodo.25303624}
+\setlength{\parskip}{0.55em}
+\setlength{\parindent}{0pt}
+\title{LamellaStar and a Unified Evidence Protocol for Froth Instance Segmentation}
+\author{Faena Scientific Computing}
+\date{\docdate}
+\begin{document}
+\maketitle
+\begin{center}Version \docversion\quad Version DOI: \versiondoi\quad Concept DOI: \conceptdoi\end{center}
+\begin{abstract}Reliable froth instance segmentation requires both a boundary-sensitive model and an evidence protocol that prevents synthetic accuracy from being mistaken for plant validity. We present LamellaStar, a gated encoder-decoder predicting foreground, boundary, distance, centre, and offset fields, together with a unified still-and-temporal evaluation protocol. The controlled test comprises 64 held-out synthetic cases and fifteen engines; temporal evidence comprises five eight-frame sequences. A three-seed LamellaStar ensemble obtains mean AP 0.5186, compared with 0.5099 for fine-tuned Cellpose-SAM. The 0.0087 difference is smaller than an independently measured ensemble spread of 0.0118 and therefore is not evidence of superiority. Transfer to a fresh real microscopy split yields AP 0.0446, exposing substantial domain dependence. We report ablations, instance and boundary metrics, uncertainty, temporal identity measures, model provenance, and immutable replay artifacts. The resulting contribution is a falsifiable architecture and an auditable protocol, not a claim of plant readiness; calibrated real froth remains the required release gate.\end{abstract}
+\section{Introduction}
+\label{sec:paper-introduction}
+Figure~\ref{fig:paper-question} states the joint architecture-and-evidence question evaluated by the study.
+Bubble-size distributions and temporal surface behavior can support process observation only after ambiguous touching caps become traceable instances. This conversion is sensitive to illumination, glare, blur, loading, scale, and the absence of redistributable plant truth. A credible contribution must therefore join an executable model to evidence that preserves domain and task boundaries.
+
+A strong controlled score can coexist with severe transfer failure when the generator and target camera differ. Likewise, prompted propagation can show perfect identity continuity while relying on information unavailable to an unprompted detector. Architecture, dataset, initialization, and evaluation must be disclosed together.
+
+We study a multi-head seam-and-basin model and a protocol that connects still masks, morphometry, uncertainty, temporal identities, resources, and immutable artifacts. Both contributions are implemented in the same repository as data tools, training, inference, evaluation, export, and web replay. The study does not claim plant readiness.
+
+The ensemble reaches AP 0.5186 on 64 held-out synthetic cases, compared with 0.5099 for fine-tuned Cellpose-SAM. The 0.0087 margin is below measured ensemble spread of 0.0118, and adjacent-domain AP is 0.0446. These findings motivate real-froth calibration and reject an unsupported superiority conclusion.
+
+The research question is narrower than finding a universal winner. We ask whether complementary seam, basin, centre, and offset fields form a competitive controlled segmenter, and whether an evidence protocol can keep that result from being overstated. The first question is answered by paired held-out predictions, field diagnostics, and matched ablations. The second is answered by source, task, model, artifact, and domain boundaries that fail closed when information is absent. Both questions are necessary: an architecture without governed evidence is hard to trust, while a protocol without an executable method contributes no new segmentation mechanism.
+
+The paper makes two bounded contributions. LamellaStar is an inspectable multi-head model with deterministic object formation. The unified protocol connects still and temporal predictions, morphometry, uncertainty, resources, model identity, and immutable replay. Neither contribution includes plant validation. The decisive external experiment requires licensed calibrated flotation-froth images, independent annotations, operating-group splits, and preregistered thresholds. Publishing the current negative transfer result makes that missing work explicit rather than filling it with synthetic or adjacent data.
+Our design draws on morphology, dense prediction, instance and tracking evaluation, foundation segmentation, and froth vision \cite{otsu1979,vincent1991,meyer1994,soille2004,achanta2012,sadr1997,wang2003,wang2015,ronneberger2015,schmidt2018,stringer2021,pachitariu2025,kirillov2023,ravi2024,lin2014,kirillov2019,luiten2021,milan2016,aldrich2010,fu2019,aurenhammer1987,ljosa2012,vanderwalt2014,harris2020,virtanen2020,paszke2019,buslaev2020,dice1945,jaccard1912,villani2008}.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=18mm,box/.style={draw,rounded corners,minimum width=33mm,minimum height=10mm,align=center},>=Latex]
+\node[box] (a) {Touching caps}; \node[box,right=of a] (b) {Multi-field model}; \node[box,right=of b] (c) {Bounded evidence};
+\draw[->,thick] (a)--(b); \draw[->,thick] (b)--(c);
+\end{tikzpicture}
+\caption{The study asks whether complementary seam and basin fields improve controlled segmentation while an explicit evidence protocol prevents domain overstatement.}\label{fig:paper-question}
+\end{figure}
+\section{Related work}
+\label{sec:paper-related}
+Table~\ref{tab:paper-related} contrasts the object cues and characteristic risks that motivate complementary fields and a common evaluation contract.
+Image-based froth analysis has long used highlights, valleys, texture, and bubble-size distributions as process observations. Threshold and watershed constructions remain useful because their markers and flooding surfaces reveal concrete failure mechanisms. Their deterministic nature does not remove the need for governed data and calibrated interpretation.
+
+Dense encoder-decoders predict support, boundaries, distances, or markers, while star-convex and detector models construct object proposals directly. Generalist Cellpose and promptable segmentation broaden pretraining and task flexibility. Official runtimes and initialization protocols must be preserved for a valid comparison.
+
+Average precision measures one-to-one instance recovery over overlap thresholds, panoptic quality separates recognition and segmentation, and boundary F measures seam localization. Distribution distances and Sauter diameter address the population quantities motivating froth analysis. HOTA and IDF1 add association evidence but depend on task access and sequence length.
+
+Model cards and run provenance records are insufficient when masks, splits, metrics, compute, and web views are allowed to drift independently. Our protocol treats persisted artifacts as versioned producer-consumer boundaries. The approach complements rather than replaces authentic external validation.
+
+Classical froth analysis provides mechanistic baselines. Global thresholds test contrast, distance and immersion watersheds test geometry and relief, highlight markers test cap evidence, and valley morphology tests dark lamellae. Their value is not limited to rank: intermediate markers, reliefs, and graphs expose why an image condition fails. Learned field methods extend those cues with supervised representation, while proposal models encode object geometry and foundation models import broad pretraining. Comparing them requires preserving official decoders and task access.
+
+Evidence practice has a parallel literature in reproducible machine learning, model reporting, dataset documentation, and evaluation under distribution shift. The present protocol specializes those principles to a product that joins heavy offline computation with a static public surface. It emphasizes prediction-level artifact closure, cross-document invariants, and separation of prompted propagation from unprompted discovery. This focus is necessary because a polished replay can otherwise conceal stale, incomplete, or task-privileged evidence even when its individual files appear plausible.
+
+The protocol extends that practice to executable comparison rather than documentation alone.
+\begin{table}[ht]
+\centering\small
+\caption{Prior mechanism families provide complementary cues and failure modes that motivate multi-field prediction and a common evidence contract.}\label{tab:paper-related}
+\begin{tabular}{lll}\toprule Family & Object cue & Principal risk \\ \midrule
+threshold and watershed & intensity, markers, relief & merge or fragmentation \\
+dense prediction & support, boundary, distance & domain calibration \\
+proposal models & radial or detector masks & shape and scale \\
+prompted models & user or truth prompts & task privilege \\
+\bottomrule\end{tabular}
+\end{table}
+\section{Problem formulation}
+\label{sec:paper-problem}
+Figure~\ref{fig:paper-domains} separates controlled truth, adjacent transfer, and unresolved flotation-froth acceptance.
+A validated grayscale or color-derived frame is mapped to non-overlapping integer instance labels, with zero reserved for background. Training targets include foreground, boundary, distance, centre, and offset fields derived from exact instance truth. The target is unavailable for real uploads, so those outputs cannot carry accuracy measures.
+
+The desired model separates touching caps while preserving population geometry and avoiding unsupported fragments. Evaluation repeats one-to-one matching over overlap thresholds and retains boundary, panoptic, count, distribution, and resource measures. No one scalar defines acceptability across operating conditions.
+
+Framewise labels are associated into tracks after registration under declared initialization. Identity continuity and event records complement rather than replace framewise accuracy. Native prompt propagation remains a distinct task from discovering every instance without truth prompts.
+
+A controlled synthetic result is an internal-validity result under the generator distribution. Adjacent real microscopy is a transfer stress test, and calibrated real flotation froth is the external-validity gate. The domains cannot be pooled into one average.
+
+For a still image $X$, the primary output is an integer field $\hat Y$ whose positive labels denote mutually exclusive predicted instances. The target $Y$ is available only in labeled evaluation domains. A configuration $c$ includes preprocessing, model asset, task initialization, field thresholds, and decoder rules; changing $c$ changes the evaluated predictor. This definition prevents a web control or post hoc cleanup from modifying the method after test inspection.
+
+The objectives are multi-dimensional. Instance AP measures recognition across overlap thresholds, boundary F emphasizes seam placement, panoptic quality separates segmentation and recognition, and distribution distance measures the population induced by object geometry. Temporal association adds identity continuity and event behavior. Resource evidence constrains executability. No scalar is sufficient because a method can preserve foreground area while merging bubbles, preserve identity while propagating the wrong boundary, or improve AP at a cost incompatible with the intended setting.
+
+For real uploads, $Y$ is absent by definition. The system may compute a label population, descriptors, and quality flags, but it cannot estimate AP or certify that the population is correct. This state is distinct from an empty image and from a valid prediction containing zero objects. The distinction prevents interface convenience from manufacturing ground-truth-dependent evidence.
+\begin{equation}\hat Y=f_{\theta}(X,c),\qquad \mathcal{D}=\{(X_i,Y_i,g_i,d_i)\}_{i=1}^{n},\end{equation}
+\begin{equation}\operatorname{risk}_d(f)=\mathbb{E}_{(X,Y)\sim P_d}[\ell(f(X),Y)],\qquad d\in\{\mathrm{synthetic},\mathrm{adjacent},\mathrm{froth}\}.\end{equation}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=18mm,box/.style={draw,rounded corners,minimum width=33mm,minimum height=10mm,align=center},>=Latex]
+\node[box] (a) {Synthetic truth}; \node[box,right=of a] (b) {Adjacent microscopy}; \node[box,right=of b] (c) {Calibrated froth};
+\draw[->,thick] (a)--(b); \draw[->,thick] (b)--(c);
+\end{tikzpicture}
+\caption{Three evidence domains answer controlled performance, adjacent transfer, and plant acceptance questions without pooling unlike images into one headline score.}\label{fig:paper-domains}
+\end{figure}
+\section{Proposed model: LamellaStar}
+\label{sec:paper-lamellastar}
+Figure~\ref{fig:paper-model} summarizes the gated encoder, five supervised fields, and deterministic watershed assignment.
+LamellaStar separates representation from assignment. A gated encoder-decoder predicts foreground support $P_f$, lamella probability $P_b$, normalized interior distance $D$, centre probability $P_c$, and a two-dimensional offset field $O$. These fields express complementary claims about the same image: where a bubble may exist, where two supports should not join, how far a pixel lies from an exterior, where an instance anchor is likely, and which anchor a local pixel supports. Final object identifiers are produced by a deterministic decoder, so topology can be inspected independently from the network.
+
+The encoder supplies features at several spatial resolutions. Learned gates modulate skip features before fusion with deeper context, allowing a head that needs narrow seam location to retain shallow detail while a head that needs object context can emphasize coarser features. The gates are conditioned by the paired encoder and decoder representations and are trained jointly with the heads. They are not interpreted as causal explanations; their role is tested through matched ablation against ungated fusion with comparable channel and optimization budgets.
+
+Training targets are derived from exact instance labels only after leakage-safe group assignment. Foreground is the union of valid instances. Boundary targets identify contact and exterior structure under a fixed width convention. Distance is normalized within each instance, centre targets occupy protected interior neighborhoods, and offsets point from foreground pixels toward the instance centre used by the target construction. Augmentation transforms image and all targets consistently; label interpolation is forbidden. Empty and single-instance fixtures verify target behavior at topology extremes.
+
+The objective balances dense and sparse evidence. Foreground and boundary terms use class-aware segmentation losses, distance uses a robust regression term, centre supervision counters the extreme sparsity of object anchors, and offsets are evaluated only on valid support. Loss normalization prevents the foreground head from dominating because it contains more pixels. Per-head validation traces are stored with the selected checkpoint, making it possible to detect a lower total loss that hides a deteriorating seam or centre head.
+
+Calibration freezes support and seam thresholds, centre confidence, marker separation, offset-consensus strength, minimum area, and conflict resolution before the untouched test is read. Support pixels satisfying the calibrated foreground rule define admissible extent. Centre peaks and offset votes form marker candidates; disagreement can suppress an unsupported peak but cannot introduce a marker outside support. Boundary evidence modifies the distance relief so likely lamellae resist flooding. Watershed then assigns support to markers, followed by deterministic fragment and overlap handling.
+
+The decoder retains every intermediate needed for error attribution. A missed object can originate in foreground support, centre confidence, offset disagreement, or size cleanup. A merge can originate in absent seam response, a single marker, or watershed relief; a split can originate in duplicated centres, internal boundary response, or distance lobes. Validation-only counterfactuals substitute one truth-derived field at a time to estimate which stage limits the system. These counterfactuals diagnose the model but never form the reported test prediction.
+
+Three independently seeded models are trained under the same split, augmentation policy, checkpoint rule, and calibration procedure. Ensemble members preserve separate checkpoints and field outputs. The declared ensemble aggregates compatible evidence before final decoding and reports the resource cost of all members; it is not described as a single-model deployment. Disjoint ensemble constructions provide the empirical spread of 0.0118 used to interpret the 0.0087 margin over Cellpose-SAM. Because the observed difference is smaller than that variation scale, the model is reported as competitive rather than superior.
+
+The adjacent-domain experiment tests whether the executable learned mechanism survives a genuine appearance shift. LamellaStar obtains AP 0.0446 on fresh real microscopy while its synthetic reserve remains within 0.0041 of the expected controlled result. The reserve check reduces the plausibility of a broken checkpoint, but it does not identify which optical or semantic difference causes transfer failure. Microscopy is not flotation froth, and the result supplies neither plant calibration nor a process claim.
+
+Deployment boundaries follow from these findings. Native checkpoints, inference exports, and ensemble manifests are distinct release assets linked by digest. Export parity compares fields and final labels because small numeric deviations can change watershed topology. Canonical test inference is executed offline. A browser may replay promoted fields and masks or run a separately validated light engine on an upload, but it cannot present that output as LamellaStar evidence unless the same checkpoint, decoder, and parity obligations are satisfied.
+
+The proposed architecture is therefore falsifiable at several levels: a head may fail its target, gates may add no value under ablation, calibration may be unstable, decoding may discard useful evidence, or domain transfer may collapse. The current evidence already establishes the final failure mode. Future work must address authorized real-source calibration and operating variation before another synthetic point improvement can support a stronger scientific conclusion.
+
+Computational analysis treats the model as a composition rather than one opaque latency. Encoder and gated-decoder inference, five head projections, marker formation, field fusion, watershed assignment, and ensemble aggregation are timed where the runtime permits. Peak device and host memory are recorded with input shape and precision. This decomposition matters because a field head may add modest arithmetic while ensemble replication changes cost multiplicatively. It also supports bounded deployment decisions: a single member, compressed export, and full ensemble are distinct executables and cannot inherit one another's scientific result. Optimization for latency is admissible only after parity and recalibration, and any topology change creates a new evaluated configuration.
+
+Model selection retains failure examples across the declared condition grid. A checkpoint is not preferred merely because its global mean improves if it introduces systematic small-object loss, seam displacement, or unstable markers in a named regime. This condition-aware rule keeps architecture development connected to population measurement and makes future authentic calibration comparable.
+
+The model evidence also preserves the relationship among a training run, its selected checkpoint, the calibrated decoder, and every exported representation. A checkpoint cannot borrow thresholds from another seed or an export from another epoch. This closure prevents accidental assembly of a result that no executable run actually produced and ensures that field diagnostics correspond to the same object whose instances were scored.
+The contribution begins from the observation that touching caps require complementary evidence about support, seams, centres, and local geometry. The proposed construction converts that evidence into explicit fields and a deterministic instance decoder, allowing every intermediate to be inspected. Its scope is restricted to the declared data domains and task definitions.
+
+Foreground probability describes valid cap support, boundary probability describes lamellae, distance estimates interior depth, centre evidence anchors objects, and offsets point pixels toward candidate centres. Shared features are gated so that shallow texture and deeper context can contribute without forcing every head to use the same resolution. Each head has an explicit loss and retained calibration evidence.
+\begin{equation}Z=E_{\theta}(X),\qquad (P_f,P_b,D,P_c,O)=H_{\theta}(Z).\end{equation}
+Training uses leakage-safe groups, independently seeded runs, checkpointed optimizer state, and validation-only selection. Loss normalization prevents a high-cardinality pixel term from silently overwhelming sparse centre and boundary targets. The untouched test is read only after architecture and decoding choices are frozen.
+
+Calibrated fields form foreground support, candidate markers, separation relief, and offset consensus before watershed assignment. Small unsupported fragments and overlap conflicts are resolved by deterministic rules whose thresholds are stored with the checkpoint. The browser never substitutes a reduced approximation for this offline decoder.
+\begin{equation}\mathcal{L}=\lambda_f\mathcal{L}_f+\lambda_b\mathcal{L}_b+\lambda_d\mathcal{L}_d+\lambda_c\mathcal{L}_c+\lambda_o\mathcal{L}_o.\end{equation}
+\begin{equation}S=\mathbf{1}[P_f>\tau_f]\cap\mathbf{1}[P_b<\tau_b],\qquad M=\operatorname{NMS}(P_c+\kappa C_O).\end{equation}
+The three-seed ensemble obtains mean AP 0.5186, while the fine-tuned Cellpose-SAM reference obtains 0.5099; the 0.0087 difference is smaller than measured spread of 0.0118. All point estimates are computed from the same 64 held-out cases and exact synthetic truth, with one-to-one matching repeated over ten overlap thresholds. A point lead smaller than measured variation is reported as indistinguishable at that spread.
+
+On a fresh real microscopy split the model obtains AP 0.0446, while a synthetic reserve replicates within 0.0041 of its expected result. A synthetic reserve check accompanies the authentic adjacent-domain split to distinguish a broken checkpoint from domain mismatch. Adjacent microscopy remains adjacent microscopy and supplies no flotation-froth accuracy claim.
+\begin{equation}\hat Y=\operatorname{Watershed}(-\tilde D,M,S).\end{equation}
+The same label contract feeds framewise association, identity metrics, event analysis, and sequence replay. Native prompted propagation is retained as a separate initialized task so privileged first-frame information cannot distort unprompted comparison. Short registered sequences do not establish long-horizon plant tracking.
+
+Independent seeds, disjoint ensembles, condition-level summaries, and grouped bootstrap resampling characterize several sources of variation. The measured spread is interpreted beside the observed margin rather than hidden after a rank table. These estimates remain conditional on the controlled case generator.
+\begin{equation}\mathrm{AP}=\frac1{10}\sum_{t=0.50}^{0.95}\frac{\mathrm{TP}_t}{\mathrm{TP}_t+\mathrm{FP}_t+\mathrm{FN}_t}.\end{equation}
+Each field, gate, decoder term, and calibration choice is removed or replaced under the same split and budget. Ablations are judged by overlap, boundary quality, count, distribution, resource use, and failure condition rather than AP alone. An improvement that uses test information or changes the task is inadmissible.
+
+Predictions, metrics, resources, configuration, environment, code identity, and model hashes are joined in a run provenance record. Promotion requires every case cell and every referenced binary to be present and digest-consistent. A missing row is not averaged away and a stale artifact cannot be repaired online.
+\begin{equation}\Delta=0.5186-0.5099=0.0087<0.0118=s_{\mathrm{ensemble}}.\end{equation}
+The scientific value lies in a mechanism that can be falsified and a protocol that makes domain boundaries visible. Competitive synthetic performance motivates authentic calibration, while poor adjacent transfer warns against architecture-only optimism. The release conclusion remains negative until licensed calibrated real froth satisfies preregistered thresholds.
+
+Because data preparation, training, inference, evaluation, and export share stable contracts, another team can apply the same implementation to an authorized source. The companion application then replays promoted evidence and supports bounded inspection without owning scientific computation. Reuse requires preserving source rights, scale calibration, split grouping, and task disclosures.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=18mm,box/.style={draw,rounded corners,minimum width=33mm,minimum height=10mm,align=center},>=Latex]
+\node[box] (a) {Gated encoder}; \node[box,right=of a] (b) {Five prediction heads}; \node[box,right=of b] (c) {Watershed instances};
+\draw[->,thick] (a)--(b); \draw[->,thick] (b)--(c);
+\end{tikzpicture}
+\caption{LamellaStar shares gated encoder features across five supervised heads and uses calibrated deterministic decoding to form auditable instances.}\label{fig:paper-model}
+\end{figure}
+\section{Unified evidence protocol}
+\label{sec:paper-evidence-protocol}
+The unified protocol defines when a segmentation result becomes eligible evidence. It binds source identity, license and domain, latent grouping, split role, executable configuration, environment, model asset, prediction payload, metrics, resources, and replay artifact into one traceable record. A mask detached from any of these boundaries is an image output, not an admissible comparison cell. This rule applies equally to deterministic morphology, trained networks, official foundation runtimes, and prompt-conditioned propagation.
+
+Source admission precedes computation. Each source declares acquisition route, checksum, permitted use, domain label, image convention, available calibration, and annotation status. Related renderings or frames share a latent parent identifier so they cannot cross train, validation, and untouched test roles. The protocol refuses ambiguous rights, missing digests, and unsupported domain aliases. It never repairs a missing authentic source by generating a visually similar synthetic example under the same identity.
+
+Let $i$ index an admitted case, $m$ a registered engine, and $c$ its immutable configuration. A result cell is addressed by their joint identity and cannot be silently reused after any member changes. Completeness is defined against the Cartesian product declared for the release, not against the subset that happened to finish successfully.
+\begin{equation}
+\mathcal{E}_{\mathrm{still}}=\{(i,m,c):i\in\mathcal{I}_{\mathrm{test}},\;m\in\mathcal{M},\;c=C(m)\},
+\qquad |\mathcal{E}_{\mathrm{still}}|=64\times15=960.
+\end{equation}
+
+Training and calibration are distinct protocol stages. Training may read training data and validation summaries under the recorded optimization policy; calibration may choose thresholds and decoder settings from validation evidence; neither may inspect untouched test outcomes. A frozen configuration record is emitted before test inference. Restarted training resumes from checkpointed optimizer and scheduler state under the same identity, while an altered seed, loss, augmentation, or checkpoint rule creates a new run.
+
+Inference produces one integer label map and a provenance record for every required still case. The record includes source and preprocessing digests, code identity, environment, hardware, elapsed time, peak memory, checkpoint or deterministic parameter identity, decoder calibration, and output digests. Intermediate fields are retained when they are necessary to interpret the method. Empty outputs remain valid only when the method explicitly predicted no instances; absent outputs fail completeness.
+\begin{equation}
+r_{im}=\bigl(h(X_i),h(c_m),h(w_m),h(\hat Y_{im}),t_{im},\mu_{im},e_{im}\bigr),
+\end{equation}
+where $h$ denotes a cryptographic digest, $w_m$ is the resolved model asset when applicable, $t$ elapsed time, $\mu$ peak memory, and $e$ the declared environment identity.
+
+Metric computation consumes persisted predictions rather than calling an engine opportunistically. One-to-one assignment is recomputed at each overlap threshold, preserving matched, missed, spurious, split, and merged diagnostics. Boundary, panoptic, count, diameter-distribution, and resource measures retain separate units and aggregation rules. A document cannot contain a benchmark value whose referenced prediction digest is absent or different.
+\begin{equation}
+\mathrm{AP}(m)=\frac{1}{|\mathcal{I}_{\mathrm{test}}|}\sum_{i}\frac{1}{10}
+\sum_{t\in\{0.50,\ldots,0.95\}}\frac{\mathrm{TP}_{imt}}{\mathrm{TP}_{imt}+\mathrm{FP}_{imt}+\mathrm{FN}_{imt}}.
+\end{equation}
+
+Morphometry is recomputed from the integer labels under an explicit scale state. Pixel diameters and calibrated physical diameters cannot be pooled. Empty populations propagate an unavailable distribution rather than a fabricated zero quantile. This behavior matters because merges may preserve foreground area while shifting the size tail, and small-object misses may improve apparent boundary precision while biasing Sauter diameter.
+\begin{equation}
+d_{32}=\frac{\sum_j d_j^3}{\sum_j d_j^2},\qquad
+W_1(F,G)=\int_0^1\left|F^{-1}(u)-G^{-1}(u)\right|\,du.
+\end{equation}
+
+Temporal evaluation adds sequence, frame, and identity keys without changing framewise labels. Registration and association operate under fixed rules after inference. The protocol records switches, fragmentation, merges, splits, births, deaths, and any prompt initialization. Prompted video propagation occupies a separate task lane because first-frame truth provides privileged information unavailable to unprompted discovery. No future-frame truth is used to repair an earlier identity.
+\begin{equation}
+\mathcal{E}_{\mathrm{temp}}=\{(s,k,m):s\in\mathcal{S},\;k\in\{1,\ldots,8\},\;m\in\mathcal{M}\},
+\qquad |\mathcal{E}_{\mathrm{temp}}|=5\times8\times15=600.
+\end{equation}
+
+Uncertainty is attached to the source of variation it measures. Paired case differences use common test cases, grouped bootstrap resampling preserves latent parents, and independent seeds characterize optimization variation. Disjoint ensembles supply an empirical spread rather than a universal variance estimate. The protocol withholds a stable ordering when a point margin is smaller than the measured spread and never turns that caution into a formal equivalence claim.
+\begin{equation}
+\Delta=\overline{Q}_{A}-\overline{Q}_{B},\qquad
+\Delta_{\mathrm{observed}}=0.0087<0.0118=s_{\mathrm{ensemble}}.
+\end{equation}
+
+Domain evidence is never pooled across synthetic, adjacent, and flotation-froth sources. Exact synthetic truth supports internal controlled comparison. Fresh real microscopy tests adjacent transfer under authentic images and labels but different acquisition physics. Licensed calibrated flotation froth is the unresolved external-validity gate. The synthetic reserve accompanying transfer helps distinguish a broken run from source mismatch; it cannot transform microscopy into plant evidence.
+
+Artifact validation checks schemas, versions, cardinality, finite values, label bounds, path confinement, and cryptographic references. Cross-document invariants verify that encoded masks agree with labels, per-instance areas agree with support, summaries can be recomputed, temporal identities reference existing frames, and benchmark rows point to the exact prediction they score. A syntactically valid but internally inconsistent release is rejected before promotion.
+
+Model release validation resolves native checkpoints, optimizer recovery assets, inference exports, calibration, and ensemble membership as distinct objects. Official third-party runtimes retain their package and checkpoint identity. Compact exports require parity on declared fixtures at both dense-output and final-label levels when a discontinuous decoder is involved. A missing model never triggers a fallback under the same method name.
+
+Resource evidence records preprocessing, engine, decoder, and total time where the runtime exposes them, together with warm-up, synchronization, repetitions, hardware, and peak-memory convention. These measurements do not erase differences among software stacks; they prevent hidden measurement choices. Ensemble costs include every member and aggregation, while promptable video separates initialization from incremental frames.
+
+Promotion is transactional. A staged result must satisfy the complete still and temporal inventories, contract tests, model checks, metric recomputation, and digest closure before compact artifacts replace the previous published tree. Raw data, large recoverable checkpoints, and disposable caches remain in governed external roots. The promoted payload contains the masks, summaries, selected intermediate evidence, and manifests needed for independent replay without carrying the entire training workspace.
+
+The companion website is a consumer of the promoted payload. It may select cases and engines, decode masks, link views, display uncertainty and provenance, and export bounded records. It cannot retrain, recalibrate, recompute canonical rankings, or manufacture a missing cell. A local upload is a new observation without exact truth; it can receive a mask and morphology from separately validated light engines but no benchmark accuracy.
+
+The protocol is intentionally falsifiable. A source may fail admission, a run may leak groups, a model may fail parity, a matrix may be incomplete, a metric may disagree with its prediction, or a domain may lack acceptance evidence. These outcomes remain visible rather than being compressed into a green deployment status. This separation allows software readiness, artifact integrity, deployment health, and scientific acceptance to be reported independently.
+
+As a contribution, the protocol makes negative evidence reusable. The 0.0446 adjacent-domain AP and the margin below ensemble spread remain connected to the executable configurations, cases, predictions, and assumptions that produced them. Another authorized study can replace or extend the source domain while retaining the same obligations. Comparability then follows from shared contracts and explicit differences, not from copying a headline number or visual interface.
+
+The protocol also governs revision. A change to data, split grouping, method code, checkpoint, calibration, metric, or result-bearing dependency invalidates the affected evidence identity and requires regeneration of its downstream artifacts. Documentation-only or presentation changes cannot rewrite scientific values. Version coherence checks connect repository release, manuscript metadata, artifact engine versions, and web build identity, while the publication record is created externally and copied exactly rather than predicted in advance.
+
+Missing-data behavior is specified at every boundary. An absent source prevents the stage; an unresolved checkpoint prevents that engine; a missing prediction prevents matrix admission; an unavailable physical scale leaves length metrics unavailable; and an upload without truth has no accuracy. These states remain distinct in JSON and in the interface. Treating all of them as zero would manufacture evidence, while dropping them silently would change denominators and comparison populations.
+
+The protocol supports independent audit because the promoted payload is sufficient to recompute summary metrics from compact predictions and instance tables. Auditors need not trust a screenshot or an online service, and they need not repeat training merely to verify arithmetic. Expensive-model reproducibility is addressed by checkpoint, configuration, environment, and run evidence; metric reproducibility is addressed by compact artifacts and standard evaluators. This division limits storage without weakening traceability.
+
+Finally, acceptance criteria must be preregistered for the authentic froth study. Source groups, annotation rules, calibration units, primary metrics, condition strata, uncertainty procedure, failure thresholds, and permitted exclusions should be fixed before the untouched plant test is opened. The present protocol supplies the machinery for that study but does not invent its outcome. A deployed website, complete synthetic matrix, or successful adjacent transfer cannot waive the authentic acceptance gate.
+
+Governance extends through publication. Manuscript titles, versions, concept and version records, repository release, and product metadata must agree. Publication assets are built from the checked source, and a record identifier is copied from the external archive only after reservation. This prevents a planned identifier or unvalidated PDF from being presented as the archived scientific object.
+The same coherence rule applies to every public citation of the result.
+
+Auditability also requires refusal evidence. Validation logs identify which required cell, digest, model, or contract failed, while staging remains separate from the last accepted payload. A failed candidate release therefore cannot partially update the public comparison. The retained failure is useful for diagnosis and preserves the denominator expected by the scientific design.
+
+These rules make the protocol portable without making data interchangeable. A new authorized froth study can adopt the same artifact and metric contracts while declaring different sources, groups, calibration, and acceptance thresholds. Comparability comes from explicit mappings and common evaluators, not from pretending that distinct cameras or operating regimes share one distribution.
+\begin{algorithm}[ht]
+\caption{Unified production and evidence protocol for still, temporal, model, and replay artifacts}\label{alg:paper-protocol}
+\begin{algorithmic}[1]
+\State Validate sources, licenses, latent groups, and split roles
+\State Train or resolve each engine under an immutable configuration
+\State Infer every required still case and temporal frame
+\State Compute shared metrics without crossing task or domain boundaries
+\State Attach compute, environment, model, and digest provenance records
+\State Promote complete compact artifacts for immutable replay
+\end{algorithmic}
+\end{algorithm}
+\section{Theory and analysis}
+\label{sec:paper-theory}
+Figure~\ref{fig:paper-analysis} relates boundary, population, and temporal measurements to different failure mechanisms.
+Foreground and distance favour region interiors, boundary prediction favours seams, centres provide discrete object hypotheses, and offsets accumulate local votes. Their conditional errors need not coincide, so gated fusion can retain information lost by a single output. The benefit remains empirical because no independence assumption is imposed.
+
+Negative distance provides basins, calibrated centres provide markers, and boundary probability modifies the flooding relief. A deterministic decoder makes the final topology inspectable and separates representation error from assignment error. Threshold selection remains a validation operation and cannot use the untouched test.
+
+Average precision penalizes missing and spurious instances at each overlap threshold, while boundary F is more directly sensitive to seam displacement. Count and distribution errors reveal large merges or fragments that can retain moderate overlap. Joint interpretation is necessary for froth population measurement.
+
+If an observed margin is smaller than an independently measured variation scale, a stable rank is not demonstrated by those data. This is not a formal equivalence test, but it is a sufficient reason to withhold a superiority claim. Grouped resampling preserves latent dependence when intervals are estimated.
+
+The multi-field formulation can be understood as error diversification without an independence assumption. Foreground and distance derive from region interiors, boundary from local separation, centres from object-level anchors, and offsets from local-to-global correspondence. Their errors may remain correlated through the shared encoder, yet a deterministic decoder can exploit cases where one field remains informative after another degrades. The gates affect which resolution contributes to each head, while calibration determines how evidence is combined. Whether this improves segmentation is empirical and is tested by matched ablation rather than inferred from architectural complexity.
+
+Watershed introduces discontinuity: a small perturbation to a centre peak or saddle can change object count even when average field error is small. For that reason field parity, calibration sensitivity, and final-label parity are all required. Population metrics provide another view of discontinuity. A single merge changes two objects into one and can shift upper diameter quantiles disproportionately. Joint analysis of AP, boundary F, count, $d_{32}$, and $W_1$ relates local field error to the scientific quantity derived from the instance population.
+\begin{equation}\tilde D=D-\alpha P_b+\beta C_O,\qquad \hat Y=\operatorname{WS}(-\tilde D,M,S).\end{equation}
+\begin{equation}W_1(F,G)=\int_0^1|F^{-1}(u)-G^{-1}(u)|\,du.\end{equation}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=18mm,box/.style={draw,rounded corners,minimum width=33mm,minimum height=10mm,align=center},>=Latex]
+\node[box] (a) {Boundary and overlap}; \node[box,right=of a] (b) {Population geometry}; \node[box,right=of b] (c) {Temporal identity};
+\draw[->,thick] (a)--(b); \draw[->,thick] (b)--(c);
+\end{tikzpicture}
+\caption{Complementary metrics connect seam localization, object recognition, population geometry, and identity continuity to different failure mechanisms.}\label{fig:paper-analysis}
+\end{figure}
+\section{Experimental design}
+\label{sec:paper-experiments}
+Table~\ref{tab:paper-design} distinguishes the four evidence lanes by sample size and scientific role.
+The controlled untouched test contains 64 synthetic samples arranged across sixteen declared conditions and latent parent groups. The generator varies size, density, glare, blur, focus, illumination, loading, and related factors while retaining exact truth. The finite generator defines the scope of the controlled claim.
+
+Fifteen engines cover threshold, watershed, superpixel, dense-field, radial, detector, generalist, prompt-propagation, and multi-head mechanisms. Official engines use their official runtimes and recorded fine-tuning, while deterministic routes use fixed scientific-library primitives. Every engine shares the evaluator and artifact contract.
+
+Independent seeds use the same leakage-safe split roles, checkpoint policy, and validation-only calibration. Augmentation, optimizer state, loss weights, batch settings, device, runtime, and peak memory are recorded. Resume evidence is verified before expensive training is accepted.
+
+Case-level point estimates are paired by the common test cases, and grouped bootstrap intervals preserve parent dependence. Disjoint three-seed ensembles provide an empirical spread of leading-model results. The uncertainty statement remains conditional on the controlled population.
+
+The experiment freezes the complete analysis plan before reading the untouched test: engine roster, case identities, preprocessing, checkpoints, calibration, decoder, primary metrics, condition strata, resource protocol, and failure categories. Training failures and absent assets remain visible and cannot be removed from the denominator by convenience. Paired comparisons use identical cases, while per-condition summaries expose interactions with glare, blur, loading, and size regime. The real microscopy split is prepared independently and is opened only after the controlled configuration is fixed.
+
+Temporal experiments retain framewise inference separately from association. Every engine produces masks for five eight-frame sequences, then the declared association procedure forms identities and events. Prompt-conditioned native propagation is measured in its own lane with initialization disclosure. This design permits comparison of frame quality, association quality, and privileged propagation without conflating them. The short sequences test executable logic and selected events, not long-horizon plant tracking.
+
+Resource measurement uses the same device and synchronization policy within each comparable lane, with warm-up separated from steady inference where supported. Ensemble cost includes all members, and video propagation distinguishes encoder initialization from subsequent frames. These controls make compute evidence interpretable without claiming hardware-independent timing.
+\begin{table}[ht]
+\centering\small
+\caption{The experiment separates controlled still inference, temporal identity evaluation, adjacent transfer, and the unavailable plant release test.}\label{tab:paper-design}
+\begin{tabular}{lll}\toprule Lane & Size & Scientific role \\ \midrule
+synthetic still & 15 x 64 & controlled comparison \\
+synthetic temporal & 15 x 5 x 8 & identity and events \\
+real microscopy & fresh held-out split & adjacent transfer \\
+real froth & not available & release acceptance \\
+\bottomrule\end{tabular}
+\end{table}
+\section{Results}
+\label{sec:paper-results}
+Tables~\ref{tab:paper-main-results} and~\ref{tab:paper-transfer} separate the close controlled comparison from transfer failure, while Figure~\ref{fig:paper-uncertainty} connects both to the measured variation scale.
+LamellaStar ensemble mean AP is 0.5186 and fine-tuned Cellpose-SAM mean AP is 0.5099 on the same 64 cases. The absolute difference is 0.0087. Both values are controlled synthetic results and neither is a plant-accuracy estimate.
+
+Independent disjoint ensembles differ by 0.0118, a spread larger than the leading point margin. The observed ordering is therefore not distinguishable at that empirical variation scale. We report the point estimates without converting them into a superiority claim.
+
+The proposed model obtains AP 0.0446 on a fresh real microscopy split. Its synthetic reserve remains within 0.0041 of the expected controlled value, supporting the interpretation of domain mismatch rather than a broken run. Microscopy is not flotation froth.
+
+All 960 still cells and 600 temporal prediction frames are present with masks, metrics, resources, and provenance. Completeness makes negative results and condition-specific failures inspectable. It does not supply the missing calibrated real-froth acceptance evidence.
+
+Condition-level review shows why the leading mean is insufficient as a scientific conclusion. Glare, defocus, dense contacts, small-object regimes, and motion stress different heads and decoders. A method can improve average overlap by performing strongly on easy sparse cases while retaining systematic merges in the condition most relevant to population measurement. The complete matrix supports paired error inspection and prevents a selected showcase frame from standing in for the test distribution.
+
+The transfer result dominates the external interpretation. AP 0.0446 is not a modest reduction from the synthetic point estimate; it is evidence that the learned representation and calibration are strongly source-dependent under the adjacent domain. The synthetic reserve staying within 0.0041 of expectation supports the integrity of the run but cannot explain the gap. Possible causes include texture, object definition, scale, illumination, and acquisition physics, all of which require targeted evidence rather than architectural speculation.
+\begin{table}[ht]
+\centering\small
+\caption{Leading controlled results and independent variation show competitive performance while withholding a rank claim unsupported by the measured spread.}\label{tab:paper-main-results}
+\begin{tabular}{lll}\toprule Quantity & Value & Reading \\ \midrule
+LamellaStar AP & 0.5186 & synthetic test \\
+Cellpose-SAM AP & 0.5099 & synthetic test \\
+margin & 0.0087 & below spread \\
+ensemble spread & 0.0118 & empirical variation \\
+\bottomrule\end{tabular}
+\end{table}
+\begin{table}[ht]
+\centering\small
+\caption{Transfer results keep the authentic adjacent domain separate from both controlled synthetic evidence and the unresolved flotation-froth release test.}\label{tab:paper-transfer}
+\begin{tabular}{lll}\toprule Evidence & AP & Conclusion \\ \midrule
+synthetic test & 0.5186 & controlled result \\
+real microscopy & 0.0446 & domain dependence \\
+real froth & unavailable & no plant claim \\
+\bottomrule\end{tabular}
+\end{table}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=18mm,box/.style={draw,rounded corners,minimum width=33mm,minimum height=10mm,align=center},>=Latex]
+\node[box] (a) {0.0087 margin}; \node[box,right=of a] (b) {0.0118 spread}; \node[box,right=of b] (c) {0.0446 transfer AP};
+\draw[->,thick] (a)--(b); \draw[->,thick] (b)--(c);
+\end{tikzpicture}
+\caption{The leading point margin lies inside the measured ensemble spread, while adjacent-domain performance is far below the synthetic result.}\label{fig:paper-uncertainty}
+\end{figure}
+\section{Ablation study}
+\label{sec:paper-ablation}
+Figure~\ref{fig:paper-ablation} partitions the ablation questions among field heads, feature gating, decoder terms, and ensemble construction.
+Foreground, boundary, distance, centre, and offset heads are removed one at a time while the split, encoder budget, training schedule, and decoder calibration procedure remain fixed. This isolates whether each target contributes beyond shared features. A change is read across AP, boundary F, count, and distribution error.
+
+Gated skip connections are compared with ungated concatenation under matched channels and optimization. The comparison tests whether adaptive resolution fusion helps rather than merely increasing parameters. Resource deltas are reported beside segmentation deltas.
+
+Boundary-modified relief, centre markers, offset consensus, and watershed thresholds are ablated within the same field checkpoint where possible. This distinguishes representation gains from postprocessing gains. Thresholds are recalibrated only on validation data.
+
+Single seeds, same-seed checkpoint averaging, and disjoint-seed ensembles are compared under identical test inputs. The ensemble spread measurement is retained even when it weakens the headline ordering. No ensemble result is described as a single-model deployment cost.
+
+Each ablation has a causal target and a matched control. Head removal asks whether a supervised field contributes beyond shared features; gate replacement asks whether adaptive fusion contributes beyond channel capacity; decoder-term removal asks whether a field affects topology after prediction; and ensemble changes ask whether gains follow averaging or independent variation. Data, split, schedule, selection rule, and evaluation remain fixed. When retraining is required, the seed structure is preserved and resource deltas include that cost.
+
+Interpretation uses a vector of outcomes. A boundary head may improve seam F while leaving AP stable, an offset term may reduce duplicate markers while slightly shifting boundaries, and an ensemble may improve average overlap while multiplying runtime. The study therefore reports recognition, segmentation, population, uncertainty, and resources together. An ablation that changes the task, uses test information for recalibration, or substitutes a different checkpoint family is rejected rather than described as evidence about the intended component.
+
+The ablation record includes the parent checkpoint or training configuration, changed component, expected mechanism, and all resulting artifacts. This prevents a favorable isolated metric from being detached from a harmful count, boundary, or resource change and supports repetition of the comparison.
+\begin{equation}\delta_k=Q(\mathcal{M})-Q(\mathcal{M}\setminus k),\qquad k\in\{f,b,d,c,o,g\}.\end{equation}
+\begin{equation}\rho_k=\frac{\delta_k}{\max(\Delta t_k,\epsilon)},\end{equation}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=18mm,box/.style={draw,rounded corners,minimum width=33mm,minimum height=10mm,align=center},>=Latex]
+\node[box] (a) {Head and gate}; \node[box,right=of a] (b) {Decoder term}; \node[box,right=of b] (c) {Ensemble rule};
+\draw[->,thick] (a)--(b); \draw[->,thick] (b)--(c);
+\end{tikzpicture}
+\caption{Ablations separate prediction heads, feature gating, deterministic decoder terms, and ensemble construction under matched data and evaluation.}\label{fig:paper-ablation}
+\end{figure}
+\section{Discussion}
+\label{sec:paper-discussion}
+Complementary fields provide a useful controlled result, but the evidence does not identify a universally best segmenter. The leading engines are closer than measured ensemble spread and have different pretraining and runtime assumptions. Selection should consider task, failure mode, resources, and calibration domain.
+
+The complete matrices and immutable replay artifacts prevent selective case presentation and online recomputation drift. Task separation prevents prompted identity propagation from masquerading as unprompted instance discovery. Domain separation prevents authentic microscopy from being relabelled as froth.
+
+A future plant study must govern source rights, camera state, scale, latent operating groups, annotation, temporal sampling, and untouched acceptance thresholds. The repository already provides the pipeline needed to execute such a study. The missing input is authorized evidence, not an online calculator.
+
+The transfer gap directs work toward real-source calibration, physically plausible randomization, illumination invariance, seam supervision, and uncertainty under operating shifts. Synthetic-only score optimization has lower priority than resolving the external-validity gap. Negative transfer remains a useful published constraint.
+
+The result also changes how the 0.0087 controlled margin should be valued. Even if the point ordering were stable under more seeds, both leading systems could remain unsuitable for an authentic camera. Architecture selection is secondary to establishing the target distribution, calibration, annotation convention, and acceptance criterion. The current protocol is valuable because it can carry those new inputs through the same executable comparison without rewriting the evidentiary rules after outcomes are known.
+
+For process observation, segmentation is only an upstream measurement. Bubble-size and persistence may correlate with operating state, but this study does not estimate grade, recovery, reagent effect, or a control law. Such claims require synchronized process variables, lag structure, confounding analysis, and prospective validation. Treating the mask as a process decision would exceed both the data and the stated task.
+
+The companion surface is therefore an evidence browser and bounded analysis instrument. It exposes complete precomputed methods for selected cases and limits upload inference to engines validated for that runtime. Selection, overlay, morphometry, confidence, temporal, provenance, and export views remain linked to the same case and method identity. This interaction improves inspection but adds no new canonical measurement.
+
+That boundary is part of the scientific argument, not merely a deployment choice. It ensures that every public benchmark value remains traceable to the offline protocol and that exploratory interaction cannot alter the comparison after publication. The same separation allows the interface to remain responsive while heavy training and inference retain their full governed environments.
+\section{Limitations}
+\label{sec:paper-limitations}
+No licensed calibrated real flotation-froth instance test is available in the current release. The study therefore cannot estimate plant accuracy, equipment portability, or process-condition generalization. This limitation is decisive rather than a minor caveat.
+
+The generator spans declared image factors but cannot represent every hydrodynamic, optical, mineralogical, and maintenance condition. Its geometry and rendering assumptions may favor particular separation mechanisms. Condition-level results are bounded to the recorded matrix.
+
+Three seeds and an empirical ensemble spread do not exhaust architecture, optimizer, annotation, or source variation. Bootstrap confidence intervals are conditional on the finite grouped test. The uncertainty evidence justifies caution but is not a universal equivalence test.
+
+Five eight-frame sequences are too short to establish long-horizon persistence, rare events, or camera-motion robustness. Prompted video receives privileged initialization. Future plant sequences need longer preregistered windows and independent annotations.
+
+The synthetic generator spans declared factors but cannot reproduce all film physics, coalescence, drainage, mineral loading, lens contamination, vibration, or illumination geometry. Its exact labels remove annotation uncertainty and may make boundaries more definite than those in real video. The adjacent microscopy source introduces authentic texture and labels but a different object ontology and acquisition system. Neither source estimates site-to-site variability or calibration drift.
+
+Three seeds and grouped resampling provide bounded uncertainty, not a full variance decomposition. Architecture search, hyperparameter search, annotation variation, and source selection remain additional uncertainty sources. The empirical spread of 0.0118 is useful for interpreting the observed margin but is not a universal standard error. Longer studies must preregister exclusions and handle repeated operating groups without treating correlated frames as independent samples.
+
+The implementation introduces maintenance limits. Dependency updates, accelerator kernels, export backends, and numerical precision can alter fields or discontinuous decoding. Digest and parity gates detect many such changes but do not guarantee identical behavior on untested hardware. A qualified deployment would require camera and model monitoring, controlled rollback, and periodic revalidation against retained authentic labels.
+
+The study does not evaluate human factors or control-room use. It does not measure whether operators understand uncertainty, whether alarms improve decisions, or whether intervention based on derived populations is safe. Those questions require separate participatory and prospective studies after the measurement has cleared its scientific gate.
+\section{Reproducibility and availability}
+\label{sec:paper-reproducibility}
+Data processing, model training, checkpoint resume, inference, evaluation, export, contract checks, and companion-web source are maintained together. Pinned environments separate CPU, CUDA, official external engines, and frontend dependencies. Canonical science is produced offline and never regenerated by the website.
+
+The controlled matrices, masks, summaries, model run records, parity evidence, and replay manifests are versioned and digest-checked. Large source data and recoverable checkpoints remain in governed external roots with acquisition and checksum records. Missing assets fail closed.
+
+The LaTeX source records version and date while version-specific and persistent record identifier fields remain explicitly unreserved until external records exist. No DOI is fabricated from a planned upload. A publication record must be created and then copied exactly into product metadata before the final manuscript gate can pass.
+
+Reproduction is staged by cost. Compact predictions and metrics permit independent arithmetic and figure regeneration without retraining. Checkpoint, configuration, environment, and recovery evidence permit model inference to be repeated when licensed inputs and third-party assets are available. Training can resume from verified state rather than restarting an expensive completed run. These layers distinguish verification of published claims from complete regeneration while keeping every dependency explicit.
+\section{Conclusions}
+\label{sec:paper-conclusions}
+LamellaStar and the unified evidence protocol provide an executable, inspectable study of froth-like instance segmentation and temporal evidence. The proposed model is competitive on the controlled synthetic test. Its point margin over Cellpose-SAM is smaller than measured ensemble spread.
+
+Adjacent-domain AP of 0.0446 demonstrates that the controlled ranking does not transfer automatically. The study therefore makes no superiority or plant-readiness claim. Licensed calibrated real froth remains the required acceptance evidence.
+
+The contribution is a complete research path that another team can use on authorized data without rebuilding the scientific product. Methods, contracts, negative results, uncertainty, and replay views remain connected. That connection makes future evidence comparable and auditable.
+
+The next decisive experiment is not another website calculation or an unbounded synthetic search. It is a governed real-froth study with calibrated scale, independent annotations, operating-group splits, and acceptance thresholds fixed before test access. LamellaStar may improve, fail, or be displaced under that evidence. The protocol ensures that whichever outcome occurs can be traced, reproduced, and reported without changing the task after the fact.
+
+Until that experiment exists, the appropriate product state is explicit qualification rather than either dismissal or promotion. The controlled results show that the architecture is executable and competitive within its harness; the spread shows that its leading point difference is not a stable superiority result; and adjacent transfer shows that the harness does not confer external validity. Retaining all three observations gives future work a stronger starting point than a single favorable number. It identifies what is implemented, what is measured, what failed, and which evidence remains necessary. That is the scientific value of joining the model to the protocol.
+
+The unresolved gate remains visible in every release conclusion.
+\bibliographystyle{plain}\bibliography{references}\end{document}

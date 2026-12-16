@@ -25,9 +25,9 @@ would be uninterpretable. That scope was fixed in the pre-registration before an
 verdict is read against the absolute bar and against nothing else.
 
     python scripts/run_p2_domain_randomization.py \
-        --work-root E:/_Temp/p2-domain-randomization \
-        --control-root E:/_Temp/n1-v3 \
-        --bbbc038-root E:/_Temp/bbbc038/extracted
+        --work-root <external-root>/p2-domain-randomization \
+        --control-root <external-root>/n1-v3 \
+        --bbbc038-root <external-root>/bbbc038/extracted
 """
 
 from __future__ import annotations
@@ -72,7 +72,7 @@ REAL_BAR = 0.25
 REAL_REFERENCE = 0.12485937500000001
 #: Synthetic axis: mean AP must stay within this tolerance of the reference below.
 SYNTHETIC_TOLERANCE = 0.03
-#: Reference: E:/_Temp/n1-v3/FINAL-TEST-ensemble-logitmean-e120/run.json evaluation.mean_ap,
+#: Reference: the external n1-v3 final-test run record evaluation.mean_ap,
 #: mirrored in data/derived/method-benchmark.json.
 SYNTHETIC_REFERENCE = 0.51859375
 #: Noise floor for any improvement language, verification/n1-preregistered-ablation.json.
@@ -375,7 +375,7 @@ def _surface_replication(test_results: dict) -> dict | None:
         "synthetic_axis": {
             "burned_test_mean_ap": SYNTHETIC_REFERENCE,
             "burned_test_source": (
-                "E:/_Temp/n1-v3/FINAL-TEST-ensemble-logitmean-e120/run.json evaluation.mean_ap"
+                "external n1-v3 final-test run record evaluation.mean_ap"
             ),
             "reserve_mean_ap": reserve_ap,
             "reserve_n": test_results["A"]["synthetic_reserve"].get("n"),
@@ -673,8 +673,8 @@ def main() -> int:
                     "tolerance": SYNTHETIC_TOLERANCE,
                     "reference": SYNTHETIC_REFERENCE,
                     "reference_source": (
-                        "E:/_Temp/n1-v3/FINAL-TEST-ensemble-logitmean-e120/run.json "
-                        "evaluation.mean_ap, mirrored in data/derived/method-benchmark.json, "
+                        "external n1-v3 final-test run record evaluation.mean_ap, mirrored in "
+                        "data/derived/method-benchmark.json, "
                         "measured on the BURNED synthetic test split"
                     ),
                 },

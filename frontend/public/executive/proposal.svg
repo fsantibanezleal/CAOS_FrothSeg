@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-labelledby="title desc">
+  <title id="title">Offline-first froth segmentation lifecycle</title>
+  <desc id="desc">Data, training and full inference run offline into verified artifacts. The web explores complete precomputed methods and limits uploaded images to lightweight methods.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4f9f7"/><stop offset="1" stop-color="#edf3fb"/></linearGradient>
+    <linearGradient id="offline" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#143e4b"/><stop offset="1" stop-color="#21657a"/></linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="7" stdDeviation="10" flood-color="#17323e" flood-opacity=".16"/></filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#55727f"/></marker>
+    <style>
+      .label{font:700 18px system-ui,sans-serif;fill:#17343e}.small{font:500 14px system-ui,sans-serif;fill:#55727f}.card{fill:#fff;stroke:#bed0d5;stroke-width:2}.flow{stroke:#55727f;stroke-width:3;fill:none;marker-end:url(#arrow)}
+      @media(prefers-color-scheme:dark){#back{fill:#101b21}.label{fill:#f0f8f8}.small{fill:#b7cbd0}.card{fill:#18272d;stroke:#42616a}.flow{stroke:#94acb3}}
+    </style>
+  </defs>
+  <rect id="back" width="960" height="560" rx="28" fill="url(#bg)"/>
+  <text class="label" x="48" y="54">Compute once offline. Explore complete evidence. Run only suitable methods live.</text>
+  <g transform="translate(44 92)" filter="url(#shadow)">
+    <rect width="872" height="188" rx="26" fill="url(#offline)"/>
+    <text x="28" y="34" font-family="system-ui,sans-serif" font-size="14" fill="#9edbd4">FULL OFFLINE LIFECYCLE</text>
+    <g transform="translate(28 58)">
+      <rect x="0" y="0" width="142" height="88" rx="16" fill="#fff" opacity=".12"/><text x="71" y="37" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17" font-weight="700" fill="#fff">Data</text><text x="71" y="62" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#cfe8e7">select · split · verify</text>
+      <path d="M151 44H185" stroke="#b8d8dc" stroke-width="3" marker-end="url(#arrow)"/>
+      <rect x="194" y="0" width="142" height="88" rx="16" fill="#fff" opacity=".12"/><text x="265" y="37" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17" font-weight="700" fill="#fff">Train</text><text x="265" y="62" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#cfe8e7">GPU · checkpoints</text>
+      <path d="M345 44H379" stroke="#b8d8dc" stroke-width="3" marker-end="url(#arrow)"/>
+      <rect x="388" y="0" width="142" height="88" rx="16" fill="#fff" opacity=".12"/><text x="459" y="37" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17" font-weight="700" fill="#fff">Infer</text><text x="459" y="62" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#cfe8e7">all methods · batches</text>
+      <path d="M539 44H573" stroke="#b8d8dc" stroke-width="3" marker-end="url(#arrow)"/>
+      <rect x="582" y="0" width="206" height="88" rx="16" fill="#fff" opacity=".12"/><text x="685" y="37" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17" font-weight="700" fill="#fff">Verify and publish</text><text x="685" y="62" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#cfe8e7">masks · metrics · provenance</text>
+    </g>
+  </g>
+  <path class="flow" d="M480 294V332"/>
+  <g transform="translate(44 348)" filter="url(#shadow)">
+    <rect class="card" width="558" height="154" rx="24"/>
+    <circle cx="58" cy="54" r="28" fill="#2aa99d"/><path d="M44 54l9 9 20-22" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    <text class="label" x="104" y="48">Precomputed case explorer</text>
+    <text class="small" x="104" y="75">all implemented methods · complete visualization tabs</text>
+    <text class="small" x="104" y="103">selected frames and sequences · instant verified replay</text>
+    <rect x="104" y="119" width="188" height="24" rx="12" fill="#dff4f1"/><text x="198" y="136" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#17685f">NO ONLINE RECOMPUTE</text>
+  </g>
+  <g transform="translate(622 348)" filter="url(#shadow)">
+    <rect class="card" width="294" height="154" rx="24"/>
+    <circle cx="50" cy="50" r="26" fill="#5b8fc3"/><path d="M38 50h24M50 38v24" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    <text class="label" x="90" y="45">Uploaded image</text>
+    <text class="small" x="28" y="88">validated lightweight methods only</text>
+    <text class="small" x="28" y="113">clearly labelled local inference</text>
+    <text class="small" x="28" y="136">no claim of plant accuracy</text>
+  </g>
+</svg>

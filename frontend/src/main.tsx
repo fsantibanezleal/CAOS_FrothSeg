@@ -18,6 +18,7 @@ import Implementation from './pages/Implementation';
 import Experiments from './pages/Experiments';
 import Benchmark from './pages/Benchmark';
 import Focus from './pages/Focus';
+import Story from './pages/Story';
 
 applyTheme(readTheme());
 
@@ -42,6 +43,9 @@ function displayVersion(semver: string): string {
 
 const config: ShellConfig = {
   product: { name: 'FrothSeg', mark: <CircleDot size={18} aria-hidden="true" /> },
+  contain: true,
+  license: 'MIT',
+  visibility: 'public',
   routes: [
     { path: '/', en: 'App', es: 'App' },
     { path: '/introduction', en: 'Introduction', es: 'Introducción' },
@@ -87,6 +91,7 @@ if (el) {
       <BrowserRouter>
         <CitationsProvider items={CITATIONS}>
           <Routes>
+            <Route path="/story/:step" element={<Story />} />
             <Route path="/focus/:laneKind/:caseId" element={<Focus />} />
         {/* Old deep links carried no lane and were always sequences; they keep working. */}
         <Route path="/focus/:caseId" element={<Focus />} />
@@ -94,6 +99,7 @@ if (el) {
             <ShellDocumentLang />
             <Routes>
               <Route path="/" element={<Tool />} />
+              <Route path="/app" element={<Tool />} />
               <Route path="/introduction" element={<Introduction />} />
               <Route path="/methodology" element={<Methodology />} />
               <Route path="/implementation" element={<Implementation />} />

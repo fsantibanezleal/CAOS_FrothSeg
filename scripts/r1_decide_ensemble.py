@@ -25,7 +25,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -42,7 +44,7 @@ from fslab.learning.multitask_models import (  # noqa: E402
 from fslab.science.segment import full_instance_metrics  # noqa: E402
 
 CACHE = ROOT / "data/cache/learned-v2-192.npz"
-WORK = Path("E:/_Temp/frothseg-r1")
+WORK = Path(os.environ.get("CAOS_TEMP_ROOT", tempfile.gettempdir())) / "frothseg-r1"
 SEEDS = [20260725, 20260726, 20260727]
 BASE_CHANNELS = 24
 METHOD = "lamellastar"

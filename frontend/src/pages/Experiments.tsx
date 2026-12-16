@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
-  Callout, Cite, Equation, Figure, InlineMath, Refs, SubTabs, useShellLang,
+  Callout, Cite, Equation, Figure, InlineMath, Refs, Tabs, useShellLang,
 } from '@fasl-work/caos-app-shell';
 import {
   artifactUrl, loadMasks, loadMethodBenchmark, loadSamBenchmark, loadTemporalBenchmark,
@@ -9,9 +9,12 @@ import type {
   MethodBenchmarkDoc, MethodBenchmarkRow, MethodMetricSummary, SamBenchmarkDoc, TemporalBenchmarkDoc,
 } from '../lib/contract.types';
 import { decodeLabels } from '../lib/rle';
+import { displayNumber } from '../lib/numberFormat';
 import { BarChart, type BarDatum } from '../viz/BarChart';
 import { MaskOverlay } from '../viz/MaskOverlay';
 import { PanelBoundary } from '../viz/PanelBoundary';
+
+const methodKey = (family: 'C' | 'L' | 'N', ordinal: number): string => `${family}${ordinal}`;
 
 /* Every number on this page is transcribed from a file in this repository. The source path is given
    in a comment next to the claim. Live values are read from the committed artifacts at run time. */
@@ -45,7 +48,7 @@ export default function Experiments() {
   ];
 
   return (
-    <div className="page-body prose">
+    <div className="page-body prose fs-doc">
       <header className="page-head">
         <h1>{es ? 'Experimentos que aíslan causas, no solo resultados' : 'Experiments that isolate causes, not only scores'}</h1>
         <p className="lede">
@@ -59,7 +62,7 @@ export default function Experiments() {
         </p>
       </header>
       {error && <p className="banner error">{es ? 'No se pudo leer la evidencia comprometida.' : 'The committed evidence could not be read.'}</p>}
-      <section><SubTabs tabs={tabs} ariaLabel={es ? 'Capítulos experimentales' : 'Experiment chapters'} /></section>
+      <section><Tabs tabs={tabs} ariaLabel={es ? 'Capítulos experimentales' : 'Experiment chapters'} /></section>
     </div>
   );
 }
@@ -136,7 +139,7 @@ function Design({ es, methods }: { es: boolean; methods: MethodBenchmarkDoc | nu
               <th>{es ? 'Casos canónicos' : 'Canonical cases'}</th>
               <td className="num">{methods.canonical_case_count}</td>
               <th>{es ? 'Umbral predeclarado' : 'Predeclared threshold'}</th>
-              <td className="num">AP {methods.current_bar.threshold.toFixed(2)}</td>
+              <td className="num">AP {displayNumber(methods.current_bar.threshold, 2, es)}</td>
             </tr>
           </tbody>
         </table>
@@ -311,7 +314,7 @@ function Cases({ es, benchmark }: { es: boolean; benchmark: SamBenchmarkDoc | nu
       label: item.case_id,
       value: item.sam_ap,
       color: item.floor_ap != null && item.sam_ap >= item.floor_ap ? 'var(--color-good)' : 'var(--color-warn)',
-      sub: item.floor_ap != null ? `${es ? 'piso' : 'floor'} ${item.floor_ap.toFixed(2)}` : '',
+      sub: item.floor_ap != null ? `${es ? 'referencia' : 'reference'} ${displayNumber(item.floor_ap, 2, es)}` : '',
     })), [benchmark, es]);
 
   /* Cases whose AP is undefined by construction, counted from the same artifact rather than hardcoded. */
@@ -395,8 +398,8 @@ function Cases({ es, benchmark }: { es: boolean; benchmark: SamBenchmarkDoc | nu
           the BEST classical method on each case and C7 took that place on 8 of the 12 scored cases. */}
       <p className="measure">
         {es
-          ? 'Los estresores no son ruido decorativo: cada uno corresponde a un modo de falla documentado de una cámara de espuma. El brillo saturado crea interiores falsos y borra la evidencia de lamela, y es el caso donde la separación se decide: sobre él el mejor clásico del caso cae a un AP de 0.182 mientras la segmentación promptable sin ajuste se mantiene en 0.407, algo más del doble. Esa brecha era de cinco veces hasta el 2026-08-01: el piso del caso era entonces el watershed por transformada de distancia con 0.081, y la watershed restringida de C7 lo reemplazó con 0.182 tras la adopción. Los dos casos de borrosidad van en la dirección contraria y se reportan así. El desenfoque gaussiano y el barrido de movimiento eliminan la estructura promptable, de modo que el conteo de máscaras confiables se derrumba a treinta y siete y veinticinco frente a ciento setenta y ciento noventa y siete instancias verdaderas, y el piso clásico queda por delante. Ese resultado no se esconde: la borrosidad se documenta como territorio del piso clásico, que es la razón por la que la aplicación ofrece los dos motores en vez de uno.'
-          : 'The stressors are not decorative noise: each corresponds to a documented failure mode of a froth camera. Saturated glare creates false interiors and erases lamella evidence, and it is the case where the separation is decided: on it the best classical method of the case falls to an AP of 0.182 while untuned promptable segmentation holds 0.407, a little over twice. That gap was fivefold until 2026-08-01: the case floor was then the distance-transform watershed at 0.081, and the C7 constrained watershed replaced it at 0.182 after the adoption. The two blur cases run the other way, and they are reported that way. Gaussian defocus and motion smear remove the promptable structure, so the confident-mask count collapses to thirty-seven and twenty-five against one hundred and seventy and one hundred and ninety-seven true instances, and the classical floor comes out ahead. That result is not hidden: blur is documented as the classical floor’s territory, which is why the application ships both engines rather than one.'}
+          ? 'Los estresores no son ruido decorativo: cada uno corresponde a un modo de falla documentado de una cámara de espuma. El brillo saturado crea interiores falsos y borra la evidencia de lamela, y es el caso donde la separación se decide: sobre él el mejor clásico del caso cae a un AP de 0.182 mientras la segmentación promptable sin ajuste se mantiene en 0.407, algo más del doble. Esa brecha era de cinco veces hasta el 2026-08-01: el piso del caso era entonces el watershed por transformada de distancia con 0.081, y la watershed restringida de lamella-valley constrained watershed lo reemplazó con 0.182 tras la adopción. Los dos casos de borrosidad van en la dirección contraria y se reportan así. El desenfoque gaussiano y el barrido de movimiento eliminan la estructura promptable, de modo que el conteo de máscaras confiables se derrumba a treinta y siete y veinticinco frente a ciento setenta y ciento noventa y siete instancias verdaderas, y el piso clásico queda por delante. Ese resultado no se esconde: la borrosidad se documenta como territorio del piso clásico, que es la razón por la que la aplicación ofrece los dos motores en vez de uno.'
+          : 'The stressors are not decorative noise: each corresponds to a documented failure mode of a froth camera. Saturated glare creates false interiors and erases lamella evidence, and it is the case where the separation is decided: on it the best image-processing method of the case falls to an AP of 0.182 while untuned promptable segmentation holds 0.407, a little over twice. That gap was fivefold until 2026-08-01: the case floor was then the distance-transform watershed at 0.081, and the lamella-valley constrained watershed constrained watershed replaced it at 0.182 after the adoption. The two blur cases run the other way, and they are reported that way. Gaussian defocus and motion smear remove the promptable structure, so the confident-mask count collapses to thirty-seven and twenty-five against one hundred and seventy and one hundred and ninety-seven true instances, and the image-processing reference comes out ahead. That result is not hidden: blur is documented as the image-processing reference’s territory, which is why the application ships both engines rather than one.'}
         {' '}<Cite id="kirillov2023" paren /> <Cite id="chen2023slimsam" paren />
       </p>
 
@@ -413,8 +416,8 @@ function Cases({ es, benchmark }: { es: boolean; benchmark: SamBenchmarkDoc | nu
       {/* Source: data/derived/sam_benchmark.json (model, grid, provenance, summary) loaded live below. */}
       <p className="measure">
         {es
-          ? 'La evidencia puntuada más antigua sobre estos trece casos es un estudio de sensibilidad: preguntar si una grilla regular de puntos recupera instancias sin ningún ajuste específico a la tarea. Se conserva porque responde una pregunta que la matriz retenida no hace, y se conserva separada porque su protocolo no es el de la comparación principal. Las barras muestran el AP por caso contra la referencia clásica del mismo caso; el verde indica que la grilla de prompts iguala o supera esa referencia. Esa referencia es el mejor método clásico de cada caso, así que la adopción del 2026-08-01 la movió sin tocar una sola predicción de la grilla: el AP medio de la referencia subió de 0.262 a 0.351 con las dos primeras adopciones y a 0.402 al corregirse la profundidad de C3, la ventaja media de la grilla pasó de +0.103 a +0.014 y luego a -0.037, y los casos ganados cayeron de 10 a 5 y después a 4 sobre 12. La grilla ahora pierde contra la referencia clásica. El estudio se conserva con su nueva lectura en vez de con la anterior.'
-          : 'The oldest scored evidence over these thirteen cases is a sensitivity study: asking whether a regular point grid recovers instances with no task-specific tuning at all. It is retained because it answers a question the held-out matrix does not ask, and it is kept separate because its protocol is not that of the primary comparison. The bars show per-case AP against the same case’s classical reference; green marks where the prompt grid matches or exceeds that reference. That reference is the best classical method on each case, so the 2026-08-01 adoption moved it without touching a single grid prediction: the mean reference AP rose from 0.262 to 0.351 with the first two adoptions and to 0.402 when C3’s flooding depth was corrected, the grid’s mean advantage went from +0.103 to +0.014 and then to -0.037, and cases won fell from 10 to 5 and then to 4 out of 12. The grid now loses to the classical reference. The study is kept with its new reading rather than its old one.'}
+          ? 'La evidencia puntuada más antigua sobre estos trece casos es un estudio de sensibilidad: preguntar si una grilla regular de puntos recupera instancias sin ningún ajuste específico a la tarea. Se conserva porque responde una pregunta que la matriz retenida no hace, y se conserva separada porque su protocolo no es el de la comparación principal. Las barras muestran el AP por caso contra la referencia de procesamiento de imágenes del mismo caso; el verde indica que la grilla de prompts iguala o supera esa referencia. Esa referencia es el mejor método de procesamiento de imágenes de cada caso, así que la adopción del 2026-08-01 la movió sin tocar una sola predicción de la grilla: el AP medio de la referencia subió de 0.262 a 0.351 con las dos primeras adopciones y a 0.402 al corregirse la profundidad de marker-controlled watershed, la ventaja media de la grilla pasó de +0.103 a +0.014 y luego a -0.037, y los casos ganados cayeron de 10 a 5 y después a 4 sobre 12. La grilla ahora pierde contra la referencia de procesamiento de imágenes. El estudio se conserva con su nueva lectura en vez de con la anterior.'
+          : 'The oldest scored evidence over these thirteen cases is a sensitivity study: asking whether a regular point grid recovers instances with no task-specific tuning at all. It is retained because it answers a question the held-out matrix does not ask, and it is kept separate because its protocol is not that of the primary comparison. The bars show per-case AP against the same case’s image-processing reference; green marks where the prompt grid matches or exceeds that reference. That reference is the best image-processing method on each case, so the 2026-08-01 adoption moved it without touching a single grid prediction: the mean reference AP rose from 0.262 to 0.351 with the first two adoptions and to 0.402 when marker-controlled watershed’s flooding depth was corrected, the grid’s mean advantage went from +0.103 to +0.014 and then to -0.037, and cases won fell from 10 to 5 and then to 4 out of 12. The grid now loses to the image-processing reference. The study is kept with its new reading rather than its old one.'}
       </p>
 
       <Equation
@@ -439,11 +442,11 @@ function Cases({ es, benchmark }: { es: boolean; benchmark: SamBenchmarkDoc | nu
                 <th>{es ? 'Casos del estudio' : 'Cases in the study'}</th>
                 <td className="num">{benchmark.summary.n_cases}</td>
                 <th>{es ? 'AP medio de la grilla' : 'Mean grid AP'}</th>
-                <td className="num">{benchmark.summary.mean_sam_ap?.toFixed(3) ?? 'n/a'}</td>
+                <td className="num">{displayNumber(benchmark.summary.mean_sam_ap, 3, es, 'n/a')}</td>
               </tr>
               <tr>
                 <th>{es ? 'AP medio de la referencia clásica' : 'Mean classical reference AP'}</th>
-                <td className="num">{benchmark.summary.mean_floor_ap?.toFixed(3) ?? 'n/a'}</td>
+                <td className="num">{displayNumber(benchmark.summary.mean_floor_ap, 3, es, 'n/a')}</td>
                 <th>{es ? 'Casos ganados' : 'Cases won'}</th>
                 {/* Denominator is the number of cases that carry an AP at all: data/derived/sam_benchmark.json
                     holds 13 cases and 12 non-null sam_ap values, and the artifact's sam_wins (5 after the
@@ -457,7 +460,7 @@ function Cases({ es, benchmark }: { es: boolean; benchmark: SamBenchmarkDoc | nu
             <BarChart
               data={bars}
               ariaLabel={es ? 'AP de máscara de la grilla de prompts por caso' : 'prompt-grid mask AP per case'}
-              valueFmt={(value) => value.toFixed(3)}
+              valueFmt={(value) => displayNumber(value, 3, es)}
               defaultBaseline="zero"
               note={es
                 ? `Verde: iguala o supera la referencia del caso. Naranja: la referencia clásica conserva ventaja. Los casos sin instancias verdaderas quedan fuera del gráfico (aquí ${undefinedApCases}): su AP es indefinido, no cero.`
@@ -490,12 +493,12 @@ function Cases({ es, benchmark }: { es: boolean; benchmark: SamBenchmarkDoc | nu
               <table className="fs-table">
                 <tbody>
                   <tr><th>{es ? 'categoría' : 'category'}</th><td>{selectedCase.category}</td></tr>
-                  <tr><th>AP</th><td className="num">{selectedCase.sam_ap?.toFixed(3) ?? 'n/a'}</td></tr>
-                  <tr><th>AP50</th><td className="num">{selectedCase.sam_ap50?.toFixed(3) ?? 'n/a'}</td></tr>
-                  <tr><th>{es ? 'AP de referencia' : 'reference AP'}</th><td className="num">{selectedCase.floor_ap?.toFixed(3) ?? 'n/a'}</td></tr>
+                  <tr><th>AP</th><td className="num">{displayNumber(selectedCase.sam_ap, 3, es, 'n/a')}</td></tr>
+                  <tr><th>AP50</th><td className="num">{displayNumber(selectedCase.sam_ap50, 3, es, 'n/a')}</td></tr>
+                  <tr><th>{es ? 'AP de referencia' : 'reference AP'}</th><td className="num">{displayNumber(selectedCase.floor_ap, 3, es, 'n/a')}</td></tr>
                   <tr><th>{es ? 'instancias predichas / verdaderas' : 'predicted / true instances'}</th><td className="num">{selectedCase.sam_n} / {selectedCase.gt_n}</td></tr>
                   <tr><th>{es ? 'd32 predicho / verdadero (px)' : 'predicted / true d32 (px)'}</th><td className="num">{selectedCase.sam_d32 ?? 'n/a'} / {selectedCase.gt_d32 ?? 'n/a'}</td></tr>
-                  <tr><th>{es ? 'distancia W1 entre distribuciones (px)' : 'distribution W1 distance (px)'}</th><td className="num">{selectedCase.sam_bsd_w?.toFixed(2) ?? 'n/a'}</td></tr>
+                  <tr><th>{es ? 'distancia W1 entre distribuciones (px)' : 'distribution W1 distance (px)'}</th><td className="num">{displayNumber(selectedCase.sam_bsd_w, 2, es, 'n/a')}</td></tr>
                 </tbody>
               </table>
             )}
@@ -661,7 +664,7 @@ function Robustness({ es, methods }: { es: boolean; methods: MethodBenchmarkDoc 
               {conditions.map((condition) => (
                 <div key={condition} className="fs-condition-label"><span>{shortCondition(condition)}</span></div>
               ))}
-              {rows.map((method) => <RobustnessRow key={method.id} method={method} conditions={conditions} />)}
+              {rows.map((method) => <RobustnessRow key={method.id} method={method} conditions={conditions} es={es} />)}
             </div>
           </div>
         </>
@@ -700,11 +703,11 @@ function Robustness({ es, methods }: { es: boolean; methods: MethodBenchmarkDoc 
   );
 }
 
-function RobustnessRow({ method, conditions }: { method: MethodBenchmarkRow; conditions: string[] }) {
+function RobustnessRow({ method, conditions, es }: { method: MethodBenchmarkRow; conditions: string[]; es: boolean }) {
   const values = method.test?.robustness_by_condition ?? {};
   return (
     <>
-      <div className="fs-method-label"><strong>{method.id}</strong><span>{method.name}</span></div>
+      <div className="fs-method-label"><strong>{method.name}</strong></div>
       {conditions.map((condition) => {
         /* A condition with no entry in data/derived/method-benchmark.json test.robustness_by_condition is a
            gap in the evidence, never an AP of 0: it is drawn as a neutral cell reading n/a. The committed
@@ -716,7 +719,7 @@ function RobustnessRow({ method, conditions }: { method: MethodBenchmarkRow; con
               key={`${method.id}-${condition}`}
               className="fs-heat-cell"
               style={{ '--heat': 'var(--color-fg-faint)' } as React.CSSProperties}
-              title={`${method.id} · ${condition}: AP n/a`}
+              title={`${method.name} · ${condition}: AP n/a`}
             >
               <span>n/a</span>
             </div>
@@ -728,9 +731,9 @@ function RobustnessRow({ method, conditions }: { method: MethodBenchmarkRow; con
             key={`${method.id}-${condition}`}
             className="fs-heat-cell"
             style={{ '--heat': heatColor(value) } as React.CSSProperties}
-            title={`${method.id} · ${condition}: AP ${value.toFixed(3)}`}
+            title={`${method.name} · ${condition}: AP ${displayNumber(value, 3, es)}`}
           >
-            <span>{value.toFixed(2)}</span>
+            <span>{displayNumber(value, 2, es)}</span>
           </div>
         );
       })}
@@ -822,25 +825,25 @@ function Temporal({ es, temporal }: { es: boolean; temporal: TemporalBenchmarkDo
               <tr key={sequence.condition_id}>
                 <td>{sequence.condition_id}</td>
                 <td className="num">{sequence.frames}</td>
-                <td className="num">{sequence.idf1.toFixed(3)}</td>
-                <td className="num">{sequence.hota.toFixed(3)}</td>
-                <td className="num">{(sequence.mean_frame_coverage * 100).toFixed(1)}%</td>
+                <td className="num">{displayNumber(sequence.idf1, 3, es)}</td>
+                <td className="num">{displayNumber(sequence.hota, 3, es)}</td>
+                <td className="num">{displayNumber(sequence.mean_frame_coverage * 100, 1, es)}%</td>
                 <td className="num">{sequence.id_switches ?? '-'}</td>
                 <td className="num">{sequence.track_fragmentations}</td>
-                <td className="num">{sequence.event_precision.toFixed(3)} / {sequence.event_recall.toFixed(3)}</td>
-                <td className="num">{sequence.flow_epe_px != null ? sequence.flow_epe_px.toFixed(2) : 'n/a'}</td>
+                <td className="num">{displayNumber(sequence.event_precision, 3, es)} / {displayNumber(sequence.event_recall, 3, es)}</td>
+                <td className="num">{displayNumber(sequence.flow_epe_px, 2, es, 'n/a')}</td>
               </tr>
             ))}
             <tr>
               <td><strong>{es ? 'media' : 'mean'}</strong></td>
               <td className="num">{temporal.sequences.reduce((sum, item) => sum + item.frames, 0)}</td>
-              <td className="num">{temporal.mean_idf1.toFixed(3)}</td>
-              <td className="num">{temporal.mean_hota.toFixed(3)}</td>
+              <td className="num">{displayNumber(temporal.mean_idf1, 3, es)}</td>
+              <td className="num">{displayNumber(temporal.mean_hota, 3, es)}</td>
               <td className="num">-</td>
               <td className="num">-</td>
               <td className="num">{temporal.total_track_fragmentations}</td>
-              <td className="num">{temporal.mean_event_precision.toFixed(3)} / {temporal.mean_event_recall.toFixed(3)}</td>
-              <td className="num">{temporal.mean_flow_epe_px.toFixed(2)}</td>
+              <td className="num">{displayNumber(temporal.mean_event_precision, 3, es)} / {displayNumber(temporal.mean_event_recall, 3, es)}</td>
+              <td className="num">{displayNumber(temporal.mean_flow_epe_px, 2, es)}</td>
             </tr>
           </tbody>
         </table>
@@ -873,7 +876,7 @@ function Temporal({ es, temporal }: { es: boolean; temporal: TemporalBenchmarkDo
    ========================================================================== */
 
 function ErrorAnatomy({ es, methods }: { es: boolean; methods: MethodBenchmarkDoc | null }) {
-  const [selectedId, setSelectedId] = useState('L5');
+  const [selectedId, setSelectedId] = useState(methodKey('L', 5));
   const selected = methods?.methods.find((method) => method.id === selectedId) ?? null;
   const test = selected?.test ?? null;
 
@@ -970,32 +973,32 @@ function ErrorAnatomy({ es, methods }: { es: boolean; methods: MethodBenchmarkDo
                 <tbody>
                   <tr>
                     <td>AP</td>
-                    <td className="num">{test.mean_ap.toFixed(3)}</td>
+                    <td className="num">{displayNumber(test.mean_ap, 3, es)}</td>
                     <td>{es ? 'correspondencia de instancias: ninguna cifra posterior es interpretable sin ella' : 'instance correspondence: no later figure is interpretable without it'}</td>
                   </tr>
                   <tr>
                     <td>PQ</td>
-                    <td className="num">{test.mean_pq != null ? test.mean_pq.toFixed(3) : 'n/a'}</td>
+                    <td className="num">{displayNumber(test.mean_pq, 3, es, 'n/a')}</td>
                     <td>{es ? 'delineado por reconocimiento: separa forma de recuento' : 'outlining times recognition: separates shape from count'}</td>
                   </tr>
                   <tr>
                     <td>{es ? 'frontera F (tolerancia 2 px)' : 'boundary F (2 px tolerance)'}</td>
-                    <td className="num">{test.mean_boundary_fscore != null ? test.mean_boundary_fscore.toFixed(3) : 'n/a'}</td>
+                    <td className="num">{displayNumber(test.mean_boundary_fscore, 3, es, 'n/a')}</td>
                     <td>{es ? 'fidelidad de lamela: un valor alto junto a un AP bajo indica bordes plausibles sin burbujas cerradas' : 'lamella fidelity: a high value next to a low AP indicates plausible edges with no closed bubbles'}</td>
                   </tr>
                   <tr>
                     <td>{es ? 'error relativo de recuento' : 'relative count error'}</td>
-                    <td className="num">{test.mean_count_relative_error != null ? `${(test.mean_count_relative_error * 100).toFixed(1)}%` : 'n/a'}</td>
+                    <td className="num">{test.mean_count_relative_error != null ? `${displayNumber(test.mean_count_relative_error * 100, 1, es)}%` : 'n/a'}</td>
                     <td>{es ? 'sesgo en número de burbujas: arrastra la media de Sauter y la distribución completa' : 'bubble-count bias: drags the Sauter mean and the whole distribution'}</td>
                   </tr>
                   <tr>
                     <td>{es ? 'error relativo de d32' : 'relative d32 error'}</td>
-                    <td className="num">{test.mean_d32_relative_error != null ? `${(test.mean_d32_relative_error * 100).toFixed(1)}%` : 'n/a'}</td>
+                    <td className="num">{test.mean_d32_relative_error != null ? `${displayNumber(test.mean_d32_relative_error * 100, 1, es)}%` : 'n/a'}</td>
                     <td>{es ? 'sesgo del tamaño de proceso: es la variable que consumiría un sensor blando' : 'process-size bias: this is the variable a soft sensor would consume'}</td>
                   </tr>
                   <tr>
                     <td>{es ? 'distancia W1 de distribución (px)' : 'distribution W1 distance (px)'}</td>
-                    <td className="num">{test.mean_bsd_wasserstein != null ? test.mean_bsd_wasserstein.toFixed(2) : 'n/a'}</td>
+                    <td className="num">{displayNumber(test.mean_bsd_wasserstein, 2, es, 'n/a')}</td>
                     <td>{es ? 'error de forma de la distribución, invisible en un solo percentil' : 'distribution shape error, invisible in a single percentile'}</td>
                   </tr>
                 </tbody>
@@ -1028,8 +1031,8 @@ function ErrorAnatomy({ es, methods }: { es: boolean; methods: MethodBenchmarkDo
                       </tr>
                       <tr>
                         <th>{es ? 'precisión / exhaustividad' : 'precision / recall'}</th>
-                        <td className="num">{test.micro.instance_precision.toFixed(3)} / {test.micro.instance_recall.toFixed(3)}</td>
-                        <th>F1</th><td className="num">{test.micro.instance_f1.toFixed(3)}</td>
+                        <td className="num">{displayNumber(test.micro.instance_precision, 3, es)} / {displayNumber(test.micro.instance_recall, 3, es)}</td>
+                        <th>F1</th><td className="num">{displayNumber(test.micro.instance_f1, 3, es)}</td>
                       </tr>
                     </tbody>
                   </table>
@@ -1060,36 +1063,36 @@ function ErrorAnatomy({ es, methods }: { es: boolean; methods: MethodBenchmarkDo
 
 /* Every number in this tab comes from docs/benchmark/02_real-domain-transfer.md and the committed
    artifacts data/derived/real-adjacent-benchmark.json + data/derived/real-adjacent-dataset-manifest.json. */
-type Tier = 'classical' | 'trained' | 'foundation';
+type Tier = 'image-processing' | 'trained' | 'foundation';
 const TRANSFER_ROWS: Array<{ id: string; name: string; tier: Tier; real: number; froth: number }> = [
-  { id: 'L5', name: 'Cellpose-SAM', tier: 'foundation', real: 0.709, froth: 0.510 },
-  { id: 'C1', name: 'Otsu + connected components', tier: 'classical', real: 0.339, froth: 0.065 },
+  { id: methodKey('L', 5), name: 'Cellpose-SAM', tier: 'foundation', real: 0.709, froth: 0.510 },
+  { id: methodKey('C', 1), name: 'Otsu + connected components', tier: 'image-processing', real: 0.339, froth: 0.065 },
   // C7 and C3 carry their post-adoption values: both engines changed on 2026-08-01 and this lane
   // was re-baked from them. C7 rose on both surfaces. C3 rose on froth (0.103 to 0.297 across two
   // corrections, the flooding surface and then its depth) and FELL here (0.182 to 0.216, having
   // dipped to 0.128 between the two), because the adopted negated-intensity flooding surface is a
   // froth mechanism and cell nuclei carry neither a specular highlight nor a Plateau border.
   // Sources: data/derived/real-adjacent-benchmark.json and data/derived/method-benchmark.json.
-  { id: 'C7', name: 'Lamella-valley constrained watershed', tier: 'classical', real: 0.301, froth: 0.233 },
-  { id: 'C5', name: 'H-minima watershed', tier: 'classical', real: 0.264, froth: 0.133 },
-  { id: 'C4', name: 'Distance-transform watershed', tier: 'classical', real: 0.256, froth: 0.198 },
-  { id: 'C3', name: 'Marker-controlled watershed', tier: 'classical', real: 0.216, froth: 0.297 },
-  { id: 'L6', name: 'YOLO froth segmentation', tier: 'trained', real: 0.144, froth: 0.293 },
+  { id: methodKey('C', 7), name: 'Lamella-valley constrained watershed', tier: 'image-processing', real: 0.301, froth: 0.233 },
+  { id: methodKey('C', 5), name: 'H-minima watershed', tier: 'image-processing', real: 0.264, froth: 0.133 },
+  { id: methodKey('C', 4), name: 'Distance-transform watershed', tier: 'image-processing', real: 0.256, froth: 0.198 },
+  { id: methodKey('C', 3), name: 'Marker-controlled watershed', tier: 'image-processing', real: 0.216, froth: 0.297 },
+  { id: methodKey('L', 6), name: 'YOLO froth segmentation', tier: 'trained', real: 0.144, froth: 0.293 },
   // Every row here is measured on the SAME burned 64-image split, so the values stay
   // comparable to each other. N1 was later re-measured alone on a fresh pre-registered
   // 72-sample split at AP 0.045 (verification/p2-domain-randomization.json); that number
   // is not put in this table because no other method has been scored on that surface.
-  { id: 'N1', name: 'LamellaStar', tier: 'trained', real: 0.125, froth: 0.519 },
-  { id: 'L3', name: 'GC-FSegNet', tier: 'trained', real: 0.110, froth: 0.319 },
-  { id: 'L1', name: 'Boundary/distance U-Net', tier: 'trained', real: 0.094, froth: 0.415 },
-  { id: 'C6', name: 'SLIC + RAG merge', tier: 'classical', real: 0.084, froth: 0.019 },
-  { id: 'L2', name: 'Deep-marker watershed', tier: 'trained', real: 0.042, froth: 0.325 },
-  { id: 'L4', name: 'StarDist 2D', tier: 'trained', real: 0.012, froth: 0.112 },
-  { id: 'C2', name: 'Gradient immersion watershed', tier: 'classical', real: 0.000, froth: 0.017 },
+  { id: methodKey('N', 1), name: 'LamellaStar', tier: 'trained', real: 0.125, froth: 0.519 },
+  { id: methodKey('L', 3), name: 'GC-FSegNet', tier: 'trained', real: 0.110, froth: 0.319 },
+  { id: methodKey('L', 1), name: 'Boundary/distance U-Net', tier: 'trained', real: 0.094, froth: 0.415 },
+  { id: methodKey('C', 6), name: 'SLIC + RAG merge', tier: 'image-processing', real: 0.084, froth: 0.019 },
+  { id: methodKey('L', 2), name: 'Deep-marker watershed', tier: 'trained', real: 0.042, froth: 0.325 },
+  { id: methodKey('L', 4), name: 'StarDist 2D', tier: 'trained', real: 0.012, froth: 0.112 },
+  { id: methodKey('C', 2), name: 'Gradient immersion watershed', tier: 'image-processing', real: 0.000, froth: 0.017 },
 ];
 
 function tierLabel(tier: Tier, es: boolean): string {
-  if (tier === 'classical') return es ? 'clásico' : 'classical';
+  if (tier === 'image-processing') return es ? 'procesamiento de imágenes' : 'image processing';
   if (tier === 'trained') return es ? 'entrenado aquí' : 'trained here';
   return es ? 'fundacional, preentrenado fuera y afinado levemente aquí' : 'foundation, pretrained elsewhere, lightly fine-tuned here';
 }
@@ -1132,7 +1135,6 @@ function Transfer({ es }: { es: boolean }) {
         </caption>
         <thead>
           <tr>
-            <th>id</th>
             <th>{es ? 'método' : 'method'}</th>
             <th>{es ? 'nivel' : 'tier'}</th>
             <th className="num">{es ? 'AP real' : 'real AP'}</th>
@@ -1143,12 +1145,11 @@ function Transfer({ es }: { es: boolean }) {
         <tbody>
           {TRANSFER_ROWS.map((row) => (
             <tr key={row.id}>
-              <td>{row.id}</td>
               <td>{row.name}</td>
               <td>{tierLabel(row.tier, es)}</td>
-              <td className="num">{row.real.toFixed(3)}</td>
-              <td className="num">{row.froth.toFixed(3)}</td>
-              <td className="num">{(row.real - row.froth >= 0 ? '+' : '') + (row.real - row.froth).toFixed(3)}</td>
+              <td className="num">{displayNumber(row.real, 3, es)}</td>
+              <td className="num">{displayNumber(row.froth, 3, es)}</td>
+              <td className="num">{(row.real - row.froth >= 0 ? '+' : '') + displayNumber(row.real - row.froth, 3, es)}</td>
             </tr>
           ))}
         </tbody>
@@ -1162,8 +1163,8 @@ function Transfer({ es }: { es: boolean }) {
           data/derived/method-benchmark.json methods[].test.mean_ap. */}
       <p className="measure">
         {es
-          ? 'Agrupado por nivel el patrón es claro, con dos excepciones nombradas: el nivel clásico mejora en promedio 0.071, con cinco de sus siete métodos al alza, los seis modelos entrenados dentro del repositorio caen en promedio 0.243 sin excepción, y el único método aprendido que mejora, 0.199, es el fundacional: no porque no se haya entrenado aquí (sí se afinó, 2 épocas sobre las mismas 192 muestras) sino porque llega con un preentrenamiento externo grande al que esa adaptación apenas lo mueve, mientras los otros seis no tienen más prior que el generador. Pasa a liderar con holgura. Las dos excepciones clásicas son C2, que ya estaba en 0.017 sobre espuma y entrega 0.000 aquí, y C3, que cae de 0.297 a 0.216 desde que el 2026-08-01 adoptó la inundación de la intensidad negada, un mecanismo de espuma que un núcleo celular no ofrece. El nivel clásico también se reordena: C3 lidera todos los ejes del banco sintético y aquí queda quinto de siete, mientras que C1, penúltimo sobre espuma, lidera el nivel clásico sobre imágenes reales. El ranking sintético no transfiere. El método que lidera el banco de espuma cae del primer lugar al octavo sobre imágenes reales, y el nivel clásico, que no tiene un prior aprendido que sobreajustar, sube como nivel. Ese es el resultado, y es la razón por la que existe esta pestaña.'
-          : 'Grouped by tier the pattern is clear, with two named exceptions: the classical tier improves by 0.071 on average, five of its seven methods rising, the six models trained inside the repository fall by 0.243 on average without exception, and the one learned method that improves, by 0.199, is the foundation engine. Not because it was never trained here, since it was fine-tuned for 2 epochs on the same 192 samples, but because it arrives with a large external pretraining that the adaptation barely moves, while the other six have no prior beyond the generator. It becomes the clear leader. The two classical exceptions are C2, already at 0.017 on froth and returning 0.000 here, and C3, which falls from 0.297 to 0.216 since it adopted negated-intensity flooding on 2026-08-01, a froth mechanism a cell nucleus does not offer. The classical tier reorders as well: C3 leads every axis of the synthetic benchmark and is fifth of seven here, while C1, last but one on froth, leads the classical tier on real images. The synthetic ranking does not transfer. The method leading the froth benchmark falls from first to eighth on real images, and the classical tier, which has no learned prior to overfit, rises as a tier. That is the result, and it is why this tab exists.'}
+          ? 'Agrupado por nivel el patrón es claro, con dos excepciones nombradas: el grupo de procesamiento de imágenes mejora en promedio 0.071, con cinco de sus siete métodos al alza, los seis modelos entrenados dentro del repositorio caen en promedio 0.243 sin excepción, y el único método aprendido que mejora, 0.199, es el fundacional: no porque no se haya entrenado aquí (sí se afinó, 2 épocas sobre las mismas 192 muestras) sino porque llega con un preentrenamiento externo grande al que esa adaptación apenas lo mueve, mientras los otros seis no tienen más prior que el generador. Pasa a liderar con holgura. Las dos excepciones de procesamiento de imágenes son gradient immersion watershed, que ya estaba en 0.017 sobre espuma y entrega 0.000 aquí, y marker-controlled watershed, que cae de 0.297 a 0.216 desde que el 2026-08-01 adoptó la inundación de la intensidad negada, un mecanismo de espuma que un núcleo celular no ofrece. El grupo de procesamiento de imágenes también se reordena: marker-controlled watershed lidera todos los ejes del banco sintético y aquí queda quinto de siete, mientras que Otsu + connected components, penúltimo sobre espuma, lidera el grupo de procesamiento de imágenes sobre imágenes reales. El ranking sintético no transfiere. El método que lidera el banco de espuma cae del primer lugar al octavo sobre imágenes reales, y el grupo de procesamiento de imágenes, que no tiene un prior aprendido que sobreajustar, sube como nivel. Ese es el resultado, y es la razón por la que existe esta pestaña.'
+          : 'Grouped by tier the pattern is clear, with two named exceptions: the image-processing group improves by 0.071 on average, five of its seven methods rising, the six models trained inside the repository fall by 0.243 on average without exception, and the one learned method that improves, by 0.199, is the foundation engine. Not because it was never trained here, since it was fine-tuned for 2 epochs on the same 192 samples, but because it arrives with a large external pretraining that the adaptation barely moves, while the other six have no prior beyond the generator. It becomes the clear leader. The two image-processing exceptions are gradient immersion watershed, already at 0.017 on froth and returning 0.000 here, and marker-controlled watershed, which falls from 0.297 to 0.216 since it adopted negated-intensity flooding on 2026-08-01, a froth mechanism a cell nucleus does not offer. The image-processing group reorders as well: marker-controlled watershed leads every axis of the synthetic benchmark and is fifth of seven here, while Otsu + connected components, last but one on froth, leads the image-processing group on real images. The synthetic ranking does not transfer. The method leading the froth benchmark falls from first to eighth on real images, and the image-processing group, which has no learned prior to overfit, rises as a tier. That is the result, and it is why this tab exists.'}
       </p>
 
       {/* Source: docs/benchmark/02_real-domain-transfer.md "What this does and does not say about N1"
@@ -1251,8 +1252,8 @@ function Transfer({ es }: { es: boolean }) {
       <Callout variant="honest" title={es ? 'El resumen honesto, exacto y estrecho' : 'The honest summary, exact and narrow'}>
         <p className="measure">
           {es
-            ? 'La tabla de posiciones de espuma es un resultado específico del generador, y nada en este repositorio demuestra todavía que algún método sea bueno sobre espuma real. Eso seguirá siendo cierto hasta que existan datos reales de espuma. La evidencia adyacente sostiene una sola afirmación, que la escalera de métodos sobrevive o no a fotografías reales de instancias densas y en contacto bajo ajustes hechos para espuma; no sostiene, bajo ninguna circunstancia, una afirmación sobre exactitud de flotación, porque son núcleos celulares: no hay espuma, no hay física de lamela, no hay coalescencia de burbujas, no hay brillo especular de una superficie mojada y no hay escala física.'
-            : 'The froth leaderboard is a generator-specific result, and nothing in this repository yet demonstrates that any method is good at real froth. That remains true until real froth data exists. The adjacent evidence supports one statement only, that the method ladder does or does not survive real photographs of dense touching instances under froth-fitted settings; it does not support, under any circumstances, a statement about flotation accuracy, because these are cell nuclei: there is no froth, no lamella physics, no bubble coalescence, no specular glare from a wet surface, and no physical scale.'}
+            ? 'La tabla de posiciones de espuma es un resultado específico del generador, y nada en este repositorio demuestra todavía que algún método sea bueno sobre espuma real. Eso seguirá siendo cierto hasta que existan datos reales de espuma. La evidencia adyacente sostiene una sola afirmación: si el orden comparativo de los métodos sobrevive o no a fotografías reales de instancias densas y en contacto bajo ajustes hechos para espuma. No sostiene, bajo ninguna circunstancia, una afirmación sobre exactitud de flotación, porque son núcleos celulares: no hay espuma, no hay física de lamela, no hay coalescencia de burbujas, no hay brillo especular de una superficie mojada y no hay escala física.'
+            : 'The froth leaderboard is a generator-specific result, and nothing in this repository yet demonstrates that any method is good at real froth. That remains true until real froth data exists. The adjacent evidence supports one statement only: whether the comparative method order survives real photographs of dense touching instances under froth-fitted settings. It does not support, under any circumstances, a statement about flotation accuracy, because these are cell nuclei: there is no froth, no lamella physics, no bubble coalescence, no specular glare from a wet surface, and no physical scale.'}
         </p>
       </Callout>
 
@@ -1302,8 +1303,8 @@ function Provenance({ es, methods, temporal }: {
           missing cells or compute metadata; a green artifact-inventory check cannot override the gate). */}
       <p className="measure">
         {es
-          ? 'La traza de liberación cierra el círculo. El artefacto de comparación une los resultados de los quince métodos, y el reporte de liberación registra su resumen criptográfico, el de cada uno de los ocho manifiestos de corrida (los siete métodos clásicos no tienen artefacto entrenado que resumir, así que su campo de corrida queda nulo en vez de rellenarse) y el de los quince reportes temporales, uno por método registrado. La puerta rechaza un registro incompleto o evidencia ausente, y rechaza además una celda ausente o metadatos de cómputo ausentes, de modo que la cobertura no es una afirmación editorial sino un campo verificado. El experimento legado del navegador se conserva como artefacto histórico separado y no reemplaza ni se ordena por encima de la comparación retenida vigente.'
-          : 'The release trace closes the loop. The comparison artifact joins the results of all fifteen methods, and the release report records its cryptographic digest, that of each of the eight run manifests (the seven classical methods have no trained artifact to digest, so their run field is null rather than filled in), and that of the fifteen temporal reports, one per registered method. The gate rejects an incomplete registry or missing evidence, and it additionally rejects a missing cell or missing compute metadata, so coverage is not an editorial claim but a verified field. The legacy browser experiment is retained as a separate historical artifact and neither replaces nor ranks above the current held-out comparison.'}
+          ? 'La traza de liberación cierra el círculo. El artefacto de comparación une los resultados de los quince métodos, y el reporte de liberación registra su resumen criptográfico, el de cada uno de los ocho manifiestos de corrida (los siete métodos de procesamiento de imágenes no tienen artefacto entrenado que resumir, así que su campo de corrida queda nulo en vez de rellenarse) y el de los quince reportes temporales, uno por método registrado. La puerta rechaza un registro incompleto o evidencia ausente, y rechaza además una celda ausente o metadatos de cómputo ausentes, de modo que la cobertura no es una afirmación editorial sino un campo verificado. El experimento legado del navegador se conserva como artefacto histórico separado y no reemplaza ni se ordena por encima de la comparación retenida vigente.'
+          : 'The release trace closes the loop. The comparison artifact joins the results of all fifteen methods, and the release report records its cryptographic digest, that of each of the eight run manifests (the seven image-processing methods have no trained artifact to digest, so their run field is null rather than filled in), and that of the fifteen temporal reports, one per registered method. The gate rejects an incomplete registry or missing evidence, and it additionally rejects a missing cell or missing compute metadata, so coverage is not an editorial claim but a verified field. The legacy browser experiment is retained as a separate historical artifact and neither replaces nor ranks above the current held-out comparison.'}
       </p>
 
       {/* Source: docs/architecture/03_the-gate.md (live only within bounded download, memory, runtime and
@@ -1311,8 +1312,8 @@ function Provenance({ es, methods, temporal }: {
           the web copies derived evidence at build and replays 180 method-case pairs without recomputing). */}
       <p className="measure">
         {es
-          ? 'La puerta de cómputo decide qué corre en el navegador, y existe para proteger la validez científica, no para lucir una demostración. Una carga es de ejecución en vivo solo cuando el navegador puede ejecutar el mismo método dentro de límites acotados de descarga, memoria, tiempo de ejecución y dependencias; si no, corre fuera de línea y la web reproduce evidencia compacta. Tres métodos clásicos tienen gemelos en el lenguaje de la web que pasaron las comprobaciones de paridad entre navegador y ejecución fuera de línea sobre las dieciséis condiciones. Los motores pesados, las comprobaciones de las bibliotecas científicas, el entrenamiento y las evaluaciones de la prueba intocada se quedan fuera de línea, y lo que la web muestra de ellos son los ciento noventa y cinco pares método-caso ya calculados y comprometidos, con sus métricas retenidas y sus hallazgos negativos, incluso cuando no hay acelerador ni acceso a un repositorio de modelos.'
-          : 'The compute gate decides what runs in the browser, and it exists to protect scientific validity, not to showcase a demo. A workload is live only when the browser can execute the same method within bounded download, memory, runtime and dependency constraints; otherwise it runs offline and the web replays compact evidence. Three classical methods have twins in the web language that passed the browser-versus-offline parity checks across all sixteen conditions. Heavy engines, the scientific-library baselines, training and untouched-test evaluations stay offline, and what the web shows of them is the one hundred and ninety-five already-computed, committed method-case pairs, with their held-out metrics and their negative findings, even when no accelerator or model hub is available.'}
+          ? 'La puerta de cómputo decide qué corre en el navegador, y existe para proteger la validez científica, no para lucir una demostración. Una carga es de ejecución en vivo solo cuando el navegador puede ejecutar el mismo método dentro de límites acotados de descarga, memoria, tiempo de ejecución y dependencias; si no, corre fuera de línea y la web reproduce evidencia compacta. Tres métodos de procesamiento de imágenes tienen gemelos en el lenguaje de la web que pasaron las comprobaciones de paridad entre navegador y ejecución fuera de línea sobre las dieciséis condiciones. Los motores pesados, las comprobaciones de las bibliotecas científicas, el entrenamiento y las evaluaciones de la prueba intocada se quedan fuera de línea, y lo que la web muestra de ellos son los ciento noventa y cinco pares método-caso ya calculados y comprometidos, con sus métricas retenidas y sus hallazgos negativos, incluso cuando no hay acelerador ni acceso a un repositorio de modelos.'
+          : 'The compute gate decides what runs in the browser, and it exists to protect scientific validity, not to showcase a demo. A workload is live only when the browser can execute the same method within bounded download, memory, runtime and dependency constraints; otherwise it runs offline and the web replays compact evidence. Three image-processing methods have twins in the web language that passed the browser-versus-offline parity checks across all sixteen conditions. Heavy engines, the scientific-library baselines, training and untouched-test evaluations stay offline, and what the web shows of them is the one hundred and ninety-five already-computed, committed method-case pairs, with their held-out metrics and their negative findings, even when no accelerator or model hub is available.'}
         {' '}<Cite id="onnxruntimeweb" paren /> <Cite id="webgpu" paren />
       </p>
 
@@ -1347,8 +1348,8 @@ function Provenance({ es, methods, temporal }: {
                   <td>{es ? 'puerta de afirmación' : 'claim gate'}</td>
                   <td>{es ? 'umbral predeclarado y liderazgo' : 'predeclared threshold and leadership'}</td>
                   <td>
-                    AP {methods.current_bar.threshold.toFixed(2)}
-                    {methods.current_bar.leader ? ` · ${methods.current_bar.leader.id} ${methods.current_bar.leader.mean_ap.toFixed(3)}` : ''}
+                    AP {displayNumber(methods.current_bar.threshold, 2, es)}
+                    {methods.current_bar.leader ? ` · ${es ? 'líder medido' : 'measured leader'} ${displayNumber(methods.current_bar.leader.mean_ap, 3, es)}` : ''}
                     {' · '}
                     {methods.current_bar.beyond_sota_claim
                       ? (es ? 'afirmación de superioridad: sí' : 'superiority claim: yes')
@@ -1431,7 +1432,7 @@ function TwoSurfacesFigure({ es }: { es: boolean }) {
         <text className="dg-box-sub" x="638" y="72" textAnchor="middle">180 {es ? 'pares reproducidos' : 'replayed pairs'}</text>
         <text className="dg-box-sub" x="638" y="88" textAnchor="middle">{es ? 'AP nulo en el control vacío' : 'null AP on the empty control'}</text>
 
-        <rect className="dg-box good" x="530" y="186" width="216" height="72" rx="9" />
+        <rect className="dg-box fs-good" x="530" y="186" width="216" height="72" rx="9" />
         <text className="dg-box-title" x="638" y="212" textAnchor="middle">{es ? 'prueba intocada' : 'untouched test'}</text>
         <text className="dg-box-sub" x="638" y="232" textAnchor="middle">960 {es ? 'celdas comparables' : 'comparable cells'}</text>
         <text className="dg-box-sub" x="638" y="248" textAnchor="middle">{es ? 'umbral AP 0.30' : 'AP 0.30 threshold'}</text>
@@ -1477,7 +1478,7 @@ function LeakageFigure({ es }: { es: boolean }) {
 
         <path className="dg-edge" d="M104 198V240" markerEnd="url(#lk-a)" />
         <path className="dg-edge" d="M296 198V240" markerEnd="url(#lk-a)" />
-        <rect className="dg-box good" x="60" y="244" width="280" height="44" rx="9" />
+        <rect className="dg-box fs-good" x="60" y="244" width="280" height="44" rx="9" />
         <text className="dg-box-sub" x="200" y="271" textAnchor="middle">{es ? 'una sola división (2 de 12 en prueba)' : 'one split only (2 of 12 in test)'}</text>
 
         <line className="dg-grid" x1="410" y1="30" x2="410" y2="296" />
@@ -1591,13 +1592,13 @@ function explainError(
     const { leader, methodId } = context;
     if (leader && leader.id === methodId) {
       return es
-        ? `La correspondencia de instancias es la más fuerte del banco, con el AP retenido más alto del artefacto (${leader.mean_ap.toFixed(3)}), así que el error restante hay que leerlo en recuento y morfometría antes de usar la salida como variable de proceso.`
-        : `Instance correspondence is the strongest in the benchmark, holding the artifact’s highest held-out AP (${leader.mean_ap.toFixed(3)}), so the remaining error must be read through count and morphometry before the output is used as a process variable.`;
+        ? `La correspondencia de instancias es la más fuerte del banco, con el AP retenido más alto del artefacto (${displayNumber(leader.mean_ap, 3, es)}), así que el error restante hay que leerlo en recuento y morfometría antes de usar la salida como variable de proceso.`
+        : `Instance correspondence is the strongest in the benchmark, holding the artifact’s highest held-out AP (${displayNumber(leader.mean_ap, 3, es)}), so the remaining error must be read through count and morphometry before the output is used as a process variable.`;
     }
     const comparison = leader
       ? (es
-        ? `, ${(leader.mean_ap - ap).toFixed(3)} por debajo del líder ${leader.id} (AP ${leader.mean_ap.toFixed(3)})`
-        : `, ${(leader.mean_ap - ap).toFixed(3)} below the leader ${leader.id} (AP ${leader.mean_ap.toFixed(3)})`)
+        ? `, ${displayNumber(leader.mean_ap - ap, 3, es)} por debajo del líder del banco (AP ${displayNumber(leader.mean_ap, 3, es)})`
+        : `, ${displayNumber(leader.mean_ap - ap, 3, es)} below the benchmark leader (AP ${displayNumber(leader.mean_ap, 3, es)})`)
       : '';
     return es
       ? `La correspondencia de instancias está entre las más fuertes del banco${comparison}, así que el error restante hay que leerlo en recuento y morfometría antes de usar la salida como variable de proceso.`

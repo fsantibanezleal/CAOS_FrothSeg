@@ -23,15 +23,17 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import numpy as np
 import torch
 
 ROOT = Path(__file__).resolve().parents[1]
-WORK = Path("E:/_Temp/frothseg-r1")
+WORK = Path(os.environ.get("CAOS_TEMP_ROOT", tempfile.gettempdir())) / "frothseg-r1"
 
 # Every model trained by a loop with the defect, with the config recorded in its committed
 # run.json. Copied from those manifests, not retyped from memory.

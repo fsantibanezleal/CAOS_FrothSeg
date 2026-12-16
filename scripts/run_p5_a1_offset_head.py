@@ -38,8 +38,8 @@ pass  = delta_mean_ap > 0.03744 AND fine-froth mean merges strictly lower AND co
 null  = anything else, including a large AP gain that improves only one of the two error
         directions. A null is published as a null.
 
-    python scripts/run_p5_a1_offset_head.py --work-root E:/_Temp/p5-a1-offset \
-        --published-member-root E:/_Temp/n1-v3
+    python scripts/run_p5_a1_offset_head.py --work-root <external-root>/p5-a1-offset \
+        --published-member-root <external-root>/n1-v3
 """
 
 from __future__ import annotations

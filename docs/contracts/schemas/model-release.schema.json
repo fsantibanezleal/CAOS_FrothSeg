@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.invalid/schemas/model-release.schema.json",
+  "title": "FrothSeg model release document",
+  "description": "Common envelope for run, parity, calibration, and configuration documents stored with a model release. Model tests enforce method-specific fields and hashes.",
+  "type": "object"
+}

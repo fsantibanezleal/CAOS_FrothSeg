@@ -23,12 +23,13 @@ frozen base was specialised into the froth product, so the mapping is legible; i
    four upload-only methods, C1, C3, C4, and legacy SlimSAM, plus replay of all
    15 offline methods across the 13 canonical cases.
 8. **Showcase.** `python -m fslab.pipeline showcase` converts the 15-by-13
-   canonical result matrix into 180 compact label/preview pairs consumed by all
+   canonical result matrix into compact label/preview pairs consumed by all
    ten workbench views.
 9. **Architecture modal.** `frontend/src/architecture.ts` supplies the modal
-   config; five hand-authored themed SVGs under `public/svg/tech/` are passed to
+   config; five hand-authored themed SVGs under `frontend/src/assets/architecture/` are passed to
    the `AppShell` config in `main.tsx`. See [guide 05](05_architecture-modal.md).
-10. **Verify + version.** `scripts/setup`, `scripts/precompute`, `pytest`, then `cd frontend && npm run build`;
+10. **Verify + version.** `scripts/setup.ps1` (or `scripts/setup.sh`), `scripts/precompute.ps1` (or
+    `scripts/precompute.sh`), `pytest`, then `cd frontend && npm run build`;
    `CHANGELOG.md` (`X.XX.XXX`, `0.x` while the froth-state layer uses proxy labels) with a tag per release.
 
 The base is frozen; only the core (engine, stages, visualisations, cases, content) is specialised. Editing the

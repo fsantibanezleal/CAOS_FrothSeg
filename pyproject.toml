@@ -1,6 +1,6 @@
 # FrothSeg · the offline engine package (fslab, ADR-0057 product-repo archetype).
-# The EXAMPLE engine is numpy-only on purpose (an instantly-installable, no-hang reference); a real product pins
-# its research-chosen SOTA engines in data-pipeline/requirements.txt and documents them in docs/frameworks/.
+# The lightweight core stays NumPy-compatible; the full product pins its scientific and GPU engines in the
+# lane-specific requirement files and documents their execution contracts in docs/frameworks/.
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
@@ -15,7 +15,7 @@ requires-python = ">=3.11"
 # The CAOS product line is standardized on MIT (line-wide decision, 2026-07-14).
 license = { text = "MIT" }
 authors = [{ name = "Felipe Santibáñez-Leal" }]
-dependencies = ["numpy>=1.26"]
+dependencies = ["numpy==2.4.6"]
 
 [tool.setuptools.packages.find]
 where = ["data-pipeline"]

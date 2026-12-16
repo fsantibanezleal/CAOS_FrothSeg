@@ -18,8 +18,8 @@ guard from `scripts/ingest_bbbc038.py` and is required to draw whole groups at a
 counts, mask statistics and per-sample metrics are not computed for the fresh members.
 
     .venv-gpu/Scripts/python.exe scripts/preregister_phase2_data.py \
-        --pool-root E:/_Temp/bbbc038/extracted \
-        --archive E:/_Temp/bbbc038/stage1_train.zip
+        --pool-root <external-root>/bbbc038/extracted \
+        --archive <external-root>/bbbc038/stage1_train.zip
 """
 
 from __future__ import annotations

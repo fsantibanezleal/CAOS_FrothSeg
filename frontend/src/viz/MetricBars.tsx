@@ -9,12 +9,16 @@
  *  thin with a 4px rounded data-end anchored to the baseline, and the value text wears an ink
  *  token rather than the bar colour.
  */
+import { useShellLang } from '@fasl-work/caos-app-shell';
+import { displayNumber } from '../lib/numberFormat';
+
 export function MetricBars({
   rows, caption,
 }: {
   rows: Array<{ label: string; value: number | null | undefined; hint?: string }>;
   caption?: string;
 }) {
+  const es = useShellLang() === 'es';
   const shown = rows.filter((r) => typeof r.value === 'number' && Number.isFinite(r.value));
   if (shown.length === 0) return null;
 
@@ -26,14 +30,14 @@ export function MetricBars({
         return (
           <div className="fs-metricbar" key={row.label}>
             <span className="fs-metricbar-l" title={row.hint}>{row.label}</span>
-            <div className="fs-metricbar-t" role="img" aria-label={`${row.label} ${value.toFixed(3)}`}>
+            <div className="fs-metricbar-t" role="img" aria-label={`${row.label} ${displayNumber(value, 3, es)}`}>
               <i style={{ width: `${pct}%` }} />
             </div>
-            <span className="fs-metricbar-v">{value.toFixed(3)}</span>
+            <span className="fs-metricbar-v">{displayNumber(value, 3, es)}</span>
           </div>
         );
       })}
-      {caption && <p className="fs-hint small">{caption}</p>}
+      {caption && <p className="fs-hint fs-small">{caption}</p>}
     </div>
   );
 }

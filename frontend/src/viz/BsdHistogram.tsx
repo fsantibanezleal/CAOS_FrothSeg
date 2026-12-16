@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useShellLang } from '@fasl-work/caos-app-shell';
+import { displayNumber } from '../lib/numberFormat';
 
 // Interactive bubble-size-distribution histogram (React + SVG). Bins the per-bubble equivalent diameters and
 // draws them with hover readout (bin range + count + fraction), D10/D50/D90 + Sauter-d32 markers, and an
@@ -20,6 +22,7 @@ export function BsdHistogram({
   ariaLabel: string;
   height?: number;
 }) {
+  const es = useShellLang() === 'es';
   const hostRef = useRef<HTMLDivElement>(null);
   const [w, setW] = useState(600);
   const [active, setActive] = useState<number | null>(null);
@@ -60,7 +63,7 @@ export function BsdHistogram({
     return { lo, hi, edges, counts, maxCount, markers: { d10: pct(10), d50: pct(50), d90: pct(90), d32 } };
   }, [series, bins]);
 
-  if (!model) return <p className="fs-hint small">No bubbles to plot.</p>;
+  if (!model) return <p className="fs-hint fs-small">No bubbles to plot.</p>;
 
   const padL = 34, padR = 10, padT = 8, padB = 26;
   const plotW = Math.max(40, w - padL - padR);
@@ -73,14 +76,14 @@ export function BsdHistogram({
     <div ref={hostRef} style={{ width: '100%', position: 'relative' }}>
       <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', flexWrap: 'wrap', marginBottom: '0.2rem' }}>
         {series.map((s, i) => (
-          <span key={s.label} className="fs-hint small" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+          <span key={s.label} className="fs-hint fs-small" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
             <span style={{ width: 10, height: 10, background: s.color ?? (i === 0 ? 'var(--color-accent)' : 'var(--color-fg-faint)'), display: 'inline-block', borderRadius: 2 }} />
             {s.label}
           </span>
         ))}
         {active != null && (
-          <span className="fs-hint small mono" style={{ marginLeft: 'auto' }}>
-            {model.edges[active].toFixed(1)}-{model.edges[active + 1].toFixed(1)} {unit}: {series.map((_, si) => model.counts[si][active]).join(' / ')}
+          <span className="fs-hint fs-small fs-mono" style={{ marginLeft: 'auto' }}>
+            {displayNumber(model.edges[active], 1, es)}-{displayNumber(model.edges[active + 1], 1, es)} {unit}: {series.map((_, si) => model.counts[si][active]).join(' / ')}
           </span>
         )}
       </div>
@@ -111,7 +114,7 @@ export function BsdHistogram({
           </g>
         ))}
         {[model.lo, (model.lo + model.hi) / 2, model.hi].map((d, i) => (
-          <text key={i} x={xOf(d)} y={height - 8} textAnchor="middle" fill="var(--color-fg-faint)">{d.toFixed(0)}</text>
+          <text key={i} x={xOf(d)} y={height - 8} textAnchor="middle" fill="var(--color-fg-faint)">{displayNumber(d, 0, es)}</text>
         ))}
         <text x={padL + plotW / 2} y={height - 0} textAnchor="middle" fill="var(--color-fg-faint)">equivalent diameter ({unit})</text>
       </svg>

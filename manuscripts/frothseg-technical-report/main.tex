@@ -1,0 +1,803 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,tabularx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\docversion}{v0.06.006}
+\newcommand{\docdate}{16 December 2026}
+\newcommand{\versiondoi}{10.5281/zenodo.25303621}
+\newcommand{\conceptdoi}{10.5281/zenodo.25303620}
+\setlength{\parskip}{0.55em}
+\setlength{\parindent}{0pt}
+\title{FrothSeg: Reproducible Instance Segmentation and Temporal Evidence for Flotation Froth}
+\author{Faena Scientific Computing}
+\date{\docdate}
+\begin{document}
+\maketitle
+\begin{center}Version \docversion\quad Version DOI: \versiondoi\quad Concept DOI: \conceptdoi\end{center}
+\begin{abstract}Flotation-froth images are process observations whose useful variables arise only after touching bubble caps have been separated into traceable instances. FrothSeg is an offline-first implementation and evidence system for that task. It includes seven deterministic image-processing pipelines, seven learned or prompted reference engines, and the LamellaStar research model under one data, training, inference, evaluation, export, and replay contract. The canonical still benchmark contains 960 method-case evaluations over 64 held-out synthetic cases and fifteen engines; the temporal benchmark contains 600 prediction frames across five eight-frame sequences. Synthetic ground truth permits exact instance and boundary scoring, but it does not establish plant accuracy. A separate real microscopy lane tests transfer to dense touching objects without presenting microscopy as flotation froth. The report specifies the complete pipeline, mathematical definitions, method mechanisms, artifact schemas, validation strategy, and companion-web boundary. On the controlled synthetic test, the three-seed LamellaStar ensemble reaches mean AP 0.5186 and the fine-tuned Cellpose-SAM reference reaches 0.5099. Their difference of 0.0087 is smaller than the independently measured ensemble spread of 0.0118, so the evidence does not support a superiority claim. The adjacent-domain result of 0.0446 further demonstrates that a synthetic ranking does not transfer automatically. The product therefore publishes reusable implementation evidence while keeping release acceptance blocked until a licensed, calibrated, real froth test set satisfies preregistered criteria.\end{abstract}
+\section{Introduction}
+\label{sec:report-introduction}
+Figure~\ref{fig:report-domain-boundary} identifies the evidentiary transition that remains unresolved after the controlled and adjacent-domain experiments.
+A camera sees intensity and texture while process interpretation requires bubble populations, interfaces, persistence, and calibrated scale. Instance masks connect pixels to size distributions and temporal identities, but only when source and method provenance remain attached. The repository therefore separates implementation completeness from evidence sufficient for plant acceptance.
+
+The product owns ingestion, generation, splitting, training, calibration, inference, evaluation, export, visualization, and documentation. A static companion application replays selected committed artifacts and offers bounded local inference for engines separately validated in the browser. The web surface neither trains models nor recomputes canonical benchmark claims.
+
+Exact synthetic labels support controlled diagnostic experiments, while real microscopy supplies an openly licensed adjacent-domain stress test. These domains answer different questions and retain separate names, tables, and conclusions. No adjacent image is described as flotation froth and no synthetic score is reported as plant accuracy.
+
+The central result is a complete comparison contract spanning fifteen engines, 64 held-out cases, and temporal sequences. The contract joins masks, morphometry, uncertainty, resource measurements, model provenance records, and immutable replay artifacts. Release remains blocked without licensed calibrated real froth evidence, even when software and artifact checks pass.
+
+The report is organized around the chain by which an image becomes admissible evidence. It first defines the instance and temporal tasks, then fixes data lineage and artifact contracts, specifies every implemented mechanism, and finally separates controlled performance from transfer and release acceptance. This order matters because a numerical result cannot be interpreted before its source, task privileges, decoder, and aggregation are known. The objective is not to select a winner from a table in isolation; it is to make each result reproducible, falsifiable, and bounded to the question its data can answer.
+
+Readers can therefore trace any headline value back to a case set, executable engine, immutable configuration, prediction payload, and metric definition.
+
+That trace is the unit of review.
+The implementation and evaluation build on thresholding, watershed morphology, region primitives, dense prediction, star-convex detection, foundation segmentation, tracking metrics, and froth vision research \cite{otsu1979,vincent1991,meyer1994,soille2004,achanta2012,sadr1997,wang2003,wang2015,ronneberger2015,schmidt2018,stringer2021,pachitariu2025,kirillov2023,ravi2024,lin2014,kirillov2019,luiten2021,milan2016,aldrich2010,fu2019,aurenhammer1987,ljosa2012,vanderwalt2014,harris2020,virtanen2020,paszke2019,buslaev2020,dice1945,jaccard1912,villani2008,bland1986,efron1993,brier1950,he2016,ioffe2015}.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=18mm,box/.style={draw,rounded corners,minimum width=33mm,minimum height=10mm,align=center},>=Latex]
+\node[box] (a) {Synthetic exact truth}; \node[box,right=of a] (b) {Common protocol}; \node[box,right=of b] (c) {Plant release gate};
+\draw[->,thick] (a)--(b); \draw[->,thick] (b)--(c);
+\end{tikzpicture}
+\caption{Evidence domains remain explicitly separated: exact synthetic truth supports controlled measurement, while plant acceptance requires licensed calibrated flotation-froth observations.}\label{fig:report-domain-boundary}
+\end{figure}
+\section{Problem formulation}
+\label{sec:report-problem}
+Figure~\ref{fig:report-task} connects the validated image, exclusive instance population, and downstream descriptors without treating foreground area as the final object.
+Let an image be a bounded intensity array and let its unknown bubble population be a set of non-overlapping instance supports. A segmenter maps the validated image and a declared configuration to an integer label field. For real uploads the target is unknown, so the system returns measurements without accuracy claims.
+
+Touching caps create a topology problem because one bright connected component can contain several physical bubbles. Useful engines introduce markers, distances, boundaries, radial support, prompts, or learned offsets to recover separate instances. A single pixel score cannot describe merges, splits, missed objects, or spurious fragments.
+
+Equivalent diameter and Sauter diameter summarize different moments of the segmented population. The pipeline retains per-instance area, perimeter, solidity, eccentricity, and distribution quantiles before any aggregate is formed. Physical units are withheld until calibration metadata supplies a valid length-per-pixel value.
+
+A framewise mask set does not by itself define identity, birth, death, merge, split, or persistence. Registered sequences add association and event records under explicit initialization rules. Prompted propagation and unprompted discovery remain distinct tasks in both ranking and interpretation.
+
+The downstream scientific quantity is a population, not merely a foreground region. Two predictions with similar pixel overlap can imply different bubble counts, size tails, surface-area moments, and temporal events when one merges contacts and the other fragments caps. The formulation therefore treats object recognition, boundary placement, morphometry, and identity as coupled but non-interchangeable outcomes. Accuracy is defined only where exact target labels exist; descriptive measurements from an upload are returned with provenance and calibration status but without a fabricated correctness estimate.
+
+At the domain level, the desired mapping is conditional on camera optics, illumination, scale, operating regime, and annotation convention. Those variables determine which visual structures correspond to physical interfaces. A domain shift can change $P(X)$, the labeling relation $P(Y\mid X)$, or both. The controlled generator permits intervention on declared factors, whereas an authentic study is required to estimate behavior under the coupled conditions of a real cell. This distinction defines why transfer evidence is informative yet insufficient for acceptance.
+\begin{equation}f_{\theta}: (X,c)\mapsto \hat Y,\qquad \hat Y\in\mathbb{N}_0^{H\times W}.\end{equation}
+\begin{equation}\mathrm{IoU}(A,B)=\frac{|A\cap B|}{|A\cup B|},\qquad \mathrm{AP}=\frac{1}{10}\sum_{t=0.50}^{0.95}\frac{\mathrm{TP}_t}{\mathrm{TP}_t+\mathrm{FP}_t+\mathrm{FN}_t}.\end{equation}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=18mm,box/.style={draw,rounded corners,minimum width=33mm,minimum height=10mm,align=center},>=Latex]
+\node[box] (a) {Validated frame}; \node[box,right=of a] (b) {Instance population}; \node[box,right=of b] (c) {Descriptors and tracks};
+\draw[->,thick] (a)--(b); \draw[->,thick] (b)--(c);
+\end{tikzpicture}
+\caption{The segmentation task transforms a camera field into separated bubble instances, physical descriptors only when calibrated, and auditable temporal identities.}\label{fig:report-task}
+\end{figure}
+\section{Notation}
+\label{sec:report-notation}
+Table~\ref{tab:report-notation} fixes the units and roles of the symbols reused by every engine and evaluator.
+An input frame uses height, width, and normalized intensity, while zero in a label image denotes background. Ground-truth objects and predicted objects are indexed sets rather than colors in a preview. All array order, polarity, dimensionality, and connectivity choices are part of the data contract.
+
+Area, perimeter, equivalent diameter, and shape descriptors are computed from instance support in pixel coordinates. Scale converts only the final length quantities and cannot repair uncertain boundaries. Degenerate empty populations propagate an explicit unavailable value instead of a fabricated zero percentile.
+
+A bipartite one-to-one assignment determines matched objects at each overlap threshold. True positives, false positives, and false negatives are pooled or macro-averaged only under a named aggregation. Boundary matching uses a declared tolerance and remains separate from region overlap.
+
+Frame index, track identity, and event identity are distinct keys. Association scores use overlap and continuity evidence after registration, while native prompted propagation records its initialization. Identity metrics cannot be compared across tasks with different access to the first-frame truth.
+
+Configuration $c$ includes preprocessing, checkpoint or deterministic parameters, decoder thresholds, task initialization, and declared software environment. Method identity is therefore broader than a model filename. A result indexed by $(i,m,c)$ refers to one case, one registered engine, and one immutable configuration; changing any member creates another result. Unavailable measurements use an explicit null state, while zero retains its mathematical meaning. This distinction prevents missing objects, empty populations, absent scale, and genuine zero error from collapsing into the same stored value.
+
+Distribution notation follows the same discipline. Quantiles are defined only for nonempty populations, Wasserstein distance compares empirical diameter distributions in compatible units, and aggregation never mixes calibrated lengths with pixels. Temporal measures are indexed by sequence and initialization regime. Confidence refers to model or ensemble evidence under a declared procedure, not to an uncalibrated probability of correctness for an uploaded image.
+
+Every table states the aggregation and unit needed to interpret its values, and no display color carries numerical meaning outside the stored label or metric.
+\begin{equation}d_{\mathrm{eq},i}=2\sqrt{A_i/\pi},\qquad d_{32}=\frac{\sum_i d_{\mathrm{eq},i}^{3}}{\sum_i d_{\mathrm{eq},i}^{2}}.\end{equation}
+\begin{equation}\mathrm{PQ}=\underbrace{\frac{\sum_{(g,p)\in M}\mathrm{IoU}(g,p)}{|M|}}_{\mathrm{SQ}}\underbrace{\frac{|M|}{|M|+\frac12|U_g|+\frac12|U_p|}}_{\mathrm{RQ}}.\end{equation}
+\begin{table}[ht]
+\centering\small
+\caption{Principal symbols connect image arrays, instance supports, matched pairs, distribution summaries, and temporal identity measurements across every engine.}\label{tab:report-notation}
+\begin{tabular}{lll}\toprule Symbol & Meaning & Unit \\ \midrule
+$X$ & validated image & normalized intensity \\
+$Y,\hat Y$ & truth and prediction & integer labels \\
+$d_{32}$ & Sauter mean diameter & pixel or calibrated length \\
+$M$ & one-to-one matches & pairs \\
+\bottomrule\end{tabular}
+\end{table}
+\section{Data and data contracts}
+\label{sec:report-data}
+Figure~\ref{fig:report-data-lineage} shows where source rights, grouping, preprocessing, and derived evidence remain connected, while Table~\ref{tab:report-data} distinguishes the full matrices from the selected showcase.
+Each source has an identity, license status, domain label, acquisition route, digest, and permissible use before it reaches a split. The synthetic generator records latent parent groups so related renderings cannot cross train, validation, and test boundaries. Unlicensed or ambiguously classified inputs are refused rather than copied into a convenient cache.
+
+The canonical untouched test contains 64 synthetic samples across sixteen conditions and exact instance truth. Conditions vary size regime, density, glare, blur, defocus, illumination, loading, and other declared image factors. Synthetic generation supports exact diagnostics but is not used as evidence of process-plant validity.
+
+Five sequences contain eight frames each with registered truth and explicit motion or event structure. All fifteen engines produce the 600 prediction frames required by the temporal matrix, while association creates 75 engine-sequence records. Native prompted video results are reported separately because initialization changes the task.
+
+The real microscopy lane uses an openly licensed dense-object dataset as adjacent-domain evidence. Its labels and acquisition physics differ from flotation froth, so the lane tests transfer failure rather than plant performance. A licensed calibrated real-froth held-out set remains the unresolved external requirement.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=18mm,box/.style={draw,rounded corners,minimum width=33mm,minimum height=10mm,align=center},>=Latex]
+\node[box] (a) {Source registry}; \node[box,right=of a] (b) {Leakage-safe split}; \node[box,right=of b] (c) {Derived evidence};
+\draw[->,thick] (a)--(b); \draw[->,thick] (b)--(c);
+\end{tikzpicture}
+\caption{Data lineage keeps source license, latent grouping, split membership, preprocessing provenance record, and derived evidence connected without leaking test information.}\label{fig:report-data-lineage}
+\end{figure}
+\begin{table}[ht]
+\centering\small
+\caption{Canonical evidence sizes show the complete offline still and temporal workloads rather than only the smaller website selection.}\label{tab:report-data}
+\begin{tabular}{lll}\toprule Artifact & Cardinality & Interpretation \\ \midrule
+still matrix & 15 x 64 = 960 & held-out evaluations \\
+temporal matrix & 15 x 5 x 8 = 600 & prediction frames \\
+showcase & 12 still, 5 sequences & selected immutable replay \\
+\bottomrule\end{tabular}
+\end{table}
+\subsection{Derived artifact contract}\label{sec:contract-derived}
+Every committed JSON document declares its schema and version before a consumer reads results. The producer connects method, case, configuration, metrics, compute metadata, and digests to the masks or summaries that generated them. If a requested case or benchmark cell is absent, the consumer reports unavailable and does not compute a substitute.
+The website copies canonical artifacts into its static payload and verifies their declared shape. Replay decodes recorded labels and metrics while preserving case and engine selectors across analysis tabs. A source-build mismatch fails the artifact gate rather than presenting stale evidence.
+
+Contract evolution is additive within a compatible version and explicit when consumer behavior must change. Producers validate cardinality, label bounds, finite numeric values, referenced paths, and digests before promotion; consumers repeat the checks relevant to safe interpretation. A document that is syntactically valid but points to an absent mask is incomplete. This boundary lets the web, notebooks, and batch evaluators share evidence without inferring undocumented defaults.
+\subsection{Model release contract}\label{sec:contract-model}
+Each learned engine has a run record connecting graph, checkpoint, calibration, export, and parity evidence. Inference refuses absent or mismatched weights and reports the model identity whose asset could not be resolved. Training remains an explicit offline operation and is never triggered by replay or CI.
+Normalized input tensors and declared calibration form the model input boundary, while dense fields or instance labels form the output boundary. Official runtimes remain official and compact exports require numerical parity evidence before promotion. Large weights may remain external, but their immutable digests and acquisition instructions are mandatory.
+
+The release record distinguishes native checkpoint, optimizer recovery state, inference export, and ensemble membership. Each asset has a role and cannot silently stand in for another. Parity tolerances are declared for dense values and final labels because a small tensor deviation may change an instance decoder discontinuously. An unresolved weight, incompatible graph, or failed parity fixture blocks inference rather than selecting a fallback model under the same method name.
+\section{System architecture}
+\label{sec:report-architecture}
+Figure~\ref{fig:report-architecture} locates the promotion boundary between scientific production and public replay.
+That boundary is enforced by separate environments, manifests, and admission checks.
+The Python package owns source validation, generation, splitting, training, calibration, batch inference, evaluation, and export. Registry dispatch ensures that every engine uses the same case identities and metric implementation. CI validates committed evidence but does not regenerate training or canonical benchmarks.
+
+A run becomes eligible only after completeness, provenance, shape, digest, and model checks pass. Promotion writes compact immutable evidence while keeping raw datasets, bulky checkpoints, and disposable caches outside Git. A green inventory is necessary but does not override the real-froth scientific gate.
+
+The static application presents all fifteen precomputed engines for selected cases and sequences. Local uploads expose only engines whose browser behavior is separately tested, and they return morphology without unknown accuracy. Heavy Python and CUDA implementations are never imitated by a visual approximation in JavaScript.
+
+Missing data, weights, routes, or decoding support produce an explicit unavailable state. Selectors and analysis tabs remain visible when the selected artifact is empty so absence can be understood rather than mistaken for a broken interface. Version locks keep documentation, artifacts, frontend consumers, and deployment payload coherent.
+
+The architecture also defines recovery boundaries for expensive work. Source acquisition, cache construction, training, batch inference, evaluation, and promotion write separate provenance records, allowing interruption to resume before repeating a costly completed stage. Promotion is transactional: validation occurs in a staging root and the published compact tree is replaced only after completeness checks pass. This design protects canonical evidence from partial jobs while keeping raw and recoverable material outside the application payload.
+
+Registries bind human-readable method identifiers to executable entry points, required environments, checkpoints, decoders, and task lanes. They prevent a missing dependency from being replaced by a similarly named local approximation. The same registry drives completeness checks, batch scheduling, and publication manifests, so adding an engine necessarily extends the data and evidence obligations visible to tests and documentation.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=18mm,box/.style={draw,rounded corners,minimum width=33mm,minimum height=10mm,align=center},>=Latex]
+\node[box] (a) {Offline science}; \node[box,right=of a] (b) {Versioned artifacts}; \node[box,right=of b] (c) {Replay and upload};
+\draw[->,thick] (a)--(b); \draw[->,thick] (b)--(c);
+\end{tikzpicture}
+\caption{The architecture separates expensive scientific production from immutable artifact promotion and browser replay, preserving a bounded upload lane for local interaction.}\label{fig:report-architecture}
+\end{figure}
+\begin{algorithm}[ht]
+\caption{Offline production, qualification, and promotion of a canonical segmentation evidence release}\label{alg:report-pipeline}
+\begin{algorithmic}[1]
+\State Validate the source registry, licenses, latent groups, and requested split
+\State Train or resolve the declared engine without touching the test partition
+\State Run batch inference and write case-level masks with compute provenance records
+\State Evaluate the common still and temporal metrics
+\State Reject incomplete cells, mismatched digests, or absent model evidence
+\State Promote compact artifacts for immutable replay
+\end{algorithmic}
+\end{algorithm}
+\section{Methods}\label{sec:report-methods}
+Figure~\ref{fig:report-method-families} relates evidence types to instance-formation mechanisms, while Table~\ref{tab:report-methods} records the retained decoder for each family.
+\subsection{Otsu threshold and connected components}
+\label{sec:method-otsu}
+Otsu thresholding supplies the deliberately simple end of the comparison. Let the normalized gray levels be partitioned at threshold $t$ into two classes with probabilities $\omega_0(t)$ and $\omega_1(t)$ and means $\mu_0(t)$ and $\mu_1(t)$. The selected threshold maximizes $\omega_0\omega_1(\mu_0-\mu_1)^2$, so the decision is determined by the frame histogram rather than by a bubble model. This property makes the route inexpensive and fully deterministic, but it also means that spatial evidence enters only after thresholding. A glare patch and a valid cap with the same intensity are indistinguishable at the decision stage.
+
+Sensitivity analysis varies the threshold only on the validation role and records the resulting component-count curve. A stable operating interval is preferable to an isolated optimum because small camera-exposure changes should not multiply or erase objects abruptly. The analysis also stratifies by glare, loading, blur, and size regime: histogram bimodality can be strong in one condition and absent in another. When no stable interval exists, the limitation is reported rather than concealed by a case-specific threshold. Computational cost is dominated by the histogram and a linear connected-component pass, making this route an interpretable lower bound for both accuracy and resource demand. Its simplicity also provides a checksum-like diagnostic for preprocessing: if an ostensibly equivalent normalized frame changes the Otsu mask, the difference can be traced to decoding, intensity scaling, or morphology before any learned model is involved.
+
+Foreground polarity is resolved from the declared image convention before connected components are computed. The implementation fixes neighborhood connectivity, closes only the gaps permitted by the recorded morphology radius, removes components below the calibrated area floor, and relabels the survivors in row-major order. These details are part of the method because changing four-connectivity to eight-connectivity can merge diagonal contacts, while an area filter can erase genuine small bubbles. The emitted label map therefore carries the threshold, polarity, connectivity, cleanup radius, and minimum area that produced it.
+
+The mechanism has a characteristic failure signature. Under-separation occurs when adjacent bright caps share a bridge above the threshold; false positives occur when specular highlights detach from the underlying bubble geometry; missed instances occur when low-contrast caps fall into the background class. Illumination gradients can create all three errors in one frame because a single global threshold cannot adapt across the field of view. The error decomposition is consequently interpreted with the intensity histogram and component geometry, not as an unexplained low aggregate score.
+
+This baseline remains scientifically useful even when stronger methods outperform it. It tests how much of the task can be explained by global contrast and topology alone, provides a stable reference for preprocessing changes, and reveals whether a learned model is merely reproducing threshold behavior. It also offers a low-cost monitoring route when a deployment environment cannot support a larger runtime, provided the operating images resemble the calibrated intensity regime. That operational possibility does not convert the controlled synthetic estimate into plant accuracy.
+
+Evaluation uses exactly the held-out cases and one-to-one matcher used by the other engines. Instance overlap, boundary displacement, object count, bubble-size distribution, and resource use are retained separately because a merged component may preserve foreground area while corrupting the population. The browser consumes only promoted masks and measurements; it cannot retune the threshold or silently create a new canonical result. Re-running the method with another calibration creates a new configuration identity and a new artifact set.
+A global variance-minimizing threshold partitions intensity and connected bright support becomes an instance. The full pathway is invoked by the offline registry and emits an integer label map whose zero value denotes background. Its output is meaningful only after foreground polarity, connectivity, and area filtering are recorded.
+\begin{equation}\hat Y_{1}=D_{1}\!\left(F_{1}(N(X);\theta_{1}),\,\tau_{1}\right),\qquad \hat Y_{1}(p)\in\mathbb{N}_0.\end{equation}
+
+
+It supplies a deterministic under-separation reference with no learned parameters.
+
+The pathway intentionally exposes merges when adjacent caps remain connected.
+\begin{equation}Q_{1}=\frac{1}{10}\sum_{t\in\{0.50,0.55,\ldots,0.95\}}\frac{\mathrm{TP}_t}{\mathrm{TP}_t+\mathrm{FP}_t+\mathrm{FN}_t}.\end{equation}
+
+
+
+\subsection{Gradient immersion watershed}
+\label{sec:method-immersion}
+The immersion route begins with a morphological or differential gradient whose magnitude represents topographic relief. Low-gradient interiors form catchment basins and strong transitions act as ridges during flooding. Regional minima are filtered before immersion so that insignificant texture does not become an object seed. The implementation fixes the gradient operator, footprint, boundary handling, minima suppression, foreground support, and watershed connectivity. Without those choices the phrase ``watershed'' is insufficient to reproduce the segmentation because each choice changes the number and placement of basins.
+
+Scale enters twice: the gradient footprint determines which transitions become ridges, and minima suppression determines which depressions become objects. Their interaction is examined through condition-stratified marker counts and basin-area distributions rather than tuned independently to a headline AP. A large footprint may bridge a narrow lamella while suppressing sensor noise; a small footprint may preserve that lamella while responding to every highlight edge. The chosen configuration is therefore a compromise supported by validation evidence, not a universal physical scale. Resource profiling separates relief construction from flooding so that improvements in segmentation are not confused with a more expensive operator. Repeated runs on the same input must yield identical labels and digests, which also tests deterministic behavior of plateau and queue handling in the scientific-library implementation.
+
+Cross-condition review relates ridge continuity to the known rendering factors. Blur should weaken narrow relief, glare should introduce internal relief, and dense loading should increase basin contact. Observing those signatures supports a mechanistic interpretation; their absence warns that preprocessing is dominating the route. The same review checks that boundary padding does not create artificial catchments near the frame edge. These controls make the immersion result comparable across cases without pretending that one gradient scale is intrinsic to every froth image.
+
+Flooding proceeds in nondecreasing relief order from the admitted minima. When fronts meet, the decoder either records a watershed line or resolves the tie according to the fixed library semantics. The foreground mask limits propagation into background, while the minima-distance rule prevents nearly coincident seeds from generating degenerate slivers. Labels are compacted only after flooding, so relabeling cannot change adjacency or topology. The resulting object map is therefore an explicit consequence of the relief and seed set rather than an opaque postprocessing stage.
+
+The method is sensitive to a different image property than the global-threshold baseline. It can separate objects whose interiors share intensity when a ridge exists at their contact, but it can fragment a single textured cap into many basins. Glare produces steep internal ridges, sensor noise creates shallow minima, and defocus removes the very relief needed to preserve a lamella. Minima suppression trades fragmentation against merging; calibration on the validation role is required because consulting the untouched test would turn that tradeoff into leakage.
+
+Diagnostic interpretation therefore examines the seed count, flooded adjacency, and ridge map beside the final instances. An excess of seeds predicts split errors; an absent contact ridge predicts a merge; a foreground-mask leak predicts basins that invade non-bubble regions. These intermediate objects remain reproducible from the stored configuration and allow a reviewer to distinguish a bad relief surface from a bad flooding decision. The distinction is valuable when a downstream learned field is later substituted for the raw gradient.
+
+The common evaluator matches the flooded instances to exact truth over the declared overlap thresholds and reports boundary, count, distribution, timing, and memory evidence independently. The route is retained as a classical topographic comparator, not as a claim that gradient flooding is universally adequate for flotation imagery. Its deterministic CPU implementation gives a useful resource reference, while its condition-specific failures establish which visual regimes require learned or domain-informed cues. Canonical masks are produced offline and replayed unchanged by the companion site.
+A morphological gradient defines relief and selected minima seed an immersion simulation. The full pathway is invoked by the offline registry and emits an integer label map whose zero value denotes background. Minimum separation and foreground restriction are part of the measured configuration.
+\begin{equation}\hat Y_{2}=D_{2}\!\left(F_{2}(N(X);\theta_{2}),\,\tau_{2}\right),\qquad \hat Y_{2}(p)\in\mathbb{N}_0.\end{equation}
+
+
+The method tests whether edge relief alone can separate touching caps.
+
+Textured highlights can generate too many catchment basins.
+\begin{equation}Q_{2}=\frac{1}{10}\sum_{t\in\{0.50,0.55,\ldots,0.95\}}\frac{\mathrm{TP}_t}{\mathrm{TP}_t+\mathrm{FP}_t+\mathrm{FN}_t}.\end{equation}
+
+
+
+\subsection{Marker-controlled watershed}
+\label{sec:method-marker}
+Marker-controlled watershed separates seed construction from basin growth. Bright regional maxima are extracted from the normalized image after the declared smoothing and prominence operations, then each accepted maximum becomes an object hypothesis. Flooding occurs on a negated intensity or derived relief within foreground support. This structure encodes a concrete froth assumption: a visible cap contributes a localized highlight that can anchor one bubble. The assumption is testable and its violations are visible in the marker map.
+
+Marker quality is examined at three levels. Detection analysis asks whether each true instance contains an admitted marker; multiplicity analysis asks whether one instance contains several; exclusion analysis asks whether a marker lies in background or glare. These are diagnostic correspondences, not additional training labels for the test set. They explain whether changing prominence would plausibly correct the observed failure or merely trade one error for another. The flooding stage is then assessed conditional on correct marker cardinality, isolating boundary assignment from hypothesis formation. This conditional reading is especially useful for comparing the classical marker route with the learned deep-marker network: both expose seeds, but one derives them from brightness and the other from supervised representation. Shared diagnostics allow that comparison without pretending that their evidence sources are equivalent.
+
+The method also tests the stability of highlight evidence under monotone intensity changes. Ranking of maxima may survive a global rescaling, but prominence and saturation plateaus may not. Validation therefore includes the declared normalization and rejects per-case manual adjustments. Marker coordinates are expressed in the original image frame after preprocessing transforms are inverted, which keeps overlays and geometric error interpretable. This bookkeeping is necessary to compare marker failures with lamella and centre evidence from other engines.
+
+Marker prominence, minimum spacing, border admission, plateau handling, and foreground cleanup are all frozen by validation. Plateaus require deterministic tie handling because a saturated highlight may otherwise create an arbitrary set of maxima. Closely spaced maxima are ordered by response and suppressed by the calibrated neighborhood, while markers outside valid support are rejected before flooding. The label of a retained marker is preserved through the watershed so that a split or merge can be traced back to a particular hypothesis.
+
+The main advantage over unconstrained immersion is control of oversegmentation: texture that modifies the relief cannot create an instance unless it also survives marker selection. The corresponding risk is marker failure. A broad glare region may collapse several bubbles into one plateau, a bubble may carry several specular peaks, and a watery or defocused surface may carry no reliable peak. These cases produce merge, split, and miss patterns respectively, even when the flooding surface itself contains a useful lamella.
+
+For that reason the evaluation retains marker count and spatial distribution as causal diagnostics. Comparing marker count with truth count is not an accuracy substitute, but it reveals whether failure occurred before or during flooding. Boundary error localizes a poor basin frontier, whereas correct frontiers paired with missing objects implicate seed generation. This separation of causes makes the method a useful bridge between classical highlight analysis and learned marker networks.
+
+All marker parameters are calibrated without reading the test role, and every held-out case is decoded under the same recorded rule. The common metrics preserve object overlap, boundary quality, size distribution, count, latency, and memory rather than reducing performance to a single threshold. The method remains interpretable under negative results because its markers and relief can be inspected directly. Promoted artifacts include the final instances and sufficient provenance to reproduce the marker construction offline; the website never generates replacement markers.
+Bright regional maxima supply markers that flood the negated intensity surface. The full pathway is invoked by the offline registry and emits an integer label map whose zero value denotes background. Marker depth and flooding surface are versioned separately because exchanging either changes the algorithm.
+\begin{equation}\hat Y_{3}=D_{3}\!\left(F_{3}(N(X);\theta_{3}),\,\tau_{3}\right),\qquad \hat Y_{3}(p)\in\mathbb{N}_0.\end{equation}
+
+
+The construction reflects the observable highlight cue used in flotation imagery.
+
+Specular saturation can merge or multiply the markers.
+\begin{equation}Q_{3}=\frac{1}{10}\sum_{t\in\{0.50,0.55,\ldots,0.95\}}\frac{\mathrm{TP}_t}{\mathrm{TP}_t+\mathrm{FP}_t+\mathrm{FN}_t}.\end{equation}
+
+
+
+\subsection{Distance-transform watershed}
+\label{sec:method-distance}
+Distance-transform watershed replaces appearance relief with foreground geometry. After a binary support mask is established, each foreground pixel receives its Euclidean distance to the nearest background pixel. Local maxima of this field approximate centres of inscribed discs and become candidate markers; flooding the negative distance expands those markers toward the support boundary. The method is therefore invariant to intensity variation inside an already accepted component, but it inherits every error made by the foreground mask.
+
+Geometric sensitivity is quantified through perturbations of support cleanup and peak spacing on validation cases. The analysis records when object count changes, how far markers move, and whether bubble-size quantiles remain stable. A peak that disappears under a one-pixel boundary perturbation is weak evidence for a separate instance; a peak that persists across cleanup settings is stronger. This persistence view does not alter the canonical decoder, but it explains brittle predictions. Distance computation and peak search are deterministic and scale approximately with image area, so the route also separates algorithmic complexity from learned inference cost. Where pixel scale is available, marker spacing can be reported in calibrated units; otherwise the report explicitly retains pixel units and avoids a physical interpretation.
+
+Distance maxima are further compared with medial-axis branch structure. A stable maximum at a substantial branch supports a distinct interior, whereas a short spur often follows a jagged support boundary. The implementation does not replace the selected peak rule with skeleton heuristics, but this diagnostic identifies whether cleanup or marker logic deserves revision. It also highlights a fundamental ambiguity: a connected binary silhouette alone may not contain enough information to decide how many physical bubbles produced it.
+
+Peak extraction fixes the minimum separation, absolute or relative peak height, border policy, and plateau rule. These parameters have physical consequences: minimum separation defines the smallest centre-to-centre spacing the decoder can resolve, while the height floor suppresses markers in narrow protrusions. The implementation records pixel scale when it is known and otherwise reports distances in pixels. It does not imply a physical bubble diameter from uncalibrated imagery.
+
+Nearly convex bubbles with distinct interior maxima are the favorable regime. A narrow neck between touching supports allows two peaks to survive even when no intensity ridge is present. Conversely, elongated, crescent-shaped, or heavily occluded objects may contain several local maxima and fragment. Strong foreground erosion can separate objects before flooding, while dilation can eliminate a useful neck. These operations are held fixed so the geometric route remains a reproducible comparator rather than a manually adjusted visualization.
+
+Intermediate evidence includes the binary support, distance field, admitted peaks, and watershed lines. A merge paired with a single broad maximum indicates inadequate geometric separation; a split paired with several comparable maxima indicates shape-induced ambiguity; a miss with no foreground support belongs to preprocessing rather than the decoder. Reading those states beside the final error categories prevents a failure of support estimation from being attributed to watershed mechanics.
+
+The shared test and metric contract permits direct comparison with intensity-gradient and learned-field routes. Overlap scores measure recovered objects, boundary measures expose displaced support, and distribution errors show whether the predicted population remains useful after merges or fragments. Runtime and memory characterize the cost of the exact distance transform and peak search. All computations occur in the offline pipeline; the companion interface reads the resulting labels, fields, and measurements without recalibration.
+Peaks of the exact euclidean distance transform seed a watershed over negative distance. The full pathway is invoked by the offline registry and emits an integer label map whose zero value denotes background. Foreground cleanup, peak distance, watershed lines, and connectivity are fixed in the run record.
+\begin{equation}\hat Y_{4}=D_{4}\!\left(F_{4}(N(X);\theta_{4}),\,\tau_{4}\right),\qquad \hat Y_{4}(p)\in\mathbb{N}_0.\end{equation}
+
+
+The pathway provides a geometry-driven comparator independent of appearance gradients.
+
+Convex separated caps produce stable centres while narrow necks control splits.
+\begin{equation}Q_{4}=\frac{1}{10}\sum_{t\in\{0.50,0.55,\ldots,0.95\}}\frac{\mathrm{TP}_t}{\mathrm{TP}_t+\mathrm{FP}_t+\mathrm{FN}_t}.\end{equation}
+
+
+
+\subsection{H-minima watershed}
+\label{sec:method-hmin}
+The H-minima construction controls watershed complexity by suppressing minima shallower than a calibrated depth. Applied to the normalized negative-distance surface, morphological reconstruction raises insignificant depressions while retaining deeper basins associated with substantial interiors. The parameter $h$ is expressed relative to the frame's distance range in this implementation, making it comparable across image sizes only after the support and normalization conventions have been fixed.
+
+Validation traces the complete basin hierarchy as $h$ increases rather than selecting a value from a single score. Each disappearance merges a child basin into a parent and changes the implied object population. The useful regime is one in which shallow numerical basins vanish before stable bubble interiors collapse. This hierarchy makes the merge-fragmentation tradeoff explicit and can reveal that no common $h$ serves all size conditions. In that case the fixed method remains a benchmark of the limitation; it is not converted into a per-image adaptive rule after test inspection. Morphological reconstruction is also checked for idempotence and deterministic connectivity. Those properties matter because a nominally identical rerun must reproduce marker labels and promoted digests across the declared environment.
+
+The hierarchy is summarized by persistence depth, basin area, and the object event caused by each merge. This connects a morphological control parameter to changes in count and size distribution rather than only to overlap AP. A parameter that improves large-object overlap while collapsing the small-object tail is not considered uniformly beneficial. Reporting this tradeoff is particularly important for froth analysis, where population statistics may be the downstream quantity of interest.
+
+Unlike a learned confidence, $h$ has a direct topographic interpretation but no universal physical value. Its admissible range is stored with normalization evidence, and out-of-range values fail configuration validation. This prevents a percentage calibrated on one distance convention from being applied silently to another.
+
+This route differs from explicit peak-spacing rules. Rather than selecting maxima by pairwise distance, it asks whether a candidate basin has sufficient topographic persistence. Increasing $h$ merges shallow basins and reduces fragmentation; decreasing it admits weak basins and can split textured or irregular supports. Reconstruction connectivity and border treatment are recorded because they determine whether a depression is connected to a deeper neighbor and therefore whether it survives.
+
+The scientific question is whether persistent interior geometry is a more stable object cue than raw local maxima. It can be advantageous when distance fields contain small numerical undulations, yet it remains vulnerable when two true bubbles form one deep basin or when a single irregular bubble contains multiple deep lobes. The normalized parameter also couples the decision to the largest interior of each frame, so a mixture of very coarse and very fine bubbles can compress the useful depth range for small objects.
+
+Diagnostics retain the original distance field, reconstructed surface, residual minima, markers, and final flooding. The depth of a suppressed minimum explains a merge induced by aggressive filtering, while a surviving pair of deep minima explains a split that is intrinsic to the support geometry. Condition-level summaries are especially important because the best $h$ for sparse coarse bubbles need not be appropriate for dense microbubble fields.
+
+Calibration uses the validation role and is frozen before the common held-out test is evaluated. Results are reported with instance overlap, boundary quality, count and size-distribution error, resource measurements, and the exact reconstruction configuration. A lower fragmentation rate is not automatically an improvement if it increases merging or distorts the bubble-size distribution. The method is retained as a topology-aware classical comparator and is replayed from offline artifacts rather than recomputed interactively.
+Shallow minima are suppressed on a normalized negative-distance surface before flooding. The full pathway is invoked by the offline registry and emits an integer label map whose zero value denotes background. The value is calibrated without consulting the untouched test partition.
+\begin{equation}\hat Y_{5}=D_{5}\!\left(F_{5}(N(X);\theta_{5}),\,\tau_{5}\right),\qquad \hat Y_{5}(p)\in\mathbb{N}_0.\end{equation}
+
+
+Normalization makes the depth a fraction of each frame's deepest interior rather than a pixel length.
+
+The residual depth changes the balance between fragmentation and merging.
+\begin{equation}Q_{5}=\frac{1}{10}\sum_{t\in\{0.50,0.55,\ldots,0.95\}}\frac{\mathrm{TP}_t}{\mathrm{TP}_t+\mathrm{FP}_t+\mathrm{FN}_t}.\end{equation}
+
+
+
+\subsection{SLIC and region-adjacency merging}
+\label{sec:method-slic}
+SLIC begins from an intentional oversegmentation in a joint appearance-position space. Cluster centres are initialized on a regular grid, moved away from high-gradient locations, and iteratively updated from nearby pixels using the recorded compactness and spatial scale. The resulting superpixels are not interpreted as bubbles. They are atomic regions from which the adjacency graph builds larger hypotheses while preserving explicit neighborhood relations.
+
+Graph analysis retains the number of nodes, edge-weight distribution, merge sequence, and final component sizes. These quantities expose whether failure comes from an unsuitable superpixel scale or from the edge criterion. If a true lamella is already crossed by a node, no graph threshold can restore it; if the lamella is represented by an edge but that edge is merged early, the adjacency evidence is at fault. Validation therefore explores segment scale before merge threshold and freezes both jointly. Complexity depends on pixel assignment, graph construction, and priority-queue updates; those stages are timed separately so a dense graph is not mistaken for a cheap deterministic reference. Deterministic initialization and edge ordering are verified because otherwise identical configurations could yield different merge trees.
+
+Region descriptors are recomputed after every accepted merge, so the chosen linkage rule affects later edge costs. The report records whether similarity uses means, boundary contrast, or another aggregate and does not treat these formulations as interchangeable. Merge-tree inspection can reveal cascades in which one early error absorbs several otherwise valid regions. Such cascades are characteristic of agglomerative decoding and differ from simultaneous flooding failures.
+
+The final labels are checked for connectedness and complete assignment of admitted superpixels. Orphan nodes, disconnected labels, or order-dependent digests fail the route before evaluation. These invariants ensure that poor scientific performance remains distinguishable from an invalid graph implementation.
+
+Each graph edge joins superpixels that share a boundary and carries the declared similarity evidence, including intensity contrast and optionally boundary support. Region merging processes admissible edges in deterministic order, updates region statistics, and stops when no edge satisfies the calibrated criterion. Segment count, compactness, connectivity enforcement, edge weighting, merge threshold, and tie order are all part of the configuration. Reordering equal edges can change topology, so deterministic ordering is required.
+
+This mechanism offers a useful alternative to flooding because it can integrate evidence along an entire shared boundary. It is nevertheless exposed to errors in the initial tessellation. A lamella that cuts through a superpixel cannot be recovered by later merging, while highlights may create superpixel borders inside a cap and prevent regions from joining. Very small bubbles can disappear when the requested superpixel scale is too coarse, and overly fine tessellation increases graph size and sensitivity to local texture.
+
+The retained graph supports causal inspection. Under-segmentation can be traced to a low-cost edge that joined two caps, fragmentation to an expensive internal edge that blocked a merge, and boundary displacement to a superpixel that crossed the true seam. These explanations are different from watershed marker failures and justify keeping the method even when its aggregate score is not competitive. They also indicate whether a learned edge classifier could improve the route without changing its region representation.
+
+Evaluation converts the final graph regions to the common integer-label contract and applies the same one-to-one matching, boundary, population, timing, and memory measures as every other engine. Graph construction cost is reported rather than hidden inside preprocessing. Calibration cannot use the untouched test, and every promoted mask retains the graph parameters and input digest. The browser visualizes selected graph-derived masks but never performs SLIC clustering or adjacency merging online.
+Locally coherent superpixels are merged by adjacency and intensity evidence. The full pathway is invoked by the offline registry and emits an integer label map whose zero value denotes background. Segment count, compactness, merge threshold, and graph update order are persisted.
+\begin{equation}\hat Y_{6}=D_{6}\!\left(F_{6}(N(X);\theta_{6}),\,\tau_{6}\right),\qquad \hat Y_{6}(p)\in\mathbb{N}_0.\end{equation}
+
+
+This route tests an oversegmentation primitive that does not depend on watershed flooding.
+
+Specular texture can attract superpixel boundaries away from lamellae.
+\begin{equation}Q_{6}=\frac{1}{10}\sum_{t\in\{0.50,0.55,\ldots,0.95\}}\frac{\mathrm{TP}_t}{\mathrm{TP}_t+\mathrm{FP}_t+\mathrm{FN}_t}.\end{equation}
+
+
+
+\subsection{Lamella-valley constrained watershed}
+\label{sec:method-valley}
+The lamella-valley route encodes a froth-specific observation: the film between neighboring caps often appears as a narrow dark structure even when each cap has multiple highlights. A black top-hat transform compares the image with its morphological closing and emphasizes dark features smaller than the selected structuring element. Thresholded valley evidence modifies the flooding mask or relief, while cleaned bright interiors provide candidate basins. This separates the seam cue from the centre cue rather than demanding one highlight per object.
+
+The valley response is evaluated as a boundary detector before its use in instance decoding. Precision near true seams, recall along contacts, continuity, and response inside caps reveal whether morphology captures the intended structure. A disconnected but correctly localized valley may still be useful when combined with markers, whereas a continuous internal ridge can be harmful. Condition-stratified analysis tests how glare, defocus, motion, and loading alter these properties. The study also records the response to illumination flattening because top-hat morphology is scale-selective rather than fully illumination invariant. These diagnostics connect a domain prior to observable evidence and prevent the phrase ``lamella-aware'' from serving as an unsupported explanation.
+
+Orientation and curvature are retained in the seam analysis because a structuring element can favor particular line geometries. Circular closing may preserve curved films but respond differently to long straight shadows. The decoder therefore reports whether admitted valleys connect foreground boundaries, terminate inside a cap, or form closed internal loops. Those topological classes provide a more informative explanation of false splits than valley-pixel accuracy alone.
+
+Valley and interior evidence are never allowed to overwrite each other without a recorded rule. Their conflict map is retained, exposing pixels where a strong seam crosses strong cap support. Concentrated conflict under glare or defocus identifies precisely where the domain prior becomes ambiguous and where a learned fusion model may be justified.
+
+The structuring-element shape and radius define the spatial scale at which a dark line is considered a lamella. A radius that is too small follows sensor texture; one that is too large responds to broad illumination trends and vessel shadows. Valley threshold, interior cleanup, marker spacing, and watershed connectivity are calibrated together because an aggressive seam mask can cut a genuine cap while a weak mask leaves touching caps connected. Border behavior is fixed to avoid manufacturing seams at the image edge.
+
+Its favorable regime contains visible films under uneven illumination or cluttered highlight patterns. It can outperform highlight markers when one bubble carries several bright points, because the separation evidence lies between objects rather than within them. The cue fails when films are washed out by glare, motion blur, or defocus, and it can confuse dark texture, dirt, or deep internal shading with a physical boundary. These conditions are represented explicitly in condition-level diagnostics.
+
+The implementation retains the top-hat response, admitted valley pixels, cleaned cap support, markers, and flooded labels. A split aligned with an internal dark ridge implicates false seam evidence; a merge across a visible retained valley implicates marker or flooding logic; a merge with no valley response implicates image evidence. This chain makes the classical domain prior falsifiable and allows the reviewer to see exactly where it succeeds or breaks.
+
+The final instances enter the shared overlap, boundary, count, morphometry, resource, and failure-category evaluation. Boundary scores are especially informative because a valley can be close to the true film even when the surrounding support produces imperfect overlap. No result is extrapolated to plant imagery without calibrated real froth. Parameters and intermediate digests are produced offline, and the companion application replays the accepted artifacts without approximating the morphology in browser code.
+A black-top-hat response isolates dark seams and cleaned cap interiors seed constrained flooding. The full pathway is invoked by the offline registry and emits an integer label map whose zero value denotes background. Structuring-element radius, seam threshold, cap cleanup, and flooding mask remain auditable.
+\begin{equation}\hat Y_{7}=D_{7}\!\left(F_{7}(N(X);\theta_{7}),\,\tau_{7}\right),\qquad \hat Y_{7}(p)\in\mathbb{N}_0.\end{equation}
+
+
+It tests a domain-informed separation cue under glare and uneven illumination.
+
+The construction targets valleys between bubbles rather than one highlight per bubble.
+\begin{equation}Q_{7}=\frac{1}{10}\sum_{t\in\{0.50,0.55,\ldots,0.95\}}\frac{\mathrm{TP}_t}{\mathrm{TP}_t+\mathrm{FP}_t+\mathrm{FN}_t}.\end{equation}
+
+
+
+\subsection{Boundary and distance U-Net with watershed}
+\label{sec:method-unet}
+This learned route predicts dense fields whose semantics correspond directly to the geometric decoder. The foreground head estimates valid support, the boundary head estimates contact seams, and the distance head estimates interior depth. A shared encoder provides multiscale context while the decoder restores spatial resolution through skip connections. The network does not emit final object identifiers; the recorded watershed converts calibrated fields into instances, keeping representation learning separate from object assignment.
+
+Field-level validation reports calibration curves and spatial errors in addition to final instance metrics. Foreground reliability indicates whether probabilities can support a fixed threshold; boundary distance measures whether seam evidence is merely weak or spatially displaced; distance-field residuals are stratified by object size. Decoder sensitivity is then evaluated around the frozen operating point to determine whether instance errors are dominated by representation or threshold brittleness. This analysis guides later changes without using the test role for selection. Native and exported inference are compared on both fields and final labels, because small numeric field differences can change watershed topology even when average tensor error appears negligible. Peak memory, encoder and decoder time, input shape, and device are recorded to make the learned reference reproducible as an executable system.
+
+Resolution analysis traces how encoder downsampling affects the narrowest annotated films and smallest bubble interiors. If a structure becomes subpixel at a deep feature level, shallow skips must carry the relevant location evidence; otherwise the decoder can only infer it statistically. This observation motivates reporting errors by object size and seam width. It also bounds interpretation of apparent smoothness: a visually regular field can still erase precisely the structures needed for instance separation.
+
+Training targets are derived from leakage-safe instance masks after the split has been frozen. Foreground and boundary losses address class imbalance, while the distance loss is normalized so large interiors do not dominate small bubbles. Augmentation is sampled only from the recorded policy and cannot move a case across split roles. Optimizer state, random seed, checkpoint selection rule, and resume evidence are stored, allowing an interrupted run to continue without silently changing the statistical experiment.
+
+Field calibration uses validation data to set support, seam, peak, and cleanup thresholds. The distance field supplies marker geometry; the boundary field penalizes flooding across likely lamellae; the foreground field limits valid extent. Failures can therefore be assigned to missing support, missed seams, distorted distance, or deterministic decoding. This decomposition is more informative than treating every error as a generic neural-network miss and permits comparisons with classical distance and valley surfaces.
+
+The model's main risk is domain-dependent texture encoding. Synthetic rendering may make seams, highlights, or background statistics easier to recognize than those of a real camera. Dense prediction can also smooth very small objects and displace narrow boundaries after downsampling. Calibration cannot repair a systematically wrong representation, so adjacent-domain and future real-froth tests remain separate evidence lanes. An ONNX export is accepted only after parity checks against the native checkpoint on the declared fixtures.
+
+Evaluation uses the common instance matcher and retains field-level diagnostics, boundary quality, population measures, inference time, peak memory, checkpoint digest, and export identity. Learned inference is executed offline for canonical results. A light runtime may be exposed for bounded user interaction only when its parity and resource gates pass; it does not overwrite the promoted matrix. The website therefore distinguishes a replayed scientific result from a newly uploaded image for which no exact-truth accuracy exists.
+An encoder-decoder predicts foreground, boundary, and distance fields that a fixed watershed converts to instances. The full pathway is invoked by the offline registry and emits an integer label map whose zero value denotes background. Checkpoint, calibration, ONNX export, and parity measurements are required release evidence.
+\begin{equation}\hat Y_{8}=D_{8}\!\left(F_{8}(N(X);\theta_{8}),\,\tau_{8}\right),\qquad \hat Y_{8}(p)\in\mathbb{N}_0.\end{equation}
+
+
+The model supplies a trainable reference for seam-aware field prediction.
+
+Dense supervision separates representation learning from deterministic decoding.
+\begin{equation}Q_{8}=\frac{1}{10}\sum_{t\in\{0.50,0.55,\ldots,0.95\}}\frac{\mathrm{TP}_t}{\mathrm{TP}_t+\mathrm{FP}_t+\mathrm{FN}_t}.\end{equation}
+
+
+
+\subsection{Deep-marker watershed}
+\label{sec:method-deep-marker}
+Deep-marker watershed learns the discrete hypotheses that classical regional-maxima rules construct from intensity. A multitask encoder produces foreground support and marker evidence at compatible resolution, and a fixed watershed expands accepted markers within the support. Marker supervision is derived from instance interiors rather than from the final boundary alone, encouraging one stable seed per object. The design preserves an explicit transition from learned evidence to deterministic labels.
+
+Marker calibration is studied with precision-recall, per-instance marker multiplicity, distance to the annotated interior centre, and stability under augmentation. These measurements reveal whether a confidence threshold is rejecting uncertain true objects or suppressing spurious texture. Foreground calibration is assessed separately so a missing instance is not attributed to the marker head when its support was already absent. The fixed watershed can also be run with truth-derived diagnostic markers on validation cases to estimate the decoder's attainable behavior without changing the reported model. That counterfactual isolates learned marker quality from support and flooding limitations. Export parity covers marker probabilities, admitted coordinates, and final labels, while resource evidence separates network inference from watershed cost.
+
+Marker targets are constructed to remain inside each instance after augmentation and resampling. The implementation checks that no interpolation creates fractional labels or moves a target outside support. Object-balanced sampling prevents frames dominated by large caps from determining all marker updates. These safeguards are part of the scientific method because a nominal centre-loss improvement can otherwise follow target corruption or class-frequency change rather than better object reasoning.
+
+Checkpoint selection considers marker and instance behavior jointly. A lower training loss is not sufficient when validation markers multiply within large caps or disappear from the small-object regime. The selected epoch, calibration, and decoder are therefore one release unit, preventing a later threshold from rescuing an otherwise undocumented checkpoint.
+
+The training objective balances sparse marker pixels against the much larger foreground area. Loss normalization, positive sampling, augmentation, optimizer state, and seed are fixed in the run record. Validation determines marker confidence, minimum separation, foreground threshold, and cleanup. Because marker count controls object count directly, threshold selection is evaluated with both detection and morphometry measures rather than optimized for foreground overlap alone.
+
+Compared with the boundary-distance network, this model concentrates capacity on object centres and support. It can suppress texture-driven basins when the learned marker head recognizes a coherent bubble, but it may merge touching objects if their centre responses overlap or miss weak small bubbles if confidence is poorly calibrated. A correct marker paired with a wrong frontier implicates support or flooding; an absent marker paired with good support implicates the learned object hypothesis.
+
+Intermediate marker probability, admitted seed coordinates, foreground probability, and final watershed lines are retained for every evaluated case. These artifacts expose whether errors arise from representation, calibration, or assignment. Seed coordinates also support deterministic replay and allow sensitivity analysis around confidence and separation parameters without confusing that analysis with the canonical configuration. Any altered calibration is recorded as another run, not substituted into the published result.
+
+The held-out evaluation shares cases, matching thresholds, boundary and distribution metrics, resource accounting, and provenance requirements with all other routes. The separate checkpoint identity prevents the model from being described as a configuration of the U-Net reference. Canonical inference remains offline, and export acceptance requires native-to-export parity. The result is interpreted within the controlled source domain until authorized calibrated froth supplies an external-validity test.
+A multitask network predicts marker and foreground evidence for a fixed instance decoder. The full pathway is invoked by the offline registry and emits an integer label map whose zero value denotes background. Training seeds, loss weights, calibration threshold, and decoder settings are immutable inputs.
+\begin{equation}\hat Y_{9}=D_{9}\!\left(F_{9}(N(X);\theta_{9}),\,\tau_{9}\right),\qquad \hat Y_{9}(p)\in\mathbb{N}_0.\end{equation}
+
+
+The graph is distinct from the boundary-distance network and has its own checkpoint.
+
+Learned centres can reduce texture-driven basins while retaining explicit object formation.
+\begin{equation}Q_{9}=\frac{1}{10}\sum_{t\in\{0.50,0.55,\ldots,0.95\}}\frac{\mathrm{TP}_t}{\mathrm{TP}_t+\mathrm{FP}_t+\mathrm{FN}_t}.\end{equation}
+
+
+
+\subsection{GC-FSegNet reproduction}
+\label{sec:method-gc}
+The GC-FSegNet route is a bounded reproduction of a froth-oriented learned architecture rather than a generic name attached to an unrelated network. Its convolutional feature extractor and graph-style contextual interactions are implemented from the cited design where the publication is explicit, and every necessary deviation is recorded in the model evidence. Input normalization, channel construction, output semantics, and decoder behavior are part of the reproduction boundary because each can materially change the task.
+
+Reproduction validity is documented through an implementation correspondence table held with the model evidence: published component, local module, confirmed setting, and unavoidable deviation. Shape tests verify each tensor transition, while fixture inference checks that preprocessing and decoding remain stable across dependency updates. Where original weights or training data are unavailable, the report states that the experiment evaluates the reproduced architecture under FrothSeg's controlled protocol rather than recreating the publication's reported number. This distinction prevents dataset and implementation changes from being hidden behind a citation. Resource accounting includes contextual graph construction and any custom operators, and export is admitted only if those operators preserve native outputs on the declared parity set.
+
+The contextual module is probed by removing or randomizing graph connections while retaining the convolutional backbone and training budget. These validation-only studies ask whether relational structure contributes beyond added capacity. Attention or affinity maps are inspected for concentration along neighboring caps rather than treated as causal explanations. A reproduction that fails to benefit from its defining module remains a valid negative result, provided the implementation correspondence and optimization evidence are complete.
+
+Dependency and operator versions are pinned because graph neighborhood and interpolation semantics can change across releases. A small fixture suite exercises known touching, isolated, and empty cases before a checkpoint is admitted. These controls establish executable fidelity even when exact historical training conditions cannot be reconstructed.
+
+Training uses the same latent-group split roles as the other learned engines. Initialization, augmentation, optimizer schedule, batch construction, checkpoint selection, and random seed are retained with the run. Hyperparameters are calibrated on training and validation roles only. When a paper leaves an implementation choice underspecified, the chosen value is identified as a reproduction decision rather than presented as an original published setting.
+
+The contextual representation is intended to connect local seam evidence with a broader view of neighboring caps. That can help when a boundary is weak locally but consistent with surrounding structure. It can also amplify domain-specific texture: a graph relation learned from synthetic adjacency may not transfer to a different camera, scale, or froth regime. Consequently, controlled performance and adjacent-domain transfer answer different questions and are never pooled.
+
+The decoder produces the common integer-label map and retains the dense evidence needed to explain splits and merges. A missing connection across a true lamella differs from a foreground-support error, and an excess contextual connection differs from a postprocessing overlap conflict. Case-level error categories are inspected with those fields so the reproduction can be criticized at its actual mechanism rather than only by rank.
+
+Evaluation uses the identical 64-case held-out set, overlap matcher, boundary and morphometry measures, and resource protocol used for every registered engine. The report does not assert equivalence to results obtained on another dataset or software stack. Checkpoint and environment digests establish which executable was measured, while offline artifact promotion prevents the web surface from substituting a simplified graph. The reproduction is useful precisely because its assumptions and deviations are explicit.
+A froth-oriented convolutional graph predicts separation evidence under the common data contract. The full pathway is invoked by the offline registry and emits an integer label map whose zero value denotes background. Any deviation from the published graph is recorded instead of being absorbed into a familiar name.
+\begin{equation}\hat Y_{10}=D_{10}\!\left(F_{10}(N(X);\theta_{10}),\,\tau_{10}\right),\qquad \hat Y_{10}(p)\in\mathbb{N}_0.\end{equation}
+
+
+The implementation is evaluated by the same matcher and held-out cases as every other engine.
+
+Reproduction preserves architecture and preprocessing decisions visible in the cited work.
+\begin{equation}Q_{10}=\frac{1}{10}\sum_{t\in\{0.50,0.55,\ldots,0.95\}}\frac{\mathrm{TP}_t}{\mathrm{TP}_t+\mathrm{FP}_t+\mathrm{FN}_t}.\end{equation}
+
+
+
+\subsection{StarDist 2D}
+\label{sec:method-stardist}
+StarDist represents each candidate object by radial distances sampled along fixed rays from a predicted centre. The object-probability head proposes centres, the distance head defines a star-convex polygon at each proposal, and non-maximum suppression selects a compatible subset. This is not a watershed formulation: object geometry is encoded directly in the proposal, and overlap is resolved between polygons rather than by flooding a shared relief.
+
+Representation diagnostics compare radial reconstruction with the exact instance mask before proposal suppression. Radial boundary error by angle identifies whether a fixed ray count misses narrow indentations or whether the centre itself is misplaced. Proposal analysis then records object probability, overlap among candidates, and the reason each candidate survives or is removed. Validation varies probability and suppression thresholds jointly because aggressive suppression can improve duplicate precision while deleting legitimate touching bubbles. Rasterization is checked at native resolution to avoid attributing aliasing to the network. These intermediate measurements explain how star-convex bias affects bubble-size distribution, especially when a polygon fills concave gaps and increases area despite correct object recognition.
+
+Centre choice is itself part of the shape assumption. A star-convex object may admit several valid centres with different radial conditioning, while a non-star-convex object admits none that reconstructs every boundary. The training target and proposal decoder use the official convention, and the report avoids selecting a more favorable centre after inspection. Size-stratified angular error and proposal overlap expose when limited ray resolution, rather than recognition, dominates the result.
+
+This geometric audit is retained with the proposal evidence so shape bias remains visible in later comparisons.
+
+Polygon validity checks reject self-intersection, nonfinite radii, and coordinates outside the transformed frame. The rasterized area and bounding box are compared with the proposal geometry before matching. These safeguards keep decoder defects from appearing as scientific boundary failures and preserve a traceable path from radial output to instance mask.
+
+The number and orientation of rays determine angular resolution, while probability and suppression thresholds govern recall and duplicate removal. Patch sampling, normalization, augmentation, official runtime version, pretrained initialization, fine-tuning schedule, checkpoint digest, and polygon rasterization are recorded. The implementation preserves the official engine rather than reproducing only the name with a local approximation. Calibration is performed on validation evidence and frozen before test inference.
+
+Compact, approximately star-convex bubbles are a natural regime for the representation because one centre can describe their boundary efficiently. Strong concavity, partial occlusion, elongated films, or merged supports violate the radial assumption and can cut across a true indentation. Small objects stress centre localization and rasterization; large touching objects stress suppression because overlapping proposals may correspond to two valid bubbles rather than duplicates.
+
+Diagnostics retain object probability, radial distances, proposal polygons, suppression decisions, and final masks. A missed object with no centre proposal differs from one removed by suppression, and a boundary error in a retained polygon differs from both. These distinctions connect the observed instance and boundary metrics to the representation. They also explain why a polygon method can achieve reasonable object count while distorting population geometry.
+
+The common evaluator applies identical overlap thresholds, boundary calculations, distribution measures, timing, and memory accounting after official decoding. Fine-tuning does not authorize a plant claim because the controlled split remains synthetic. Adjacent-domain evaluation is reported separately and any future froth calibration must preserve scale and source provenance. Canonical results are generated offline; the companion site replays the accepted polygons and masks without rerunning proposal selection.
+The official engine predicts object probability and radial distances of star-convex polygons. The full pathway is invoked by the offline registry and emits an integer label map whose zero value denotes background. Fine-tuning provenance, rays, thresholds, checkpoint digest, and official runtime are recorded.
+\begin{equation}\hat Y_{11}=D_{11}\!\left(F_{11}(N(X);\theta_{11}),\,\tau_{11}\right),\qquad \hat Y_{11}(p)\in\mathbb{N}_0.\end{equation}
+
+
+The representation is well matched to compact objects but stressed by concave merged regions.
+
+Non-maximum suppression resolves overlapping proposals without a watershed surface.
+\begin{equation}Q_{11}=\frac{1}{10}\sum_{t\in\{0.50,0.55,\ldots,0.95\}}\frac{\mathrm{TP}_t}{\mathrm{TP}_t+\mathrm{FP}_t+\mathrm{FN}_t}.\end{equation}
+
+
+
+\subsection{Cellpose-SAM}
+\label{sec:method-cellpose}
+Cellpose-SAM combines a generalist instance-segmentation formulation with broad pretrained visual features. The official model predicts flow-like evidence and object support that its native dynamics convert into masks. Retaining the official decoder is essential: replacing it with local connected components or watershed would evaluate a different method. The registry therefore records package and checkpoint identity, channel interpretation, diameter or scale handling, normalization, flow threshold, cell-probability threshold, and mask cleanup.
+
+The adaptation study distinguishes gains from pretrained representation, fine-tuning, scale selection, and native dynamics. Validation records the original checkpoint, each fine-tuning pass, and the final calibration under the same case roles. Flow diagnostics include convergence, consistency filtering, and the number of pixels rejected by the native quality checks. Diameter sensitivity is examined by declared size condition because a scale that favors coarse bubbles can erase microbubble populations. Resource measurements separate model loading, feature inference, and dynamics where feasible. These analyses do not change the official method; they make clear which part of the runtime produced the controlled result and whether apparent robustness depends on a particular calibration.
+
+Flow fields are also checked for divergence near true boundaries and convergence within interiors. These diagnostics connect native dynamics to expected instance topology without replacing the official quality criteria. When trajectories from neighboring bubbles converge to one attractor, the resulting merge has a mechanistic explanation; when one bubble contains several attractors, fragmentation is expected. This reading supports model criticism while respecting the runtime's own mask formation.
+
+The official mask-quality filters are reported with rejection counts by size and condition. This reveals whether apparent precision follows genuine separation or selective removal of difficult bubbles. Fine-tuning is accepted only with complete run and checkpoint evidence, so the strongest controlled reference remains reproducible rather than an undocumented interactive result.
+
+Two declared fine-tuning passes adapt the checkpoint to the controlled training role while leaving the held-out cases untouched. Data order, augmentation, optimizer state, initialization, selection rule, and device are captured with each pass. The original pretrained model and the adapted checkpoint remain different release objects. Calibration choices are made on validation evidence and do not move in response to individual test cases.
+
+The generalist prior can stabilize object evidence when local froth texture is ambiguous, and the native flow representation can separate adjacent supports without explicit hand-designed markers. Those strengths do not guarantee transfer. Pretraining domains, synthetic fine-tuning texture, bubble scale, and camera optics may all differ from an operating cell. Flow convergence can also fragment weak small objects or merge contacts when the predicted vector field does not contain separate attractors.
+
+Evaluation retains flow consistency, admitted masks, cleanup decisions, and final labels where the official runtime exposes them. Misses are distinguished from low-confidence removals, and boundary displacement is read separately from recognition. The model is the strongest published reference on the controlled matrix, so its exact runtime and checkpoint provenance are especially important: an informal reimplementation would not support the comparison.
+
+All reported values use the same held-out cases and metric implementation as the other engines. The leading controlled score is not described as flotation-froth accuracy, and its comparison with LamellaStar is interpreted alongside measured ensemble spread rather than by point rank alone. Native inference, fine-tuning, and batch evaluation occur offline. Any lighter interactive path is a separately validated product feature and cannot replace the canonical Cellpose-SAM artifacts.
+The official generalist engine predicts instance-supporting flow and object evidence from a pretrained foundation. The full pathway is invoked by the offline registry and emits an integer label map whose zero value denotes background. Its generic pretraining and the absence of plant calibration bound every interpretation.
+\begin{equation}\hat Y_{12}=D_{12}\!\left(F_{12}(N(X);\theta_{12}),\,\tau_{12}\right),\qquad \hat Y_{12}(p)\in\mathbb{N}_0.\end{equation}
+
+
+The model is the strongest published reference on the controlled synthetic split.
+
+Two declared fine-tuning passes adapt the checkpoint without changing the shared test.
+\begin{equation}Q_{12}=\frac{1}{10}\sum_{t\in\{0.50,0.55,\ldots,0.95\}}\frac{\mathrm{TP}_t}{\mathrm{TP}_t+\mathrm{FP}_t+\mathrm{FN}_t}.\end{equation}
+
+
+
+\subsection{YOLO instance segmentation}
+\label{sec:method-yolo}
+The YOLO segmentation route treats each bubble as a detected object with a bounding box, confidence, class score, and mask coefficients decoded against a shared prototype field. This one-stage formulation differs from dense semantic fields and radial polygons: recognition and localization are coupled before a lower-resolution mask is assembled for each retained detection. The official Ultralytics graph and decoder are used so that export, suppression, and mask scaling retain their documented behavior.
+
+Validation analyzes recall by object area and crowding, confidence calibration, box overlap, suppression outcomes, and mask boundary error. This decomposition is essential in dense froth: a small bubble may be absent because the detector never proposed it, because confidence rejected it, because suppression removed it near a larger neighbor, or because the prototype mask collapsed after retention. Each mechanism suggests a different remedy and has a different effect on count and size distribution. Input-resolution sensitivity is evaluated with resource cost because increasing resolution can recover small objects while changing latency and memory materially. Native checkpoint and exported graph must agree on admitted detections and rasterized masks on the parity fixtures.
+
+Prototype-mask diagnostics compare the shared basis reconstruction with final cropped masks. A correct box paired with a coarse or bleeding mask identifies representation limits downstream of detection. Conversely, accurate prototype detail cannot recover an object that the detector did not retain. Separating these stages prevents confidence calibration from being blamed for mask-resolution error and makes comparisons with proposal-free dense fields technically meaningful.
+
+Empty-frame and high-density fixtures exercise opposite detector limits. The first tests whether confidence produces spurious objects without support; the second tests maximum detections and suppression under crowding. Both are required because an operating threshold that looks reasonable on average can fail catastrophically at either population extreme.
+
+Training records image size, batching, augmentation, optimizer and scheduler state, initialization, seed, early-stopping rule, and checkpoint selection. Inference records confidence and intersection-over-union thresholds, maximum detections, non-maximum suppression behavior, retina-mask setting, and package version. These settings influence small-bubble recall and duplicate removal directly, so they belong to model identity rather than user-interface preferences.
+
+The detector can exploit global context and offers explicit latency evidence from a mature one-stage runtime. Its box-first design also creates recognizable risks. Closely packed bubbles yield strongly overlapping boxes that suppression may treat as duplicates; very small bubbles may not generate confident detections at the selected feature scale; prototype-mask resolution can smooth narrow films even when the box is correct. A high objectness threshold can improve precision while biasing the bubble-size population toward larger instances.
+
+Diagnostics preserve pre-suppression detections, confidences, boxes, mask coefficients where feasible, and final rasterized instances. A missing proposal, a proposal removed by suppression, and a retained box with a poor mask are different failure mechanisms. Count and size-distribution measures are interpreted with confidence-stratified errors so that apparent morphometry improvement is not achieved by silently dropping small objects.
+
+The official checkpoint is evaluated on the common held-out cases with identical matching, boundary, population, timing, memory, and provenance rules. Exported formats are accepted only after native parity evidence and do not alter the recorded scientific result. The controlled synthetic estimate establishes behavior under that matrix, not deployment performance on plant video. Canonical masks are generated offline, while the companion site exposes replay and bounded inspection rather than running the training graph in the browser.
+The official ultralytics engine predicts boxes, mask coefficients, and instance masks in one detector-style graph. The full pathway is invoked by the offline registry and emits an integer label map whose zero value denotes background. Training configuration, weights, package version, confidence threshold, and mask decoding are fixed.
+\begin{equation}\hat Y_{13}=D_{13}\!\left(F_{13}(N(X);\theta_{13}),\,\tau_{13}\right),\qquad \hat Y_{13}(p)\in\mathbb{N}_0.\end{equation}
+
+
+The method supplies a modern one-stage comparator with explicit latency and memory evidence.
+
+Detection confidence and mask resolution couple missed small bubbles to objectness calibration.
+\begin{equation}Q_{13}=\frac{1}{10}\sum_{t\in\{0.50,0.55,\ldots,0.95\}}\frac{\mathrm{TP}_t}{\mathrm{TP}_t+\mathrm{FP}_t+\mathrm{FN}_t}.\end{equation}
+
+
+
+\subsection{SAM 2.1 prompted image and video propagation}
+\label{sec:method-sam}
+Prompt construction defines the task evaluated for SAM 2.1. In the image lane, declared points, boxes, or masks initialize a prediction; in the temporal lane, a disclosed first-frame mask initializes memory-based propagation. These prompts provide information unavailable to an unprompted detector, so the resulting scores are reported in a separate lane. A prompted mask cannot be inserted into the unprompted method ranking merely because both outputs share the same integer-label contract.
+
+The prompt protocol is sensitivity-tested without selecting prompts from test outcomes. Fixed constructions specify point placement, box padding, mask source, and first-frame access. Multiple-mask output is resolved by the declared confidence rule rather than manual choice. Temporal evaluation records when memory is updated and whether lost identities can be reintroduced, since those options alter the information available to the predictor. Diagnostics measure prompt-to-mask gain, framewise drift from initialization, identity switches, and recovery after challenging events. Encoder and memory costs are reported separately from incremental decoding. This protocol allows promptable segmentation to be studied rigorously while preserving the boundary between assisted propagation and autonomous instance discovery.
+
+Sequence interpretation distinguishes propagation failure from scene ambiguity. A merge or split can make identity assignment physically underdetermined even when frame masks remain plausible. Event-aware diagnostics therefore record the local topology and the information supplied to the model at that time. The protocol never resolves ambiguity with future truth, and a manually corrected identity would begin a new assisted run rather than alter the original propagation record.
+
+Memory state is reset between sequences and its digest and initialization are recorded. This prevents information from one case leaking into another and makes repeated propagation deterministic under the supported runtime. Unsupported frame orders or missing initialization fail before scoring rather than producing a partially privileged comparison.
+
+The official image encoder, prompt encoder, mask decoder, video memory, checkpoint, package version, frame order, and device are preserved. Prompt coordinates are stored in source-image coordinates together with any resizing transform. When truth-derived initialization is used to measure propagation, that privilege is named explicitly. Mask-selection rule, multimask handling, confidence threshold, and identity assignment remain fixed for the run.
+
+Promptable segmentation is informative for interactive correction and for the conditional question of whether an initialized identity can persist. It does not answer how every bubble is discovered from an unseen frame. Video memory may preserve an identity through mild appearance change, but it can also propagate an early boundary error, drift to a neighboring cap, or lose a bubble after a merge, split, occlusion, or rapid camera motion. Short synthetic sequences cannot establish long-horizon robustness.
+
+Temporal diagnostics retain per-frame masks, identity mapping, initialization source, confidence, propagation events, and registration context. IDF1 and HOTA are interpreted beside framewise overlap because a tracker can preserve the wrong mask consistently or produce accurate masks with unstable identities. Event records distinguish disappearance, new appearance, merge, split, and reassociation under the declared rules. No prompt or truth from a future frame is allowed to leak into earlier inference.
+
+The still and temporal artifacts are evaluated with the common metric implementation but remain task-labelled throughout storage and presentation. Resource evidence separates encoder initialization from incremental frame cost where the runtime exposes it. The browser may offer bounded prompt interaction, yet those user-generated outputs carry no exact-truth accuracy and cannot overwrite canonical propagation evidence. This separation makes SAM useful without granting it an unfair comparison or an unsupported autonomous-segmentation claim.
+SAM 2.1 is evaluated as a prompt-conditioned image and video propagator, not as an unprompted instance detector. The official predictor converts declared prompts into masks and propagates identities through video memory. The full pathway is invoked by the offline registry and emits an integer label map whose zero value denotes background. Prompt construction, initialization truth, frame order, memory settings, and checkpoint hash are disclosed.
+\begin{equation}\hat Y_{14}=D_{14}\!\left(F_{14}(N(X);\theta_{14}),\,\tau_{14}\right),\qquad \hat Y_{14}(p)\in\mathbb{N}_0.\end{equation}
+
+
+The protocol therefore reports native propagation separately from the unprompted ranking.
+
+Prompted video segmentation is a different task from unprompted framewise instance discovery.
+\begin{equation}Q_{14}=\frac{1}{10}\sum_{t\in\{0.50,0.55,\ldots,0.95\}}\frac{\mathrm{TP}_t}{\mathrm{TP}_t+\mathrm{FP}_t+\mathrm{FN}_t}.\end{equation}
+
+
+
+\subsection{LamellaStar ensemble}
+\label{sec:method-lamellastar}
+The external-validity boundary remains part of the reported result.
+LamellaStar predicts five complementary fields from a gated encoder-decoder: foreground support, lamella boundary, interior distance, centre likelihood, and offsets that vote toward object centres. The gates control how shallow high-resolution texture and deeper contextual features enter each head. This design is intended to preserve narrow seam evidence without forcing centre and distance estimates to use identical feature mixtures. The final instance decoder remains deterministic and inspectable.
+
+Head interactions are examined through held-fixed ablations on validation data and through field-specific reliability measures. Removing a head tests whether the remaining evidence can recover its role; replacing gated skips with ungated fusion tests whether the benefit follows adaptive feature selection rather than parameter count alone. Offset votes are compared with centre peaks, boundary response with true lamella distance, and distance residual with object scale. Decoder counterfactuals use truth-derived diagnostic fields only to localize limitations, never to form the reported test prediction. This design makes a negative or ambiguous result informative: it can show whether the architecture lacks evidence, the calibration is unstable, or the deterministic decoder discards useful fields.
+
+Targets are constructed from exact training instances after split assignment. Foreground and boundary losses address dense classification, distance regression encodes basin shape, centre supervision anchors discrete objects, and offset regression supplies local consensus. Loss scales are normalized so the numerous foreground pixels cannot overwhelm sparse centre or boundary evidence. Training records seed, augmentation, optimizer and scheduler state, checkpoint resume, validation selection, device, and environment for each independent member.
+
+At inference, calibrated support and seam thresholds define valid flooding regions, centre and offset evidence construct markers, and the modified distance field supplies topographic relief. Unsupported fragments, marker collisions, and overlap conflicts are resolved in fixed order. Retained intermediate fields permit a failure to be attributed to missing support, seam suppression, centre ambiguity, offset disagreement, or watershed assignment rather than to an undifferentiated network output.
+
+Three independently trained seeds are combined under the declared ensemble rule. The ensemble is not treated as one deployment-cost model: member inference and aggregation resources are reported in full. Disjoint ensemble constructions provide an empirical variation scale of 0.0118 for the leading result. The observed AP difference of 0.0087 over fine-tuned Cellpose-SAM is smaller than that spread, so the point ordering does not support a superiority claim.
+
+Adjacent-domain AP of 0.0446 exposes a large transfer failure even though a synthetic reserve remains close to its expected controlled behavior. This pairing supports domain mismatch rather than a broken checkpoint, but microscopy remains distinct from flotation froth. The result directs future work toward authorized real-source calibration, illumination and scale variation, and preregistered acceptance thresholds instead of further optimizing a synthetic headline.
+
+The common evaluation retains overlap, panoptic, boundary, count, distribution, uncertainty, timing, memory, field, and artifact evidence for every case. Checkpoints and promoted labels are generated offline and linked by digest. A web replay can compare fields and failures but cannot retrain, recalibrate, or elevate the controlled result into plant evidence. LamellaStar remains a falsifiable research implementation whose current external-validity conclusion is negative.
+A gated encoder-decoder predicts foreground, boundary, distance, centre, and offset fields before deterministic watershed decoding. The full pathway is invoked by the offline registry and emits an integer label map whose zero value denotes background. The observed margin over the strongest published reference remains below measured ensemble spread.
+\begin{equation}\hat Y_{15}=D_{15}\!\left(F_{15}(N(X);\theta_{15}),\,\tau_{15}\right),\qquad \hat Y_{15}(p)\in\mathbb{N}_0.\end{equation}
+
+
+Three independently trained seeds are combined only under a preregistered ensemble rule.
+
+The multiple heads express complementary seam and basin information for touching caps.
+\begin{equation}Q_{15}=\frac{1}{10}\sum_{t\in\{0.50,0.55,\ldots,0.95\}}\frac{\mathrm{TP}_t}{\mathrm{TP}_t+\mathrm{FP}_t+\mathrm{FN}_t}.\end{equation}
+
+
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=18mm,box/.style={draw,rounded corners,minimum width=33mm,minimum height=10mm,align=center},>=Latex]
+\node[box] (a) {Image evidence}; \node[box,right=of a] (b) {Instance mechanism}; \node[box,right=of b] (c) {Common label map};
+\draw[->,thick] (a)--(b); \draw[->,thick] (b)--(c);
+\end{tikzpicture}
+\caption{Implemented engines form instances from thresholds, topographic basins, learned dense fields, radial polygons, detector masks, prompts, or a multi-head ensemble.}\label{fig:report-method-families}
+\end{figure}
+\begin{table}[ht]
+\centering\small
+\caption{All implemented engines enter the same registry, with official runtimes retained where a published implementation defines the scientific method.}\label{tab:report-methods}
+\begin{tabular}{lll}\toprule Mechanism & Representative engines & Decoder \\ \midrule
+threshold and topology & Otsu, immersion, marker, distance & components or watershed \\
+region graph & SLIC and adjacency merge & graph merge \\
+learned dense fields & U-Net, deep-marker, GC-FSegNet & watershed \\
+proposal or prompt & StarDist, YOLO, Cellpose-SAM, SAM 2.1 & official runtime \\
+multi-head fields & LamellaStar & watershed ensemble \\
+\bottomrule\end{tabular}
+\end{table}
+\section{Experimental protocol}
+\label{sec:report-protocol}
+Table~\ref{tab:report-metrics} separates recognition, boundary, population, temporal, and resource questions that cannot be reduced to one score.
+Training, validation, calibration, reserve, and untouched test roles are fixed by latent parent groups. Hyperparameters and thresholds are selected without reading the untouched test outcomes. Any research iteration creates a new run identity and preserves the earlier negative result.
+
+Each engine produces one label map for every held-out case under its declared unprompted task. The evaluator computes overlap, boundary, panoptic, count, morphometry, distribution, latency, and memory measurements. Macro and pooled micro summaries remain distinct so large-object conditions cannot silently dominate.
+
+Framewise predictions are associated by a deterministic identity procedure after registration. IDF1, HOTA, switches, fragmentation, and event records complement framewise segmentation accuracy. Prompted video propagation retains its first-frame initialization disclosure and separate comparison.
+
+Three independent seeds support model variation estimates and disjoint ensembles support a spread diagnostic. A bootstrap confidence interval may summarize case variation, but dependent renderings are resampled by parent group rather than as independent pixels. A small point difference is not interpreted without comparison to measured variation.
+
+Calibration and evaluation are separate executable stages. Calibration may inspect validation fields, marker counts, threshold sensitivity, and resource budgets, then emits a frozen configuration. Evaluation loads that configuration without mutation and refuses an engine whose required checkpoint or artifact is unresolved. Paired case identifiers ensure that differences are computed on the same observations. Condition summaries are retained beside global means so a gain concentrated in one rendering regime is not generalized to all froth appearances.
+
+The protocol records preprocessing time, model or algorithm time, decoder time, and total elapsed time where the runtime permits separation. Warm-up, device synchronization, and repeated measurement rules are fixed before comparison. Peak memory is measured in the relevant process and device context. These controls do not make unlike stacks identical, but they prevent unrecorded timing choices from being presented as efficiency.
+
+Failed or incomplete runs remain visible and are excluded by rule rather than silently removed after inspection.
+\begin{equation}\widehat{\Delta}=\overline{Q}_{A}-\overline{Q}_{B},\qquad \mathrm{CI}_{0.95}=\left[q_{0.025}(\Delta^*),q_{0.975}(\Delta^*)\right].\end{equation}
+\begin{algorithm}[ht]
+\caption{Common held-out still and temporal evaluation with task-specific separation}\label{alg:report-evaluation}
+\begin{algorithmic}[1]
+\State Load the immutable split and engine configuration
+\State Infer every required case or refuse the incomplete run
+\State Match instances independently at every overlap threshold
+\State Compute boundary, panoptic, count, distribution, and resource measures
+\State Associate temporal identities under the declared initialization
+\State Aggregate by case, condition, sequence, and engine without crossing domains
+\end{algorithmic}
+\end{algorithm}
+\begin{table}[ht]
+\centering\small
+\caption{Evaluation measures distinguish overlap, boundaries, recognition, population geometry, temporal identity, and computational cost instead of compressing every error into AP.}\label{tab:report-metrics}
+\begin{tabular}{lll}\toprule Question & Measures & Interpretation \\ \midrule
+instance overlap & AP, AP50 & thresholded matching \\
+boundary & boundary F & seam localization \\
+recognition & PQ, SQ, RQ & quality and detection \\
+morphometry & count, d32, Wasserstein & population fidelity \\
+temporal & IDF1, HOTA, switches & identity persistence \\
+\bottomrule\end{tabular}
+\end{table}
+\section{Results}
+\label{sec:report-results}
+Tables~\ref{tab:report-main-results} and~\ref{tab:report-transfer} keep the close controlled comparison separate from the adjacent-domain failure, while Figure~\ref{fig:report-uncertainty} places the leading margin beside measured ensemble spread.
+Their conclusions remain domain-specific.
+The three-seed LamellaStar ensemble obtains mean AP 0.5186 and the fine-tuned Cellpose-SAM reference obtains 0.5099. Their point difference is 0.0087, while the measured disjoint-ensemble spread is 0.0118. The result supports competitive performance on the controlled harness but not a superiority statement.
+
+The complete matrix contains low, intermediate, and high results whose error patterns differ by condition. Threshold and watershed routes expose merge, fragmentation, glare, and blur behavior, while learned and prompted engines expose calibration and transfer dependence. A low aggregate result is retained when it is executable and scientifically informative.
+
+All fifteen engines have complete framewise predictions over the five registered sequences. Framewise accuracy, identity continuity, event records, and native prompted propagation answer different operational questions. An identity score obtained with first-frame truth is never presented as unprompted discovery.
+
+LamellaStar reaches AP 0.0446 on the fresh adjacent-domain real microscopy split while its synthetic reserve remains within 0.0041 of the expected value. This contrast localizes the failure to domain dependence rather than a missing synthetic checkpoint. Microscopy transfer does not measure flotation-froth accuracy and cannot clear the product release gate.
+
+The results are interpreted as a matrix rather than a podium. Classical routes expose whether contrast, topology, geometry, or lamella cues suffice under particular conditions; learned routes expose how representation and calibration alter those failures; promptable propagation answers a conditional temporal question. Complete case-level artifacts allow a reviewer to inspect counterexamples behind every aggregate. Resource measurements further constrain practical selection: a small metric difference may not justify a larger runtime, and a fast baseline may remain valuable as a monitoring diagnostic even when it is not the most accurate segmenter.
+
+No additional claim is inferred from the ordering alone.
+\begin{table}[ht]
+\centering\small
+\caption{Primary controlled results report the synthetic point estimates and the measured ensemble spread that prevents an unsupported superiority conclusion.}\label{tab:report-main-results}
+\begin{tabular}{lll}\toprule Engine & Mean AP & Interpretation \\ \midrule
+LamellaStar ensemble & 0.5186 & controlled synthetic test \\
+Cellpose-SAM & 0.5099 & fine-tuned reference \\
+difference & 0.0087 & below 0.0118 spread \\
+\bottomrule\end{tabular}
+\end{table}
+\begin{table}[ht]
+\centering\small
+\caption{Adjacent-domain evaluation demonstrates the domain gap and remains explicitly separate from the synthetic reserve and any future calibrated froth test.}\label{tab:report-transfer}
+\begin{tabular}{lll}\toprule Domain & LamellaStar AP & Permitted conclusion \\ \midrule
+synthetic test & 0.5186 & controlled segmentation \\
+real microscopy & 0.0446 & transfer stress only \\
+real flotation froth & unavailable & release gate open \\
+\bottomrule\end{tabular}
+\end{table}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=18mm,box/.style={draw,rounded corners,minimum width=33mm,minimum height=10mm,align=center},>=Latex]
+\node[box] (a) {Margin 0.0087}; \node[box,right=of a] (b) {Spread 0.0118}; \node[box,right=of b] (c) {No superiority claim};
+\draw[->,thick] (a)--(b); \draw[->,thick] (b)--(c);
+\end{tikzpicture}
+\caption{The observed controlled margin is nested inside measured ensemble variation, so point ranking does not establish a reliable ordering between the leading engines.}\label{fig:report-uncertainty}
+\end{figure}
+\section{Validation}
+\label{sec:report-validation}
+Figure~\ref{fig:report-validation} orders the independent checks, and Table~\ref{tab:report-validation} states the current consequence of each.
+No successful earlier check is allowed to waive a failed later scientific boundary.
+Figure~\ref{fig:report-artifact-integrity} shows that an evidence value is accepted only when the scientific payload and its provenance provenance record resolve to the same immutable identity.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=18mm,box/.style={draw,rounded corners,minimum width=33mm,minimum height=10mm,align=center},>=Latex]
+\node[box] (a) {Prediction payload}; \node[box,right=of a] (b) {Digest and provenance record}; \node[box,right=of b] (c) {Eligible evidence};
+\draw[->,thick] (a)--(b); \draw[->,thick] (b)--(c);
+\end{tikzpicture}
+\caption{Artifact integrity joins each prediction payload to its configuration, environment, model, source, and cryptographic provenance record before the result becomes eligible for comparison.}\label{fig:report-artifact-integrity}
+\end{figure}
+
+Schema, version, cardinality, digest, and producer-consumer tests protect every persisted boundary. The still gate expects all 960 method-case cells and the temporal gate expects all 600 prediction frames. A missing cell is a failure, not permission to average over a smaller set.
+
+Validated browser twins compare label behavior against selected offline representatives, while heavy engines remain replay-only. Exported learned models require numerical parity against their source runtime under fixed inputs. A visually similar mask is not accepted as proof of algorithmic identity.
+
+Tests exercise empty controls, absent weights, stale hashes, malformed labels, split leakage, missing routes, and unsupported task substitution. These cases ensure that the system fails visibly and preserves selectors, provenance, and export controls. Successful rendering alone is not evidence of scientific validity.
+
+Software completeness, artifact integrity, deployment health, and scientific acceptance are independent gates. The current implementation may satisfy the first two while real-froth acceptance remains blocked. This separation prevents operational polish from converting synthetic evidence into an unsupported domain claim.
+
+Validation also checks invariants across representations. Integer labels must agree with encoded masks, per-instance areas must sum consistently with support, distribution summaries must be recomputable from the instance table, and benchmark rows must reference the exact prediction digest they score. Temporal records must point to existing frame labels and cannot invent an identity absent from the association output. These cross-checks catch internally plausible documents that disagree with one another, a failure ordinary schema validation would miss.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=18mm,box/.style={draw,rounded corners,minimum width=33mm,minimum height=10mm,align=center},>=Latex]
+\node[box] (a) {Software gates}; \node[box,right=of a] (b) {Artifact gates}; \node[box,right=of b] (c) {Scientific gate};
+\draw[->,thick] (a)--(b); \draw[->,thick] (b)--(c);
+\end{tikzpicture}
+\caption{Validation proceeds through contract, implementation, artifact, deployment, and scientific gates whose outcomes remain independent and explicitly reported.}\label{fig:report-validation}
+\end{figure}
+\begin{algorithm}[ht]
+\caption{Fail-closed release decision for a scientifically accepted FrothSeg result}\label{alg:report-release}
+\begin{algorithmic}[1]
+\State Require complete software and contract tests
+\State Require immutable artifact and checkpoint evidence
+\State Require deployment parity for the companion surface
+\State Require licensed calibrated real-froth held-out data
+\State Apply preregistered scientific thresholds
+\State Publish acceptance only when every required gate passes
+\end{algorithmic}
+\end{algorithm}
+\begin{table}[ht]
+\centering\small
+\caption{Release gates remain independently visible so implementation success cannot be confused with domain validation or operating-plant acceptance.}\label{tab:report-validation}
+\begin{tabular}{lll}\toprule Gate & Current evidence & Consequence \\ \midrule
+software & implemented and tested & eligible for artifact review \\
+artifact & complete synthetic matrices & eligible for controlled replay \\
+real froth & licensed calibrated set absent & scientific release blocked \\
+\bottomrule\end{tabular}
+\end{table}
+\section{Discussion}
+\label{sec:report-discussion}
+Figure~\ref{fig:report-decision} summarizes the evidence, failure, and cost factors required for a qualified engine choice.
+The leading controlled results are close enough that model choice should consider failure mode, resource cost, task, and data domain rather than a single decimal ranking. The ensemble margin is smaller than measured variation and the adjacent-domain collapse is substantial. The strongest conclusion is therefore about reproducible comparison, not universal model dominance.
+
+A plant deployment needs camera geometry, scale, lighting, cleaning state, temporal cadence, and metallurgical context that the controlled generator does not supply. The current system can ingest governed data and execute the full pipeline once such a source is licensed. It cannot infer recovery, grade, dosage, or control action from masks alone.
+
+The companion surface is valuable because it exposes per-case overlays, boundaries, errors, distributions, morphometry, confidence, temporal behavior, provenance, export, and comparison. Precomputed selectors must retain all engines even when local upload supports fewer. The website remains a consumer of evidence and never becomes the hidden source of benchmark numbers.
+
+Negative and partial results narrow the plausible mechanisms for future work. Weak transfer suggests that appearance randomization, boundary cues, source-specific normalization, and licensed real-froth calibration deserve priority over more synthetic-only optimization. Future claims must preserve the same separation of domain and task.
+
+No single mechanism dominates every scientific objective. A method that improves instance AP can still bias $d_{32}$ through small-object misses, and a tracker that preserves identity can still propagate an inaccurate boundary. Engine selection should therefore begin with the intended observable and acceptable failure, then consider calibration domain and compute. The present evidence supports this decision process on controlled cases; it does not prescribe a plant control strategy, infer metallurgy from images, or replace a study connecting visual variables to process outcomes.
+
+The adjacent transfer result changes the research priority. Improving a synthetic point estimate without addressing source mismatch is unlikely to clear the next gate. Authorized froth acquisition, calibration targets, annotation reliability, and operating-group splits should precede another architecture race. Once those inputs exist, the same matrix can reveal whether adaptation generalizes across conditions or memorizes one acquisition set.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=18mm,box/.style={draw,rounded corners,minimum width=33mm,minimum height=10mm,align=center},>=Latex]
+\node[box] (a) {Evidence and task}; \node[box,right=of a] (b) {Failure and cost}; \node[box,right=of b] (c) {Qualified choice};
+\draw[->,thick] (a)--(b); \draw[->,thick] (b)--(c);
+\end{tikzpicture}
+\caption{Engine selection combines evidence domain, error mechanism, task initialization, runtime cost, and calibration instead of following one aggregate rank.}\label{fig:report-decision}
+\end{figure}
+\section{Limitations}
+\label{sec:report-limitations}
+Table~\ref{tab:report-limitations} maps the principal missing evidence to the claim it prevents.
+The principal limitation is the absence of an openly licensed calibrated flotation-froth instance dataset suitable for an untouched release test. Synthetic exact truth cannot reproduce every optical, hydrodynamic, mineralogical, and maintenance condition of an operating plant. The release gate remains open rather than being replaced by an easier adjacent-domain test.
+
+The renderer models declared size, density, glare, blur, focus, illumination, and loading factors but remains an abstraction. Its latent cells and image transformations can favor mechanisms aligned with those assumptions. Results must be interpreted within the finite condition matrix and not as exhaustive robustness.
+
+Three seeds and disjoint-ensemble spread are more informative than a single run but do not exhaust optimizer, architecture, or data variation. Case bootstrap intervals are conditional on the generated population and its grouping. A new authentic source can reorder the engines, as the microscopy transfer result demonstrates.
+
+Five short registered sequences exercise persistence and events but do not span long plant experiments, occlusion histories, camera motion, or process transitions. Prompted propagation has privileged initialization relative to unprompted discovery. The protocol reports that privilege but cannot remove it.
+
+Annotation uncertainty is also absent from exact synthetic truth and only partly represented in adjacent data. Real films may be visually ambiguous even to experts, particularly under glare or overlapping surface structures. Future froth evidence must define annotation guidance, adjudication, inter-rater agreement, and acceptable boundary tolerance before model scores can be interpreted. Camera calibration can drift with focus, lens contamination, mounting, and illumination, so one authorized site or study would still not establish universal deployment validity.
+
+The study also does not connect segmented populations to recovery, grade, reagent dosage, air rate, or a control objective. Establishing those relationships requires synchronized process measurements, lag analysis, causal assumptions, and prospective validation beyond image segmentation. Accurate masks are a measurement prerequisite, not evidence that a process recommendation is safe or effective.
+
+Long-term software and model maintenance under dependency, hardware, and camera changes is likewise outside the controlled experiment and would require repeated qualification.
+\begin{table}[ht]
+\centering\small
+\caption{Known limitations identify the missing evidence, the affected conclusion, and the explicit control that prevents overstatement.}\label{tab:report-limitations}
+\begin{tabular}{lll}\toprule Limitation & Affected claim & Control \\ \midrule
+no licensed plant truth & plant accuracy & release remains blocked \\
+synthetic abstraction & external validity & domain-labelled results \\
+short sequences & long-term tracking & bounded temporal claim \\
+\bottomrule\end{tabular}
+\end{table}
+\section{Reproducibility and availability}
+\label{sec:report-reproducibility}
+Figure~\ref{fig:report-reproduction} closes the provenance chain from governed inputs to reviewable metrics and artifacts.
+The same repository contains data tools, training entry points, inference, evaluation, export, tests, documentation, and companion web source. Environment files distinguish CPU, GPU, foundation-engine, and frontend dependencies. Canonical science is never rebuilt implicitly by CI.
+
+Every promoted run records configuration, code and data identity, environment, hardware, timing, memory, checkpoint or external asset digests, and output hashes. Compact derived artifacts remain source-controlled while bulky recoverable inputs stay in governed external roots. Missing external assets produce explicit acquisition requirements.
+
+A researcher can validate sources, construct the same split, train selected seeds, resume from documented checkpoints, run batch inference, evaluate the shared protocol, and rebuild replay artifacts. Expensive stages have recovery boundaries before promotion. Reproduction does not imply redistribution rights for data or third-party weights.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=18mm,box/.style={draw,rounded corners,minimum width=33mm,minimum height=10mm,align=center},>=Latex]
+\node[box] (a) {Inputs and code}; \node[box,right=of a] (b) {Run provenance record}; \node[box,right=of b] (c) {Metrics and artifacts};
+\draw[->,thick] (a)--(b); \draw[->,thick] (b)--(c);
+\end{tikzpicture}
+\caption{A reproducible result joins source, split, code, environment, model, configuration, metrics, and artifact digests into one reviewable provenance chain.}\label{fig:report-reproduction}
+\end{figure}
+\section{Conclusions}
+\label{sec:report-conclusions}
+FrothSeg implements the full path from governed inputs through training and inference to immutable evidence, temporal analysis, export, and web replay. Fifteen engines share common case, metric, resource, and provenance contracts. The product is therefore a reusable research system rather than a single visualization or online-only calculator.
+
+LamellaStar is competitive on the controlled synthetic harness, but its margin over Cellpose-SAM is smaller than measured ensemble spread. The real microscopy transfer result exposes strong domain dependence. Neither result supports a claim of plant readiness or universal superiority.
+
+The decisive next input is a licensed calibrated real-froth dataset with untouched labels and preregistered thresholds. The existing pipeline can process, train, infer, evaluate, and publish that evidence without redesigning the repository. Until then, controlled and adjacent-domain findings remain useful but explicitly bounded.
+
+The principal contribution is thus an integrated scientific instrument: mechanisms are executable, failures remain inspectable, expensive stages are recoverable, artifacts are contract-bound, and the public surface replays rather than fabricates evidence. This foundation makes the next experiment feasible and reviewable. It does not make the missing experiment unnecessary, and the publication record retains that distinction as a condition of every reported result.
+\bibliographystyle{plain}\bibliography{references}\end{document}

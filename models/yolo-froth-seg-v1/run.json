@@ -21,9 +21,15 @@
   },
   "duration_seconds": 19.258,
   "inference_weights": {
-    "path": "weights/best.pt",
-    "bytes": 5950820,
-    "sha256": "3bfe46f34e4f386dfc6711469ca0d90e973bc39f633b850549ba279221e78725"
+    "path": "weights/best.pt.xz",
+    "bytes": 5231772,
+    "sha256": "e61ff61a6209c3390f9bfffd0e4d61cad3ee79a91166ac8e89b4608fcf2a2618",
+    "compression": "xz",
+    "decoded": {
+      "filename": "best.pt",
+      "bytes": 5950820,
+      "sha256": "3bfe46f34e4f386dfc6711469ca0d90e973bc39f633b850549ba279221e78725"
+    }
   },
   "evaluation": {
     "split": "test",

@@ -8,7 +8,7 @@ Rename `fslab` → `fslab` per product. The **single source of physics/algorithm
 - `fslab/registry.py` · cases grouped by CATEGORY · `fslab/live.py` · Pyodide live entrypoint
 - `fslab/io/` · `contract.py` (**CONTRACT 1**) · `formats.py` (standard readers/writers) · `schema.py` (types)
 - `fslab/core/` · `rng.py` (seeded determinism) · `trace.py` · `manifest.py` (**CONTRACT 2**) · `gate.py`
-- `fslab/model/` · the shared pure-Python core (Pyodide-safe); EXAMPLE = SIR
+- `fslab/model/` · the shared pure-Python segmentation contracts and registry primitives
 - `fslab/stages/` · `preprocess → feature_extraction → train → infer → evaluate → export`
 - `fslab/cases/` · documented cases
 

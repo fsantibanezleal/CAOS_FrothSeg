@@ -61,18 +61,18 @@ export const CLASSICAL_METHODS: Array<{
   note: string;
   lane: 'validated-live' | 'offline-replay';
 }> = [
-  { id: 'otsu_cc', label: 'C1 Otsu + CC', note: 'under-segments touching bubbles (baseline)', lane: 'validated-live' },
-  { id: 'watershed_immersion', label: 'C2 Immersion watershed', note: 'over-segments on highlights (exhibit)', lane: 'offline-replay' },
-  { id: 'watershed_hmax', label: 'C3 Highlight-seeded watershed', note: 'the classic industrial froth trick, leads the tier on every recorded axis', lane: 'validated-live' },
-  { id: 'watershed_dt', label: 'C4 Distance-transform watershed', note: 'the generic classical floor', lane: 'validated-live' },
-  { id: 'watershed_hmin', label: 'C5 H-minima watershed', note: 'suppresses shallow spurious basins', lane: 'offline-replay' },
-  { id: 'slic_merge', label: 'C6 SLIC superpixels', note: 'non-watershed over-segmentation primitive', lane: 'offline-replay' },
+  { id: 'otsu_cc', label: 'Otsu + connected components', note: 'under-segments touching bubbles', lane: 'validated-live' },
+  { id: 'watershed_immersion', label: 'Gradient immersion watershed', note: 'exposes highlight-driven over-segmentation', lane: 'offline-replay' },
+  { id: 'watershed_hmax', label: 'Highlight-seeded watershed', note: 'uses bright highlights to seed marker-controlled flooding', lane: 'validated-live' },
+  { id: 'watershed_dt', label: 'Distance-transform watershed', note: 'separates touching regions from distance peaks', lane: 'validated-live' },
+  { id: 'watershed_hmin', label: 'H-minima watershed', note: 'suppresses shallow spurious basins', lane: 'offline-replay' },
+  { id: 'slic_merge', label: 'SLIC + region-adjacency merge', note: 'tests a superpixel-based separation path', lane: 'offline-replay' },
   // Notes carry tier positions read from data/derived/method-benchmark.json methods[].test on 2026-08-01,
   // after the C3 flooding-depth correction: C3 mean_ap 0.2975, C7 0.2326, C4 0.1977, and C3 also holds PQ
   // 0.5423, boundary F 0.9236, BSD W1 2.037, count error 64.9 and d32 0.1098. Before that correction the
   // tier head was split, with C7 on AP/boundary F/count error and C4 on BSD W1; both of those notes were
   // true then and are false now. Neither C7 nor C4 changed: only C3 moved.
-  { id: 'valley_edge', label: 'C7 Lamella-valley constrained watershed', note: 'domain froth method, second on AP behind C3', lane: 'offline-replay' },
+  { id: 'valley_edge', label: 'Lamella-valley constrained watershed', note: 'uses dark lamella valleys to constrain bubble separation', lane: 'offline-replay' },
 ];
 
 export const LIVE_CLASSICAL_METHODS = CLASSICAL_METHODS.filter(

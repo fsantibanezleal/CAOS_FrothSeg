@@ -16,8 +16,8 @@ Design, fixed in advance:
 - Refutation condition: spread comparable to the single-model seed spread 0.03744; in
   that case the published N1 claim language must be weakened.
 
-    python scripts/run_p1_ensemble_spread.py --work-root E:/_Temp/p1-ensemble-spread \
-        --published-member-root E:/_Temp/n1-v3 --skip-existing
+    python scripts/run_p1_ensemble_spread.py --work-root <external-root>/p1-ensemble-spread \
+        --published-member-root <external-root>/n1-v3 --skip-existing
 """
 
 from __future__ import annotations
@@ -46,7 +46,7 @@ PUBLISHED_MEMBER_IDS = (
     "c24-e120-s20260727",
 )
 
-#: Study v3 record for the published ensemble on validation (E:/_Temp/n1-v3
+#: Study v3 record for the published ensemble on validation (external n1-v3
 #: study-v3-validation.json). Re-measured here through the same code path; a mismatch
 #: beyond numerical noise is an error, not something to paper over.
 PUBLISHED_VALIDATION_MEAN_AP_RECORDED = 0.524

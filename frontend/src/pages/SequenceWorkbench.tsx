@@ -6,6 +6,7 @@ import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { artifactUrl, loadTemporalShowcase } from '../api/artifacts';
 import type { TemporalSequenceMetrics } from '../lib/contract.types';
 import { decodeShowcaseLabels, type DecodedShowcaseLabels } from '../lib/showcaseLabels';
+import { displayNumber } from '../lib/numberFormat';
 import {
   availableSequenceViews, isNativeVideoMode, type SequenceView, type TemporalEvent,
   type TemporalEventLog, type TemporalPrediction, type TemporalShowcaseFrame,
@@ -283,7 +284,7 @@ export function SequenceStage({ lane, es }: { lane: SequenceLane; es: boolean })
                   ))}
                 </select>
                 {!views.includes('prediction') && (
-                  <p className="fs-hint small" style={{ margin: '0.3rem 0 0' }}>{es
+                  <p className="fs-hint fs-small" style={{ margin: '0.3rem 0 0' }}>{es
                     ? 'Vista de predicción no publicada para este artefacto'
                     : 'Prediction view not published for this artifact'}</p>
                 )}
@@ -301,13 +302,13 @@ export function SequenceStage({ lane, es }: { lane: SequenceLane; es: boolean })
                   <span>{es ? 'Secuencia' : 'Sequence'}</span>
                   <table className="fs-table">
                     <tbody>
-                      <tr><th>{es ? 'cobertura' : 'coverage'}</th><td className="num">{(metrics.mean_frame_coverage * 100).toFixed(1)}%</td></tr>
-                      <tr><th>IDF1</th><td className="num">{metrics.idf1.toFixed(3)}</td></tr>
-                      <tr><th>HOTA</th><td className="num">{metrics.hota.toFixed(3)}</td></tr>
+                      <tr><th>{es ? 'cobertura' : 'coverage'}</th><td className="num">{displayNumber(metrics.mean_frame_coverage * 100, 1, es)}%</td></tr>
+                      <tr><th>IDF1</th><td className="num">{displayNumber(metrics.idf1, 3, es)}</td></tr>
+                      <tr><th>HOTA</th><td className="num">{displayNumber(metrics.hota, 3, es)}</td></tr>
                       <tr><th>{es ? 'cambios ID' : 'ID switches'}</th><td className="num">{metrics.id_switches ?? '--'}</td></tr>
                     </tbody>
                   </table>
-                  <p className="fs-hint small" style={{ margin: '0.3rem 0 0' }}>{isNativeVideoMode(prediction?.mode)
+                  <p className="fs-hint fs-small" style={{ margin: '0.3rem 0 0' }}>{isNativeVideoMode(prediction?.mode)
                     ? (es ? 'Propagación nativa: no comparable con el protocolo por cuadro.' : 'Native propagation: not comparable with the framewise protocol.')
                     : (es ? 'Protocolo por cuadro, asociación por IoU.' : 'Framewise protocol, IoU association.')}</p>
                 </div>
@@ -323,7 +324,7 @@ export function SequenceStage({ lane, es }: { lane: SequenceLane; es: boolean })
               </button>
               <button
                 type="button"
-                className="fs-play-button primary"
+                className="fs-play-button fs-primary"
                 aria-label={playing ? (es ? 'Pausar' : 'Pause') : (es ? 'Reproducir' : 'Play')}
                 onClick={() => setPlaying((value) => !value)}
               >
@@ -573,10 +574,10 @@ function TrackingEvidence({
         </p>
       </header>
       <div className="fs-kpis">
-        <SequenceKpi value={metrics.idf1.toFixed(3)} label="IDF1" />
-        <SequenceKpi value={metrics.hota.toFixed(3)} label="HOTA" />
+        <SequenceKpi value={displayNumber(metrics.idf1, 3, es)} label="IDF1" />
+        <SequenceKpi value={displayNumber(metrics.hota, 3, es)} label="HOTA" />
         <SequenceKpi value={metrics.track_fragmentations} label={es ? 'fragmentaciones' : 'fragmentations'} />
-        <SequenceKpi value={metrics.flow_epe_px?.toFixed(2) ?? 'n/a'} label="flow EPE px" />
+        <SequenceKpi value={displayNumber(metrics.flow_epe_px, 2, es, 'n/a')} label="flow EPE px" />
       </div>
 
       {/* All five of these are fractions of the same unit, so they were being compared in the
@@ -652,15 +653,15 @@ function SequenceComparison({
           <tbody>
             {ranked.map((item) => (
               <tr key={item.method_id} className={item.method_id === selectedMethodId ? 'fs-selected-row' : undefined}>
-                <td className="mono">{item.method_id}</td>
+                <td className="fs-mono">{item.method_id}</td>
                 <th>
                   <button className="fs-method-pick" onClick={() => onSelect(item.method_id)}>
                     {temporalMethodLabel(item.method_id, item.method_slug)}
                   </button>
                 </th>
-                <td className="num">{item.metrics.hota.toFixed(3)}</td>
-                <td className="num">{item.metrics.idf1.toFixed(3)}</td>
-                <td className="num">{(item.metrics.mean_frame_coverage * 100).toFixed(1)}%</td>
+                <td className="num">{displayNumber(item.metrics.hota, 3, es)}</td>
+                <td className="num">{displayNumber(item.metrics.idf1, 3, es)}</td>
+                <td className="num">{displayNumber(item.metrics.mean_frame_coverage * 100, 1, es)}%</td>
                 <td className="num">{item.metrics.id_switches ?? 'n/a'}</td>
                 <td className="num">{item.metrics.track_fragmentations}</td>
               </tr>
@@ -687,14 +688,14 @@ function SequenceComparison({
             <tbody>
               {native.map((item) => (
                 <tr key={item.method_id}>
-                  <td className="mono">{item.method_id}</td>
+                  <td className="fs-mono">{item.method_id}</td>
                   <th>
                     <button className="fs-method-pick" onClick={() => onSelect(item.method_id)}>
                       {temporalMethodLabel(item.method_id, item.method_slug)}
                     </button>
                   </th>
-                  <td className="fs-hint small">{item.protocol}</td>
-                  <td className="num">{(item.metrics.mean_frame_coverage * 100).toFixed(1)}%</td>
+                  <td className="fs-hint fs-small">{item.protocol}</td>
+                  <td className="num">{displayNumber(item.metrics.mean_frame_coverage * 100, 1, es)}%</td>
                 </tr>
               ))}
             </tbody>
@@ -755,9 +756,9 @@ function EventEvidence({
         </p>
       </header>
       <div className="fs-kpis">
-        <SequenceKpi value={formatMetric(metrics.event_precision)} label={es ? 'precisión' : 'precision'} />
-        <SequenceKpi value={formatMetric(metrics.event_recall)} label={es ? 'recobrado' : 'recall'} />
-        <SequenceKpi value={formatMetric(metrics.event_f1)} label="F1" />
+        <SequenceKpi value={formatMetric(metrics.event_precision, es)} label={es ? 'precisión' : 'precision'} />
+        <SequenceKpi value={formatMetric(metrics.event_recall, es)} label={es ? 'recobrado' : 'recall'} />
+        <SequenceKpi value={formatMetric(metrics.event_f1, es)} label="F1" />
         <SequenceKpi value={metrics.event_true_positives ?? 'n/a'} label={es ? 'eventos correctos' : 'true events'} />
       </div>
       <table className="fs-table">
@@ -788,7 +789,7 @@ function EventEvidence({
                 return (
                   <i
                     key={i}
-                    className={`${n > 0 ? 'on' : ''}${i === frameIndex ? ' now' : ''}`}
+                    className={`${n > 0 ? 'fs-on' : ''}${i === frameIndex ? ' now' : ''}`}
                     title={`${es ? 'cuadro' : 'frame'} ${i + 1}: ${n}`}
                   >{n > 0 ? n : ''}</i>
                 );
@@ -803,14 +804,14 @@ function EventEvidence({
                 return (
                   <i
                     key={i}
-                    className={`${n > 0 ? 'on pred' : ''}${i === frameIndex ? ' now' : ''}`}
+                    className={`${n > 0 ? 'fs-on pred' : ''}${i === frameIndex ? ' now' : ''}`}
                     title={`${es ? 'cuadro' : 'frame'} ${i + 1}: ${n}`}
                   >{n > 0 ? n : ''}</i>
                 );
               })}
             </div>
           </div>
-          <p className="fs-hint small">{es
+          <p className="fs-hint fs-small">{es
             ? 'Cada casilla es un cuadro; el número es cuántos eventos se reportaron en él. El cuadro seleccionado está resaltado.'
             : 'Each cell is a frame; the number is how many events were reported in it. The selected frame is highlighted.'}</p>
         </div>
@@ -861,17 +862,17 @@ function SequenceProvenance({
       </header>
       <table className="fs-table">
         <tbody>
-          <tr><th>{es ? 'secuencia' : 'sequence'}</th><td className="mono">{sequenceId}</td></tr>
-          <tr><th>{es ? 'cuadro' : 'frame'}</th><td className="mono">{String(frame.frame_index).padStart(3, '0')}</td></tr>
-          <tr><th>{es ? 'esquema' : 'schema'}</th><td className="mono">{manifest.schema}</td></tr>
+          <tr><th>{es ? 'secuencia' : 'sequence'}</th><td className="fs-mono">{sequenceId}</td></tr>
+          <tr><th>{es ? 'cuadro' : 'frame'}</th><td className="fs-mono">{String(frame.frame_index).padStart(3, '0')}</td></tr>
+          <tr><th>{es ? 'esquema' : 'schema'}</th><td className="fs-mono">{manifest.schema}</td></tr>
           <tr><th>{es ? 'origen' : 'source kind'}</th><td>{manifest.source_kind}</td></tr>
-          <tr><th>{es ? 'método analizado' : 'analysis method'}</th><td className="mono">{method ?? 'not published'}</td></tr>
-          <tr><th>{es ? 'dispositivo offline' : 'offline device'}</th><td className="mono">{device ?? 'not published'}</td></tr>
-          {evidencePath && <tr><th>{es ? 'evidencia' : 'evidence'}</th><td className="mono">{evidencePath}</td></tr>}
-          {evidenceSha && <tr><th>SHA-256 · evidence</th><td className="mono fs-hash">{evidenceSha}</td></tr>}
-          <tr><th>SHA-256 · source</th><td className="mono fs-hash">{frame.source_sha256 ?? 'not published'}</td></tr>
-          <tr><th>SHA-256 · truth</th><td className="mono fs-hash">{frame.truth_sha256 ?? 'not published'}</td></tr>
-          {frame.prediction_sha256 && <tr><th>SHA-256 · prediction</th><td className="mono fs-hash">{frame.prediction_sha256}</td></tr>}
+          <tr><th>{es ? 'método analizado' : 'analysis method'}</th><td className="fs-mono">{method ?? 'not published'}</td></tr>
+          <tr><th>{es ? 'dispositivo offline' : 'offline device'}</th><td className="fs-mono">{device ?? 'not published'}</td></tr>
+          {evidencePath && <tr><th>{es ? 'evidencia' : 'evidence'}</th><td className="fs-mono">{evidencePath}</td></tr>}
+          {evidenceSha && <tr><th>SHA-256 · evidence</th><td className="fs-mono fs-hash">{evidenceSha}</td></tr>}
+          <tr><th>SHA-256 · source</th><td className="fs-mono fs-hash">{frame.source_sha256 ?? 'not published'}</td></tr>
+          <tr><th>SHA-256 · truth</th><td className="fs-mono fs-hash">{frame.truth_sha256 ?? 'not published'}</td></tr>
+          {frame.prediction_sha256 && <tr><th>SHA-256 · prediction</th><td className="fs-mono fs-hash">{frame.prediction_sha256}</td></tr>}
         </tbody>
       </table>
     </div>
@@ -964,8 +965,8 @@ function sequenceTabLabel(tab: SequenceTab, es: boolean): string {
   return es ? 'Proveniencia' : 'Provenance';
 }
 
-function formatMetric(value: number | undefined): string {
-  return value == null ? 'n/a' : value.toFixed(3);
+function formatMetric(value: number | undefined, es: boolean): string {
+  return displayNumber(value, 3, es, 'n/a');
 }
 
 function eventSummary(

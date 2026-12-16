@@ -38,6 +38,7 @@ import {
 import type { CaseIndex, MethodBenchmarkDoc } from '../lib/contract.types';
 import { decodeLabels } from '../lib/rle';
 import { decodeShowcaseLabels } from '../lib/showcaseLabels';
+import { displayNumber } from '../lib/numberFormat';
 import { bsdFromLabels } from '../sam/morphometry';
 import { maskAp, type MaskApResult } from '../sam/score';
 import {
@@ -68,7 +69,7 @@ export default function Focus() {
 
   const [frameIndex, setFrameIndex] = useState(0);
   const [predictionIndex, setPredictionIndex] = useState(0);
-  const [methodId, setMethodId] = useState(searchParams.get('method') ?? 'L5');
+  const [methodId, setMethodId] = useState(searchParams.get('method') ?? '');
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState<number>(2);
   const [showTruth, setShowTruth] = useState(false);
@@ -108,6 +109,14 @@ export default function Focus() {
   const predictionFrame = prediction?.frames.find((f) => f.frame_index === frameIndex) ?? null;
   const metrics = prediction?.metrics ?? null;
   const benchMethod = bench?.methods.find((m) => m.id === methodId) ?? null;
+
+  // Resolve the default from the published registry instead of exposing an internal method code.
+  useEffect(() => {
+    if (laneKind !== 'still' || !bench || methodId) return;
+    const preferred = bench.methods.find((method) => method.name.toLowerCase().includes('cellpose-sam'))
+      ?? bench.methods[0];
+    if (preferred) setMethodId(preferred.id);
+  }, [laneKind, bench, methodId]);
 
   // ADR-0070 8: entering preserves the selected method in BOTH lanes. The sequence entry and
   // every scenario switch carry `?method=<id>`; this starts the lane on it (or on the first
@@ -329,17 +338,17 @@ export default function Focus() {
                   ? (es ? 'Mostrando la referencia exacta' : 'Showing the exact reference')
                   : laneKind === 'sequence'
                     ? (prediction
-                      ? `${prediction.method_id} · ${temporalMethodLabel(prediction.method_id, prediction.method_slug)}`
+                      ? temporalMethodLabel(prediction.method_id, prediction.method_slug)
                       : (es ? 'Sin predicción publicada' : 'No published prediction'))
-                    : `${methodId} · ${benchMethod?.name ?? ''}`}</em>
+                    : (benchMethod?.name ?? '')}</em>
               </div>
 
               {/* ADR-0070 3: value first, label second, a left column under the label. */}
               {laneKind === 'sequence' && metrics && (
                 <div className="fs-focus-hud">
-                  <div><span>{es ? 'cobertura' : 'coverage'}</span><strong>{(metrics.mean_frame_coverage * 100).toFixed(1)}%</strong></div>
-                  <div><span>IDF1</span><strong>{metrics.idf1.toFixed(3)}</strong></div>
-                  <div><span>HOTA</span><strong>{metrics.hota.toFixed(3)}</strong></div>
+                  <div><span>{es ? 'cobertura' : 'coverage'}</span><strong>{displayNumber(metrics.mean_frame_coverage * 100, 1, es)}%</strong></div>
+                  <div><span>IDF1</span><strong>{displayNumber(metrics.idf1, 3, es)}</strong></div>
+                  <div><span>HOTA</span><strong>{displayNumber(metrics.hota, 3, es)}</strong></div>
                   <div><span>{es ? 'cambios ID' : 'ID switches'}</span><strong>{metrics.id_switches ?? '--'}</strong></div>
                   <div><span>{es ? 'cuadro' : 'frame'}</span><strong>{String(frameIndex + 1).padStart(2, '0')}/{String(frames.length).padStart(2, '0')}</strong></div>
                 </div>
@@ -348,8 +357,8 @@ export default function Focus() {
                 <div className="fs-focus-hud">
                   <div><span>{es ? 'burbujas' : 'bubbles'}</span><strong>{showTruth ? stillStats.truthN : stillStats.n}</strong></div>
                   <div><span>d32 (px)</span><strong>{(showTruth ? stillStats.truthD32 : stillStats.d32) ?? '--'}</strong></div>
-                  <div><span>{es ? 'AP vs verdad' : 'AP vs truth'}</span><strong>{stillStats.ap.ap?.toFixed(3) ?? '--'}</strong></div>
-                  <div><span>AP50</span><strong>{stillStats.ap.ap50?.toFixed(3) ?? '--'}</strong></div>
+                  <div><span>{es ? 'AP vs verdad' : 'AP vs truth'}</span><strong>{displayNumber(stillStats.ap.ap, 3, es)}</strong></div>
+                  <div><span>AP50</span><strong>{displayNumber(stillStats.ap.ap50, 3, es)}</strong></div>
                 </div>
               )}
 
@@ -359,7 +368,7 @@ export default function Focus() {
                     onClick={() => { setPlaying(false); setFrameIndex((c) => (c - 1 + frames.length) % frames.length); }}>
                     <ChevronLeft size={18} />
                   </button>
-                  <button className="fs-play-button primary" aria-label={playing ? (es ? 'Pausar' : 'Pause') : (es ? 'Reproducir' : 'Play')}
+                  <button className="fs-play-button fs-primary" aria-label={playing ? (es ? 'Pausar' : 'Pause') : (es ? 'Reproducir' : 'Play')}
                     onClick={() => setPlaying((v) => !v)}>
                     {playing ? <Pause size={18} /> : <Play size={18} />}
                   </button>
@@ -429,7 +438,7 @@ export default function Focus() {
             <select className="fs-sel" value={predictionIndex} onChange={(e) => setPredictionIndex(Number(e.target.value))}>
               {predictions.map((item, i) => (
                 <option key={item.method_id} value={i}>
-                  {item.method_id} · {temporalMethodLabel(item.method_id, item.method_slug)}
+                  {temporalMethodLabel(item.method_id, item.method_slug)}
                   {isNativeVideoMode(item.mode) ? (es ? ' (no comparable)' : ' (not comparable)') : ''}
                 </option>
               ))}
@@ -441,28 +450,28 @@ export default function Focus() {
              the same document that fills the options; never a literal. */
           <label className="fs-ctl">{es ? `método (${bench.methods.length} evaluados)` : `method (${bench.methods.length} evaluated)`}
             <select className="fs-sel" value={methodId} onChange={(e) => setMethodId(e.target.value)}>
-              <optgroup label={es ? 'Clásicos' : 'Classical'}>
+              <optgroup label={es ? 'Procesamiento de imágenes' : 'Image processing'}>
                 {bench.methods.filter((m) => m.id.startsWith('C')).map((m) => (
-                  <option key={m.id} value={m.id}>{m.id} · {m.name}</option>))}
+                  <option key={m.id} value={m.id}>{m.name}</option>))}
               </optgroup>
               <optgroup label={es ? 'Entrenados y fundacionales' : 'Trained and foundation'}>
                 {bench.methods.filter((m) => m.id.startsWith('L')).map((m) => (
-                  <option key={m.id} value={m.id}>{m.id} · {m.name}</option>))}
+                  <option key={m.id} value={m.id}>{m.name}</option>))}
               </optgroup>
               <optgroup label={es ? 'Investigación' : 'Research'}>
                 {bench.methods.filter((m) => m.id.startsWith('N')).map((m) => (
-                  <option key={m.id} value={m.id}>{m.id} · {m.name}</option>))}
+                  <option key={m.id} value={m.id}>{m.name}</option>))}
               </optgroup>
             </select>
           </label>
         )}
 
         <div className="fs-seg">
-          <button className={showTruth ? 'chip' : 'chip on'} onClick={() => setShowTruth(false)}>{es ? 'Predicción' : 'Prediction'}</button>
-          <button className={showTruth ? 'chip on' : 'chip'} onClick={() => setShowTruth(true)}>{es ? 'Referencia' : 'Truth'}</button>
+          <button className={showTruth ? 'fs-chip' : 'fs-chip fs-on'} onClick={() => setShowTruth(false)}>{es ? 'Predicción' : 'Prediction'}</button>
+          <button className={showTruth ? 'fs-chip fs-on' : 'fs-chip'} onClick={() => setShowTruth(true)}>{es ? 'Referencia' : 'Truth'}</button>
         </div>
 
-        <label className="fs-ctl">{es ? 'opacidad de máscara' : 'mask opacity'}: {opacity.toFixed(2)}
+        <label className="fs-ctl">{es ? 'opacidad de máscara' : 'mask opacity'}: {displayNumber(opacity, 2, es)}
           <input type="range" min={0} max={1} step={0.05} value={opacity} onChange={(e) => setOpacity(Number(e.target.value))} />
         </label>
 
@@ -479,10 +488,10 @@ export default function Focus() {
             <table className="fs-table">
               <tbody>
                 <tr><th>{es ? 'fragmentaciones' : 'fragmentations'}</th><td className="num">{metrics.track_fragmentations}</td></tr>
-                <tr><th>{es ? 'precisión ID' : 'ID precision'}</th><td className="num">{metrics.id_precision?.toFixed(3) ?? 'n/a'}</td></tr>
-                <tr><th>{es ? 'recobrado ID' : 'ID recall'}</th><td className="num">{metrics.id_recall?.toFixed(3) ?? 'n/a'}</td></tr>
-                <tr><th>flow EPE px</th><td className="num">{metrics.flow_epe_px?.toFixed(2) ?? 'n/a'}</td></tr>
-                <tr><th>{es ? 'eventos F1' : 'event F1'}</th><td className="num">{metrics.event_f1?.toFixed(3) ?? 'n/a'}</td></tr>
+                <tr><th>{es ? 'precisión ID' : 'ID precision'}</th><td className="num">{displayNumber(metrics.id_precision, 3, es, 'n/a')}</td></tr>
+                <tr><th>{es ? 'recobrado ID' : 'ID recall'}</th><td className="num">{displayNumber(metrics.id_recall, 3, es, 'n/a')}</td></tr>
+                <tr><th>flow EPE px</th><td className="num">{displayNumber(metrics.flow_epe_px, 2, es, 'n/a')}</td></tr>
+                <tr><th>{es ? 'eventos F1' : 'event F1'}</th><td className="num">{displayNumber(metrics.event_f1, 3, es, 'n/a')}</td></tr>
               </tbody>
             </table>
             {prediction && isNativeVideoMode(prediction.mode) && (
@@ -496,11 +505,11 @@ export default function Focus() {
           <div className="fs-focus-detail">
             <table className="fs-table">
               <tbody>
-                <tr><th>AP75</th><td className="num">{stillStats.ap.ap75?.toFixed(3) ?? '--'}</td></tr>
+                <tr><th>AP75</th><td className="num">{displayNumber(stillStats.ap.ap75, 3, es)}</td></tr>
                 <tr><th>{es ? 'emparejadas (IoU 0.50)' : 'matched (IoU 0.50)'}</th><td className="num">{stillStats.ap.tp50}</td></tr>
                 <tr><th>{es ? 'no detectadas' : 'missed'}</th><td className="num">{stillStats.ap.fn50}</td></tr>
                 <tr><th>{es ? 'espurias' : 'spurious'}</th><td className="num">{stillStats.ap.fp50}</td></tr>
-                <tr><th>{es ? 'AP media (test, 64 casos)' : 'mean AP (test, 64 cases)'}</th><td className="num">{benchMethod?.test?.mean_ap.toFixed(3) ?? '--'}</td></tr>
+                <tr><th>{es ? 'AP media (test, 64 casos)' : 'mean AP (test, 64 cases)'}</th><td className="num">{displayNumber(benchMethod?.test?.mean_ap, 3, es)}</td></tr>
               </tbody>
             </table>
           </div>
@@ -513,17 +522,16 @@ export default function Focus() {
             ? 'Cuadros y máscaras precalculados offline y servidos como artefactos verificados por sha256. El navegador no ejecuta el modelo.'
             : 'Frames and masks are precomputed offline and served as sha256-verified artifacts. The browser does not run the model.'}</p>
           {laneKind === 'sequence' && prediction && (
-            <p className="mono">{prediction.method_id} · {temporalMethodLabel(prediction.method_id, prediction.method_slug)}
-              {' · '}{prediction.method_slug}
+            <p className="fs-mono">{temporalMethodLabel(prediction.method_id, prediction.method_slug)}
               {prediction.model_provenance?.device ? ` · ${prediction.model_provenance.device}` : ''}</p>
           )}
           {laneKind === 'still' && benchMethod && (
-            <p className="mono">{benchMethod.id} · {benchMethod.name}
-              {benchMethod.test ? ` · AP ${benchMethod.test.mean_ap.toFixed(3)}` : ''}</p>
+            <p className="fs-mono">{benchMethod.name}
+              {benchMethod.test ? ` · AP ${displayNumber(benchMethod.test.mean_ap, 3, es)}` : ''}</p>
           )}
         </div>
 
-        <p className="fs-hint small fs-focus-foot">{laneKind === 'sequence'
+        <p className="fs-hint fs-small fs-focus-foot">{laneKind === 'sequence'
           ? (es ? 'Espacio reproduce, flechas avanzan cuadro, Esc vuelve a la App.' : 'Space plays, arrows step frames, Esc returns to the App.')
           : (es ? 'Esc vuelve a la App con este caso y este método seleccionados.' : 'Esc returns to the App with this case and method selected.')}</p>
       </aside>

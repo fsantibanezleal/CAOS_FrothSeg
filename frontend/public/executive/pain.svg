@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-labelledby="title desc">
+  <title id="title">From froth image ambiguity to measurement error</title>
+  <desc id="desc">A camera observes touching bubbles. Glare, blur and weak lamellae create segmentation errors that distort counts and size distributions.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4f8fb"/><stop offset="1" stop-color="#e7f4f1"/></linearGradient>
+    <radialGradient id="bubble" cx="35%" cy="28%"><stop stop-color="#ffffff"/><stop offset=".35" stop-color="#bfe5e0"/><stop offset="1" stop-color="#26877e"/></radialGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#143a46" flood-opacity=".18"/></filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#46636d"/></marker>
+    <style>
+      .label{font:600 19px system-ui,sans-serif;fill:#18343e}.small{font:500 15px system-ui,sans-serif;fill:#46636d}.card{fill:#fff;stroke:#b7d1d5;stroke-width:2}.flow{stroke:#46636d;stroke-width:3;fill:none;marker-end:url(#arrow)}
+      @media(prefers-color-scheme:dark){#back{fill:#101a21}.label{fill:#eef8f7}.small{fill:#b9ced2}.card{fill:#18272f;stroke:#3d6068}.flow{stroke:#91adb3}.bubble-stroke{stroke:#d2f0eb}}
+    </style>
+  </defs>
+  <rect id="back" width="960" height="560" rx="28" fill="url(#bg)"/>
+  <text class="label" x="56" y="56">Visible surface</text>
+  <g transform="translate(48 92)" filter="url(#shadow)">
+    <rect class="card" width="360" height="360" rx="24"/>
+    <g class="bubble-stroke" stroke="#efffff" stroke-width="5">
+      <circle cx="102" cy="98" r="66" fill="url(#bubble)"/><circle cx="212" cy="86" r="76" fill="url(#bubble)"/><circle cx="292" cy="172" r="63" fill="url(#bubble)"/>
+      <circle cx="104" cy="223" r="71" fill="url(#bubble)"/><circle cx="218" cy="220" r="78" fill="url(#bubble)"/><circle cx="287" cy="303" r="48" fill="url(#bubble)"/>
+      <circle cx="112" cy="324" r="49" fill="url(#bubble)"/><circle cx="195" cy="322" r="52" fill="url(#bubble)"/>
+    </g>
+    <ellipse cx="225" cy="142" rx="92" ry="50" fill="#fff" opacity=".52"/>
+    <path d="M161 45C184 107 174 164 196 218" stroke="#ffb54a" stroke-width="10" stroke-linecap="round" opacity=".8"/>
+    <text class="small" x="20" y="342">glare · blur · weak lamellae</text>
+  </g>
+  <path class="flow" d="M426 270H512"/>
+  <g transform="translate(532 94)">
+    <text class="label" x="0" y="0">Ambiguous instances</text>
+    <g transform="translate(0 30)">
+      <rect class="card" width="372" height="94" rx="18"/>
+      <circle cx="44" cy="47" r="22" fill="#e95367" opacity=".9"/><circle cx="71" cy="47" r="22" fill="#e95367" opacity=".9"/>
+      <path d="M49 26V68" stroke="#fff" stroke-width="3" stroke-dasharray="4 4"/>
+      <text class="label" x="112" y="41">Merged neighbours</text><text class="small" x="112" y="66">too few bubbles · sizes too large</text>
+    </g>
+    <g transform="translate(0 140)">
+      <rect class="card" width="372" height="94" rx="18"/>
+      <circle cx="58" cy="47" r="29" fill="#f4a340"/><path d="M58 18V76M30 47H86" stroke="#fff" stroke-width="4"/>
+      <text class="label" x="112" y="41">Split interiors</text><text class="small" x="112" y="66">too many bubbles · sizes too small</text>
+    </g>
+    <g transform="translate(0 250)">
+      <rect width="372" height="112" rx="18" fill="#153b46"/>
+      <text x="24" y="38" font-family="system-ui,sans-serif" font-size="16" fill="#9fdad2">Downstream consequence</text>
+      <text x="24" y="72" font-family="system-ui,sans-serif" font-size="21" font-weight="700" fill="#fff">Counts, D10/D50/D90 and d32 drift</text>
+      <text x="24" y="96" font-family="system-ui,sans-serif" font-size="14" fill="#c5dcdf">A plausible overlay is not measurement proof.</text>
+    </g>
+  </g>
+</svg>

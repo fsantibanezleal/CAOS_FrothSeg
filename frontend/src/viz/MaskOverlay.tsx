@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useShellLang } from '@fasl-work/caos-app-shell';
+import { displayNumber } from '../lib/numberFormat';
 
 // Interactive instance-mask overlay: the froth frame with the segmented bubbles painted as translucent coloured
 // instances over it. Meets the interactive-viz rubric: hover value-readout (per-bubble area + equivalent
@@ -32,6 +34,7 @@ function colorFor(id: number): [number, number, number] {
 }
 
 export function MaskOverlay({ baseUrl, labels, width, height, pxPerMm, caption }: MaskOverlayProps) {
+  const es = useShellLang() === 'es';
   const baseRef = useRef<HTMLCanvasElement>(null);
   const overRef = useRef<HTMLCanvasElement>(null);
   const [opacity, setOpacity] = useState(0.55);
@@ -101,7 +104,7 @@ export function MaskOverlay({ baseUrl, labels, width, height, pxPerMm, caption }
     ctx.putImageData(id, 0, 0);
   }, [labels, width, height, outline]);
 
-  const toMm = (v: number): string => (pxPerMm ? `${(v / pxPerMm).toFixed(2)} mm` : `${v.toFixed(1)} px`);
+  const toMm = (v: number): string => (pxPerMm ? `${displayNumber(v / pxPerMm, 2, es)} mm` : `${displayNumber(v, 1, es)} px`);
 
   const onMove = (e: React.MouseEvent) => {
     const cv = overRef.current;
@@ -127,15 +130,15 @@ export function MaskOverlay({ baseUrl, labels, width, height, pxPerMm, caption }
   return (
     <div className="fs-overlay">
       <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center', flexWrap: 'wrap', marginBottom: '0.4rem' }}>
-        <label className="fs-hint small">overlay
+        <label className="fs-hint fs-small">overlay
           <input type="range" min={0} max={1} step={0.05} value={opacity} onChange={(e) => setOpacity(+e.target.value)} style={{ verticalAlign: 'middle', marginLeft: 6 }} />
         </label>
         <div className="fs-seg" role="group" aria-label="mask style">
-          <button type="button" className={`chip${!outline ? ' on' : ''}`} onClick={() => setOutline(false)} aria-pressed={!outline}>Fill</button>
-          <button type="button" className={`chip${outline ? ' on' : ''}`} onClick={() => setOutline(true)} aria-pressed={outline}>Outline</button>
+          <button type="button" className={`fs-chip${!outline ? ' fs-on' : ''}`} onClick={() => setOutline(false)} aria-pressed={!outline}>Fill</button>
+          <button type="button" className={`fs-chip${outline ? ' fs-on' : ''}`} onClick={() => setOutline(true)} aria-pressed={outline}>Outline</button>
         </div>
-        <button type="button" className="chip" onClick={() => { setZoom(1); setPan({ x: 0, y: 0 }); }}>Reset view</button>
-        <span className="fs-hint small mono" style={{ marginLeft: 'auto' }}>{nInstances} bubbles · zoom {zoom.toFixed(1)}x</span>
+        <button type="button" className="fs-chip" onClick={() => { setZoom(1); setPan({ x: 0, y: 0 }); }}>Reset view</button>
+        <span className="fs-hint fs-small fs-mono" style={{ marginLeft: 'auto' }}>{nInstances} bubbles · zoom {displayNumber(zoom, 1, es)}x</span>
       </div>
       <div
         className="fs-overlay-view"
@@ -158,7 +161,7 @@ export function MaskOverlay({ baseUrl, labels, width, height, pxPerMm, caption }
           </div>
         )}
       </div>
-      {caption && <p className="fs-hint small" style={{ marginTop: '0.3rem' }}>{caption}</p>}
+      {caption && <p className="fs-hint fs-small" style={{ marginTop: '0.3rem' }}>{caption}</p>}
     </div>
   );
 }

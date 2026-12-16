@@ -21,7 +21,7 @@
       "requirement": "within 0.03 of 0.51859375",
       "tolerance": 0.03,
       "reference": 0.51859375,
-      "reference_source": "E:/_Temp/n1-v3/FINAL-TEST-ensemble-logitmean-e120/run.json evaluation.mean_ap, mirrored in data/derived/method-benchmark.json, measured on the BURNED synthetic test split"
+      "reference_source": "external-role://temp/n1-v3/FINAL-TEST-ensemble-logitmean-e120/run.json evaluation.mean_ap, mirrored in data/derived/method-benchmark.json, measured on the BURNED synthetic test split"
     },
     "rule": "both clauses must hold on the arm selected by validation. Anything less on the real axis is a NULL however good the synthetic number looks. The bar is absolute and was not re-expressed as a delta after the control's numbers were known."
   },
@@ -59,7 +59,7 @@
         "members": [
           {
             "id": "c24-e120-s20260725",
-            "path": "E:/_Temp/n1-v3/c24-e120-s20260725",
+            "path": "external-role://temp/n1-v3/c24-e120-s20260725",
             "seed": 20260725,
             "epochs": 120,
             "augmentation": "none",
@@ -67,7 +67,7 @@
           },
           {
             "id": "c24-e120-s20260726",
-            "path": "E:/_Temp/n1-v3/c24-e120-s20260726",
+            "path": "external-role://temp/n1-v3/c24-e120-s20260726",
             "seed": 20260726,
             "epochs": 120,
             "augmentation": "none",
@@ -75,14 +75,14 @@
           },
           {
             "id": "c24-e120-s20260727",
-            "path": "E:/_Temp/n1-v3/c24-e120-s20260727",
+            "path": "external-role://temp/n1-v3/c24-e120-s20260727",
             "seed": 20260727,
             "epochs": 120,
             "augmentation": "none",
             "validation_mean_ap": 0.523859375
           }
         ],
-        "ensemble_path": "E:/_Temp/p2-domain-randomization/A-ensemble-validation",
+        "ensemble_path": "external-role://temp/p2-domain-randomization/A-ensemble-validation",
         "validation_mean_ap": 0.524,
         "calibration": {
           "split": "calibration",
@@ -100,7 +100,7 @@
         "members": [
           {
             "id": "B-c24-e120-dr-s20260725",
-            "path": "E:/_Temp/p2-domain-randomization/B-c24-e120-dr-s20260725",
+            "path": "external-role://temp/p2-domain-randomization/B-c24-e120-dr-s20260725",
             "seed": 20260725,
             "epochs": 120,
             "augmentation": "domain-randomization",
@@ -110,7 +110,7 @@
           },
           {
             "id": "B-c24-e120-dr-s20260726",
-            "path": "E:/_Temp/p2-domain-randomization/B-c24-e120-dr-s20260726",
+            "path": "external-role://temp/p2-domain-randomization/B-c24-e120-dr-s20260726",
             "seed": 20260726,
             "epochs": 120,
             "augmentation": "domain-randomization",
@@ -120,7 +120,7 @@
           },
           {
             "id": "B-c24-e120-dr-s20260727",
-            "path": "E:/_Temp/p2-domain-randomization/B-c24-e120-dr-s20260727",
+            "path": "external-role://temp/p2-domain-randomization/B-c24-e120-dr-s20260727",
             "seed": 20260727,
             "epochs": 120,
             "augmentation": "domain-randomization",
@@ -129,7 +129,7 @@
             "duration_seconds": 594.629
           }
         ],
-        "ensemble_path": "E:/_Temp/p2-domain-randomization/B-ensemble-validation",
+        "ensemble_path": "external-role://temp/p2-domain-randomization/B-ensemble-validation",
         "validation_mean_ap": 0.33478125000000003,
         "calibration": {
           "split": "calibration",
@@ -147,7 +147,7 @@
         "members": [
           {
             "id": "C-c24-e240-dr-s20260725",
-            "path": "E:/_Temp/p2-domain-randomization/C-c24-e240-dr-s20260725",
+            "path": "external-role://temp/p2-domain-randomization/C-c24-e240-dr-s20260725",
             "seed": 20260725,
             "epochs": 240,
             "augmentation": "domain-randomization",
@@ -157,7 +157,7 @@
           },
           {
             "id": "C-c24-e240-dr-s20260726",
-            "path": "E:/_Temp/p2-domain-randomization/C-c24-e240-dr-s20260726",
+            "path": "external-role://temp/p2-domain-randomization/C-c24-e240-dr-s20260726",
             "seed": 20260726,
             "epochs": 240,
             "augmentation": "domain-randomization",
@@ -167,7 +167,7 @@
           },
           {
             "id": "C-c24-e240-dr-s20260727",
-            "path": "E:/_Temp/p2-domain-randomization/C-c24-e240-dr-s20260727",
+            "path": "external-role://temp/p2-domain-randomization/C-c24-e240-dr-s20260727",
             "seed": 20260727,
             "epochs": 240,
             "augmentation": "domain-randomization",
@@ -176,7 +176,7 @@
             "duration_seconds": 1446.331
           }
         ],
-        "ensemble_path": "E:/_Temp/p2-domain-randomization/C-ensemble-validation",
+        "ensemble_path": "external-role://temp/p2-domain-randomization/C-ensemble-validation",
         "validation_mean_ap": 0.34696875000000005,
         "calibration": {
           "split": "calibration",
@@ -871,7 +871,7 @@
     },
     "synthetic_axis": {
       "burned_test_mean_ap": 0.51859375,
-      "burned_test_source": "E:/_Temp/n1-v3/FINAL-TEST-ensemble-logitmean-e120/run.json evaluation.mean_ap",
+      "burned_test_source": "external-role://temp/n1-v3/FINAL-TEST-ensemble-logitmean-e120/run.json evaluation.mean_ap",
       "reserve_mean_ap": 0.5226875,
       "reserve_n": 64,
       "delta": 0.00409375,

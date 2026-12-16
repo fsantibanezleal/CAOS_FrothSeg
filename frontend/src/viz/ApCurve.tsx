@@ -13,6 +13,7 @@
  *  than the series colour.
  */
 import { useId, useRef, useState } from 'react';
+import { displayNumber, svgNumber } from '../lib/numberFormat';
 
 interface Point { threshold: number; ap: number }
 
@@ -37,8 +38,8 @@ export function ApCurve({
   const x = (t: number) => PAD.l + ((t - 0.5) / 0.45) * iw;
   const y = (v: number) => PAD.t + (1 - v) * ih;
 
-  const line = curve.map((p, i) => `${i === 0 ? 'M' : 'L'}${x(p.threshold).toFixed(1)},${y(p.ap).toFixed(1)}`).join(' ');
-  const area = `${line} L${x(curve[curve.length - 1].threshold).toFixed(1)},${y(0)} L${x(curve[0].threshold).toFixed(1)},${y(0)} Z`;
+  const line = curve.map((p, i) => `${i === 0 ? 'M' : 'L'}${svgNumber(x(p.threshold))},${svgNumber(y(p.ap))}`).join(' ');
+  const area = `${line} L${svgNumber(x(curve[curve.length - 1].threshold))},${y(0)} L${svgNumber(x(curve[0].threshold))},${y(0)} Z`;
 
   /** Nearest point in x, so the whole plot is the hit target rather than each 9px dot. */
   const onMove = (event: React.PointerEvent<SVGSVGElement>) => {
@@ -74,18 +75,18 @@ export function ApCurve({
         {[0, 0.25, 0.5, 0.75, 1].map((v) => (
           <g key={v}>
             <line x1={PAD.l} x2={W - PAD.r} y1={y(v)} y2={y(v)} className="fs-apcurve-grid" />
-            <text x={PAD.l - 8} y={y(v) + 3.5} textAnchor="end" className="fs-apcurve-tick">{v.toFixed(2)}</text>
+            <text x={PAD.l - 8} y={y(v) + 3.5} textAnchor="end" className="fs-apcurve-tick">{displayNumber(v, 2, es)}</text>
           </g>
         ))}
         {[0.5, 0.6, 0.7, 0.8, 0.9].map((t) => (
-          <text key={t} x={x(t)} y={H - 14} textAnchor="middle" className="fs-apcurve-tick">{t.toFixed(2)}</text>
+          <text key={t} x={x(t)} y={H - 14} textAnchor="middle" className="fs-apcurve-tick">{displayNumber(t, 2, es)}</text>
         ))}
 
         {ap != null && (
           <g>
             <line x1={PAD.l} x2={W - PAD.r} y1={y(ap)} y2={y(ap)} className="fs-apcurve-mean" />
             <text x={W - PAD.r} y={y(ap) - 6} textAnchor="end" className="fs-apcurve-meanlabel">
-              {es ? 'media' : 'mean'} {ap.toFixed(3)}
+              {es ? 'media' : 'mean'} {displayNumber(ap, 3, es)}
             </text>
           </g>
         )}
@@ -95,10 +96,10 @@ export function ApCurve({
 
         {/* Direct label on the two ends: the shape is readable without hovering. */}
         <text x={x(curve[0].threshold) + 6} y={y(curve[0].ap) - 9} className="fs-apcurve-end">
-          {curve[0].ap.toFixed(2)}
+          {displayNumber(curve[0].ap, 2, es)}
         </text>
         <text x={x(curve[curve.length - 1].threshold) - 2} y={y(curve[curve.length - 1].ap) - 9} textAnchor="end" className="fs-apcurve-end">
-          {curve[curve.length - 1].ap.toFixed(2)}
+          {displayNumber(curve[curve.length - 1].ap, 2, es)}
         </text>
 
         {curve.map((p) => (
@@ -111,8 +112,8 @@ export function ApCurve({
             <circle cx={x(hover.threshold)} cy={y(hover.ap)} r={5.5} className="fs-apcurve-dot-on" />
             <g transform={`translate(${Math.min(x(hover.threshold) + 10, W - PAD.r - 116)}, ${Math.max(y(hover.ap) - 34, PAD.t + 2)})`}>
               <rect width="112" height="30" rx="7" className="fs-apcurve-tipbg" />
-              <text x={8} y={13} className="fs-apcurve-tiplabel">IoU {hover.threshold.toFixed(2)}</text>
-              <text x={8} y={24} className="fs-apcurve-tipvalue">AP {hover.ap.toFixed(3)}</text>
+              <text x={8} y={13} className="fs-apcurve-tiplabel">IoU {displayNumber(hover.threshold, 2, es)}</text>
+              <text x={8} y={24} className="fs-apcurve-tipvalue">AP {displayNumber(hover.ap, 3, es)}</text>
             </g>
           </g>
         )}

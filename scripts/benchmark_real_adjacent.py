@@ -13,7 +13,7 @@ is retrained or recalibrated for this data. That is the point. Post-processing t
 on synthetic froth are applied unchanged, so the numbers measure transfer, not fit, and a method
 that collapses here is telling us its calibration was generator-specific.
 
-    python scripts/benchmark_real_adjacent.py --raw-root E:/_Temp/bbbc038/extracted
+    python scripts/benchmark_real_adjacent.py --raw-root <external-root>/bbbc038/extracted
 """
 
 from __future__ import annotations

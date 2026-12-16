@@ -26,12 +26,12 @@ class PanelBoundaryInner extends Component<
           <div className="fs-panel-t" style={{ color: '#f85149' }}>
             {this.props.label ?? (es ? 'Este panel no pudo renderizarse' : 'This panel could not render')}
           </div>
-          <p className="fs-hint small">
+          <p className="fs-hint fs-small">
             {es
               ? 'Esta vista encontró un error con la selección actual y quedó aislada para que el resto de la aplicación siga funcionando. Prueba otra muestra o vuelve a ejecutar.'
               : 'This view hit an error for the current selection and was isolated so the rest of the app keeps working. Try another sample or re-run.'}
           </p>
-          <p className="fs-hint small mono" style={{ opacity: 0.7 }}>{this.state.error.message}</p>
+          <p className="fs-hint fs-small fs-mono" style={{ opacity: 0.7 }}>{this.state.error.message}</p>
         </div>
       );
     }

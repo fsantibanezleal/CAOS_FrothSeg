@@ -15,7 +15,7 @@ of N1 evidence has to be regenerated from it rather than inherited from the sing
 The temporal rebake and the benchmark/showcase/release rebuild run afterwards from their own
 entry points, because they read what this script writes.
 
-    python scripts/promote_n1_ensemble.py --work-root E:/_Temp/n1-v3
+    python scripts/promote_n1_ensemble.py --work-root <external-root>/n1-v3
 """
 
 from __future__ import annotations
