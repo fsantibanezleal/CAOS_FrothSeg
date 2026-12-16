@@ -128,14 +128,13 @@ def test_adversarial_an_absent_stage_input_keeps_its_refusal(workflow, tmp_path,
         workflow.generate(root, config, env)
 
 
-def test_the_template_workflow_config_passes(workflow):
+def test_the_frothseg_workflow_config_passes(workflow):
     config = workflow.settings(ROOT)
     inputs = workflow.authored_inputs(ROOT, config)
     # a product declares its own authored inputs (ChancaDEM has two); the guard admits exactly the declared ones, each present
     assert list(inputs) == list(config.get("stage_inputs", []))
     assert all(path.is_file() for path in inputs.values())
-    if (ROOT / ".template-source").is_file():
-        assert list(inputs) == ["data/examples/params.csv"]  # the template's own list stays pinned
+    assert not (ROOT / ".template-source").is_file()
 
 
 def test_a_stamped_input_outside_the_promoted_payload_is_carried(workflow, tmp_path, monkeypatch):

@@ -79,11 +79,12 @@ def test_the_residue_allow_file_of_the_template_has_no_em_dash() -> None:
 
 
 CATALOG = "docs/contracts/catalog.md"
-DOCUMENTS, PRODUCER, CONSUMER = 5, 6, 7  # the columns of the params-record row, whose documents cell is "-"
+DOCUMENT_ROW = "model-release"
+DOCUMENTS, PRODUCER, CONSUMER = 5, 6, 7
 
 
 def declare_binary(repo: Path, glob: str, rel: str, payload: bytes) -> None:
-    set_cell(repo, CATALOG, "params-record", DOCUMENTS, glob)
+    set_cell(repo, CATALOG, DOCUMENT_ROW, DOCUMENTS, glob)
     target = repo / rel
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(payload)
@@ -97,17 +98,17 @@ def test_a_declared_onnx_file_passes_when_its_row_names_a_test(docs: Path) -> No
 
 def test_a_declared_onnx_file_fails_when_its_row_names_no_test(docs: Path) -> None:
     declare_binary(docs, "models/planted/*.onnx", "models/planted/net.onnx", b"\x08\x07onnx\x00\xff\xfe")
-    set_cell(docs, CATALOG, "params-record", PRODUCER, "-")
-    set_cell(docs, CATALOG, "params-record", CONSUMER, "")
+    set_cell(docs, CATALOG, DOCUMENT_ROW, PRODUCER, "-")
+    set_cell(docs, CATALOG, DOCUMENT_ROW, CONSUMER, "")
     r = guard(docs, "check_documents.py")
-    assert r.returncode == 1 and "models/planted/net.onnx" in r.stdout and "params-record" in r.stdout and "producer test" in r.stdout, r.stdout
+    assert r.returncode == 1 and "models/planted/net.onnx" in r.stdout and DOCUMENT_ROW in r.stdout and "producer test" in r.stdout, r.stdout
 
 
 def test_a_declared_csv_table_passes_with_a_test_and_fails_without_one(docs: Path) -> None:
     declare_binary(docs, "data/tables/*.csv", "data/tables/rates.csv", b"a,b\n1,2\n")
     assert guard(docs, "check_documents.py").returncode == 0
-    set_cell(docs, CATALOG, "params-record", PRODUCER, "-")
-    set_cell(docs, CATALOG, "params-record", CONSUMER, "-")
+    set_cell(docs, CATALOG, DOCUMENT_ROW, PRODUCER, "-")
+    set_cell(docs, CATALOG, DOCUMENT_ROW, CONSUMER, "-")
     r = guard(docs, "check_documents.py")
     assert r.returncode == 1 and "data/tables/rates.csv" in r.stdout, r.stdout
 
@@ -136,7 +137,7 @@ def add_alias(repo: Path, spec: str, locked: str = "5.9.3", in_table: bool = Tru
     if in_table:
         sdd = repo / "docs/design/SDD.md"
         text = sdd.read_text(encoding="utf-8")
-        row = next(ln for ln in text.splitlines() if ln.startswith("| shell |"))
+        row = next(ln for ln in text.splitlines() if "@fasl-work/caos-app-shell" in ln)
         sdd.write_text(text.replace(row, f"{row}\n| compiler alias | {ALIAS} | {locked} | the TypeScript 5 compiler API the contract generator needs | none |"), encoding="utf-8")
 
 

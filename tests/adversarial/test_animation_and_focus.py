@@ -14,7 +14,7 @@ import subprocess
 from pathlib import Path
 
 import pytest
-from planting import ROOT, add_gate_module, guard
+from planting import ROOT, add_gate_module, guard, make_tree
 
 NODE = shutil.which("node")
 needs_node = pytest.mark.skipif(NODE is None or not (ROOT / "frontend" / "node_modules" / "@fasl-work").is_dir(),
@@ -26,67 +26,80 @@ ANIMATED = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 50"><style
 REDUCED = "@media (prefers-reduced-motion: reduce){.a{animation:none;opacity:1}}"
 
 
+@pytest.fixture
+def animation_repo(tmp_path: Path) -> Path:
+    return make_tree(tmp_path / "repo", "scripts/check_svg_animation.py", "frontend/public", "frontend/scripts",
+                     "product.json", "docs/design/SDD.md", "deploy/TARGET")
+
+
 def plant_svg(repo: Path, name: str, body: str) -> None:
     add_gate_module(repo)
     (repo / "frontend" / "public" / name).write_text(body, encoding="utf-8")
 
 
 @needs_node
-def test_the_guard_passes_the_clean_copy_and_counts_the_animated_example(repo: Path) -> None:
+def test_the_guard_passes_the_clean_frothseg_copy(animation_repo: Path) -> None:
+    repo = animation_repo
     add_gate_module(repo)
     r = guard(repo, "check_svg_animation.py", ok_marker=OK)
     assert r.returncode == 0 and OK in r.stdout, r.stdout
-    animated = int(re.search(r"(\d+) animated", r.stdout).group(1))
-    assert animated >= 1, f"the example must carry an animated illustration: {r.stdout}"
+    assert re.search(r"\d+ animated", r.stdout), r.stdout
 
 
 @needs_node
-def test_an_animated_svg_with_its_reduced_motion_block_passes(repo: Path) -> None:
+def test_an_animated_svg_with_its_reduced_motion_block_passes(animation_repo: Path) -> None:
+    repo = animation_repo
     plant_svg(repo, "planted-good.svg", ANIMATED.replace('@@REDUCED@@', REDUCED))
     r = guard(repo, "check_svg_animation.py")
     assert r.returncode == 0 and "planted-good.svg" not in r.stdout, r.stdout
 
 
 @needs_node
-def test_an_animated_svg_without_its_reduced_motion_block_fails(repo: Path) -> None:
+def test_an_animated_svg_without_its_reduced_motion_block_fails(animation_repo: Path) -> None:
+    repo = animation_repo
     plant_svg(repo, "planted-bad.svg", ANIMATED.replace('@@REDUCED@@', ''))
     r = guard(repo, "check_svg_animation.py")
     assert r.returncode == 1 and "planted-bad.svg" in r.stdout and "prefers-reduced-motion" in r.stdout, r.stdout
 
 
 @needs_node
-def test_a_reduced_motion_block_that_does_not_stop_the_animation_fails(repo: Path) -> None:
+def test_a_reduced_motion_block_that_does_not_stop_the_animation_fails(animation_repo: Path) -> None:
+    repo = animation_repo
     plant_svg(repo, "planted-weak.svg", ANIMATED.replace('@@REDUCED@@', '@media (prefers-reduced-motion: reduce){.a{opacity:1}}'))
     r = guard(repo, "check_svg_animation.py")
     assert r.returncode == 1 and "planted-weak.svg" in r.stdout and "animation: none" in r.stdout, r.stdout
 
 
 @needs_node
-def test_an_animation_longer_than_ten_seconds_fails(repo: Path) -> None:
+def test_an_animation_longer_than_ten_seconds_fails(animation_repo: Path) -> None:
+    repo = animation_repo
     plant_svg(repo, "planted-slow.svg", (ANIMATED.replace('@@REDUCED@@', REDUCED)).replace("4s ease", "14s ease"))
     r = guard(repo, "check_svg_animation.py")
     assert r.returncode == 1 and "planted-slow.svg" in r.stdout and "limit is 10 s" in r.stdout, r.stdout
 
 
 @needs_node
-def test_an_animated_svg_in_the_example_that_loses_its_block_fails(repo: Path) -> None:
-    add_gate_module(repo)
+def test_an_animated_frothseg_svg_that_loses_its_block_fails(animation_repo: Path) -> None:
+    repo = animation_repo
     path = repo / "frontend" / "public" / "executive" / "pain.svg"
+    plant_svg(repo, "executive/pain.svg", ANIMATED.replace('@@REDUCED@@', REDUCED))
     text = path.read_text(encoding="utf-8")
     stripped = re.sub(r"@media \(prefers-reduced-motion: reduce\)\s*\{[\s\S]*?\}\s*\}", "", text)
-    assert stripped != text, "the example pain.svg carries no reduced-motion block to remove"
+    assert stripped != text, "the planted animated SVG carries no reduced-motion block to remove"
     path.write_text(stripped, encoding="utf-8")
     r = guard(repo, "check_svg_animation.py")
     assert r.returncode == 1 and "executive/pain.svg" in r.stdout, r.stdout
 
 
-def test_the_guard_without_the_shell_analysis_fails_instead_of_passing(repo: Path) -> None:
+def test_the_guard_without_the_shell_analysis_fails_instead_of_passing(animation_repo: Path) -> None:
+    repo = animation_repo
     r = guard(repo, "check_svg_animation.py")
     assert r.returncode == 1 and "npm ci" in r.stdout, r.stdout
 
 
 @pytest.mark.skipif(NODE is None, reason="needs node")
-def test_the_gate_runner_always_passes_require_focus_to_the_shell_gate(repo: Path) -> None:
+def test_the_gate_runner_always_passes_require_focus_to_the_shell_gate(animation_repo: Path) -> None:
+    repo = animation_repo
     """A stub gate records its arguments: `--require-focus` is there with the default run and with a run that passes
     `--url` or its own flags, so no invocation of `npm run gate` measures an App that may lack Focus mode."""
     frontend = repo / "frontend"

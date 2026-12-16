@@ -84,7 +84,7 @@ def test_adversarial_guard_context_and_delivery_policy(tmp_path, monkeypatch, re
     workflow.parent.mkdir(parents=True)
     workflow.write_text("name: Deploy Pages\n", encoding="utf-8")
     if marker:
-        (root / ".template-source").write_bytes((ROOT / ".template-source").read_bytes())
+        (root / ".template-source").write_text("classification control\n", encoding="utf-8")
     if cname is not None:
         name = root / "frontend/public/CNAME"
         name.parent.mkdir(parents=True)

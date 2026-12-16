@@ -96,7 +96,7 @@ DOC_INPUTS = ("scripts/check_documents.py", "scripts/check_contracts.py", "tests
 @pytest.mark.parametrize("glob", ["../outside/*.json", "/etc/*.json", "C:/Windows/*.json", "data/../../x/*.json"])
 def test_a_documents_glob_outside_the_repository_fails_the_guard_run_alone(tmp_path: Path, glob: str) -> None:
     repo = make_tree(tmp_path / "repo", *DOC_INPUTS)
-    set_cell(repo, "docs/contracts/catalog.md", "params-record", 5, glob)
+    set_cell(repo, "docs/contracts/catalog.md", "derived-artifact", 5, glob)
     r = guard(repo, "check_documents.py")
     assert r.returncode == 1 and glob in r.stdout and "outside the repository" in r.stdout, r.stdout
 
@@ -144,4 +144,5 @@ def test_the_runner_refuses_a_route_list_that_omits_declared_story_routes(tmp_pa
     repo = make_tree(tmp_path / "repo", *GATE_INPUTS)
     r, args = run_gate(repo, "--routes", "/,/app", "--sizes", "1280x800")
     assert r.returncode != 0 and args is None, (r.stderr, args)
-    assert "showcase routes" in r.stderr and "/story/method" in r.stderr and "ADR-0082" in r.stderr, r.stderr
+    declared = json.loads((repo / "product.json").read_text(encoding="utf-8"))["showcase"]["story_routes"]
+    assert "showcase routes" in r.stderr and all(route in r.stderr for route in declared) and "ADR-0082" in r.stderr, r.stderr

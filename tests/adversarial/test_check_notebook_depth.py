@@ -268,7 +268,7 @@ def test_adversarial_static_cli_refuses_bad_notebook_without_execution(tmp_path:
 
 def test_adversarial_committed_curriculum_mutation_fails(tmp_path: Path) -> None:
     root = tmp_path / "copy"
-    for name in ("notebooks", "data-pipeline/pipeline"):
+    for name in ("notebooks", "data-pipeline/fslab"):
         shutil.copytree(ROOT / name, root / name, ignore=shutil.ignore_patterns("__pycache__"))
     for name in ("product.json", "docs/design/SDD.md", "docs/contracts/catalog.md"):
         target = root / name

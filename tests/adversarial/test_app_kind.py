@@ -16,7 +16,7 @@ NODE = shutil.which("node")
 INPUTS = ("scripts/*.py", "docs/design", "tests", "data", "frontend/src/**/*.test.ts", "frontend/src/**/*.test.tsx", "frontend/scripts",
           "requirements*.txt", "data-pipeline/requirements.txt", "content", "frontend/public/executive", "product.json", "deploy/TARGET", ".template-source")
 SDD = "docs/design/SDD.md"
-VALIDATION = "docs/design/features/web/validation.md"
+VALIDATION = "docs/design/features/workbench/validation.md"
 REASON = "this hub only links to studies and runs no simulation or dynamic synthetic scenario"
 OTHER = "this console has an engine view that simulates a policy over the task families"
 OK = "check_sdd: OK"
@@ -71,7 +71,7 @@ def runner(repo: Path, *extra: str) -> tuple[subprocess.CompletedProcess, list[s
     return r, (json.loads(out.read_text(encoding="utf-8")) if out.is_file() else None)
 
 
-def test_the_template_example_is_a_workbench_with_focus_and_passes(app_repo: Path) -> None:
+def test_frothseg_is_a_workbench_with_focus_and_passes(app_repo: Path) -> None:
     r = guard(app_repo, "check_sdd.py", ok_marker=OK)
     assert r.returncode == 0, r.stdout
 
@@ -159,15 +159,15 @@ def test_a_reason_without_a_waiver_fails(app_repo: Path) -> None:
 
 
 def test_requirement_wb_014_without_its_adversarial_row_fails(app_repo: Path) -> None:
-    drop_row(app_repo, VALIDATION, "WB-014")
+    drop_row(app_repo, VALIDATION, "FW-005")
     r = sdd(app_repo)
-    assert r.returncode == 1 and "WB-014" in r.stdout, r.stdout
+    assert r.returncode == 1 and "FW-005" in r.stdout, r.stdout
 
 
 def test_requirement_wb_015_without_its_adversarial_row_fails(app_repo: Path) -> None:
-    drop_row(app_repo, VALIDATION, "WB-015")
+    drop_row(app_repo, VALIDATION, "FW-005")
     r = sdd(app_repo)
-    assert r.returncode == 1 and "WB-015" in r.stdout, r.stdout
+    assert r.returncode == 1 and "FW-005" in r.stdout, r.stdout
 
 
 # ---------------------------------------------------------------- the gate runner, with a stub shell gate

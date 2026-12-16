@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 import pytest
-from planting import NODE, NODE_MODULES, copy_node_modules, edit, guard, link_node_modules, unlink_node_modules
+from planting import NODE, NODE_MODULES, edit, guard, link_node_modules, make_tree, unlink_node_modules
 
 needs_web = pytest.mark.skipif(NODE is None or not (NODE_MODULES / "@fasl-work").is_dir(),
                                reason="needs node and `npm ci` in frontend/")
@@ -106,22 +106,31 @@ def test_the_story_pages_are_the_routes_the_product_declares(repo: Path) -> None
 
 
 @needs_web
-def test_a_schema_change_without_regenerated_types_fails_the_build_check(repo: Path) -> None:
-    copy_node_modules(repo / "frontend")
-    generated = repo / "frontend/src/lib/contract.gen.ts"
-    before = generated.read_bytes()
-    script = repo / "frontend" / "scripts" / "gen-contract-types.mjs"
-    clean = subprocess.run([NODE, str(script), "--check"], capture_output=True, encoding="utf-8", errors="replace",
-                           cwd=repo / "frontend", timeout=120)
-    assert clean.returncode == 0 and "contract types: current" in clean.stdout, clean.stderr
-    schema = repo / "docs" / "contracts" / "schemas" / "trace.schema.json"
-    doc = json.loads(schema.read_text(encoding="utf-8"))
-    doc["properties"]["planted_field"] = {"type": "number"}
-    schema.write_text(json.dumps(doc, indent=2), encoding="utf-8")
-    r = subprocess.run([NODE, str(script), "--check"], capture_output=True, encoding="utf-8", errors="replace",
-                       cwd=repo / "frontend", timeout=120)
-    assert r.returncode == 1 and "contract.gen.ts is not current" in r.stderr, r.stderr
-    assert generated.read_bytes() == before, "the currency check must never regenerate the committed fixture types"
+def test_a_broken_frothseg_contract_mirror_fails_the_build_check(tmp_path: Path) -> None:
+    """FrothSeg consumes its committed ``contract.types.ts`` mirror at build time.
+
+    The removed template example used ``contract.gen.ts`` and an OpenAPI trace
+    schema that this product does not consume.  Plant an incompatible export in
+    the actual FrothSeg mirror and prove TypeScript refuses it.
+    """
+    repo = make_tree(tmp_path / "repo", "frontend")
+    frontend = repo / "frontend"
+    link_node_modules(frontend)
+    try:
+        tsc = frontend / "node_modules" / "typescript" / "bin" / "tsc"
+        clean = subprocess.run([NODE, str(tsc), "--noEmit"], capture_output=True, encoding="utf-8", errors="replace",
+                               cwd=frontend, timeout=120)
+        assert clean.returncode == 0, clean.stdout + clean.stderr
+        mirror = frontend / "src/lib/contract.types.ts"
+        text = mirror.read_text(encoding="utf-8")
+        assert "export interface CaseManifest" in text
+        mirror.write_text(text.replace("export interface CaseManifest", "export interface BrokenCaseManifest", 1), encoding="utf-8")
+        result = subprocess.run([NODE, str(tsc), "--noEmit"], capture_output=True, encoding="utf-8", errors="replace",
+                                cwd=frontend, timeout=120)
+        output = result.stdout + result.stderr
+        assert result.returncode != 0 and "CaseManifest" in output and "contract.types" in output, output
+    finally:
+        unlink_node_modules(frontend)
 
 
 @pytest.mark.skipif(NODE is None, reason="needs node")
