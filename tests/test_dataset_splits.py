@@ -45,7 +45,7 @@ def test_grouped_split_is_deterministic_and_blocks_variant_leakage():
     assert by_id["video-1-f001"] == by_id["video-1-f002"]
 
 
-def test_split_validation_rejects_scoreable_sample_without_truth():
+def test_adversarial_split_validation_rejects_scoreable_sample_without_truth():
     sample = _sample("bad", "bad")
     bad = SampleRecord(**{**sample.__dict__, "mask_uri": None})
     rows = grouped_split([bad])
@@ -97,7 +97,7 @@ def test_reserve_is_disjoint_from_the_working_matrix_on_ids_groups_and_seeds():
         assert not {extract(row) for row in reserve} & {extract(row) for row in working}
 
 
-def test_reserve_validation_rejects_a_reused_geometry_seed():
+def test_adversarial_reserve_validation_rejects_a_reused_geometry_seed():
     working = learned_dataset_matrix(image_size=128, appearance_variants=2)
     reserve = reserve_dataset_matrix(image_size=128, appearance_variants=2)
     # A reserve row that re-renders an observed scene under a fresh name is worthless without
@@ -107,7 +107,7 @@ def test_reserve_validation_rejects_a_reused_geometry_seed():
     assert any("geometry_seed" in error for error in errors)
 
 
-def test_working_matrix_validation_rejects_a_reserve_row():
+def test_adversarial_working_matrix_validation_rejects_a_reserve_row():
     working = learned_dataset_matrix(image_size=128, appearance_variants=2)
     reserve = reserve_dataset_matrix(image_size=128, appearance_variants=2)
     errors = validate_learned_matrix([*working, reserve[0]])

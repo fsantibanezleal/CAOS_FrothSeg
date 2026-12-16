@@ -132,7 +132,7 @@
   },
   "arm": {
     "id": "ensemble-offset-logitmean-e120",
-    "run_json": "E:/_Temp/p5-a1-offset/ensemble-offset-logitmean-e120/run.json",
+    "run_json": "external-role://temp/p5-a1-offset/ensemble-offset-logitmean-e120/run.json",
     "validation_mean_ap": 0.47928125,
     "validation_mean_pq": 0.708,
     "validation_mean_boundary_fscore": 0.98745,
@@ -152,7 +152,7 @@
   },
   "baseline_published_ensemble": {
     "id": "ensemble-published-logitmean-e120",
-    "run_json": "E:/_Temp/p5-a1-offset/ensemble-published-logitmean-e120/run.json",
+    "run_json": "external-role://temp/p5-a1-offset/ensemble-published-logitmean-e120/run.json",
     "validation_mean_ap": 0.524,
     "validation_mean_pq": 0.7379218750000001,
     "validation_mean_boundary_fscore": 0.9885546875,

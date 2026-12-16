@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.invalid/schemas/derived-artifact.schema.json",
+  "title": "FrothSeg committed derived artifact",
+  "description": "Common envelope for versioned offline results. Product tests enforce the specialized benchmark, sequence, showcase, and provenance shapes.",
+  "type": "object"
+}

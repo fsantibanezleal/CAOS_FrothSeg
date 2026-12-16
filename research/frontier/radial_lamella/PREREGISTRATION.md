@@ -50,5 +50,5 @@ Anything else is a null. A synthetic confirmation is not a plant-domain or state
 - CUDA is mandatory; CPU fallback is forbidden.
 - One output directory per seed contains an epoch checkpoint, best checkpoint, history, environment, and input hashes.
 - A resumed run must match the complete optimization configuration.
-- Training data, checkpoints, model outputs, and experiment evidence live under `E:/_Training/frothseg-radial-lamella`; only compact evidence approved after validation may enter the repository. `E:/_Temp` is restricted to disposable tooling and transient non-training files.
+- Training data, checkpoints, model outputs, and experiment evidence live under `$CAOS_TRAINING_ROOT/frothseg-radial-lamella`; only compact evidence approved after validation may enter the repository. `$CAOS_TEMP_ROOT` is restricted to disposable tooling and transient non-training files. On the current workstation those environment roots are provisioned outside the source checkout according to the repository operating instructions.
 

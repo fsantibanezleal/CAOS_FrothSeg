@@ -24,9 +24,8 @@ label map, and computes morphometry.
 
 WebGPU is selected only after a real adapter probe. WASM is the slower fallback.
 Model download or inference failure does not block precomputed results. SlimSAM
-is labelled legacy because official Cellpose-SAM leads the held-out comparison
-and cannot be reduced to this browser runtime without a separately validated
-export.
+is labelled legacy because it is a separate lightweight browser engine, not the
+official Cellpose-SAM evaluation runtime, and it requires its own parity record.
 
 ## Upload contract
 

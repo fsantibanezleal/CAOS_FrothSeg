@@ -1,0 +1,448 @@
+{
+  "title": {
+    "en": "Reliable bubble measurement from flotation froth images",
+    "es": "Medicion confiable de burbujas en imagenes de espuma de flotacion"
+  },
+  "key_statement": {
+    "en": "Froth images can reveal bubble size and stability, but touching cells, weak lamellae and glare make instance boundaries unreliable. A governed measurement pipeline turns masks into traceable evidence instead of attractive pictures.",
+    "es": "Las imagenes de espuma pueden revelar tamano y estabilidad, pero las celdas en contacto, lamelas debiles y reflejos vuelven inciertos los limites. Un pipeline gobernado convierte mascaras en evidencia trazable, no solo en imagenes atractivas."
+  },
+  "headline_figures": [
+    {
+      "heading": { "en": "Compared approaches", "es": "Enfoques comparados" },
+      "value": { "en": "15", "es": "15" },
+      "unit": { "en": "implemented segmentation methods in one controlled benchmark", "es": "metodos de segmentacion implementados en un banco controlado" },
+      "source": "frothseg-evidence"
+    },
+    {
+      "heading": { "en": "Held-out evidence", "es": "Evidencia reservada" },
+      "value": { "en": "64", "es": "64" },
+      "unit": { "en": "synthetic test cases with exact instance truth", "es": "casos sinteticos de prueba con verdad exacta por instancia" },
+      "source": "frothseg-evidence"
+    },
+    {
+      "heading": { "en": "Evaluation grid", "es": "Malla de evaluacion" },
+      "value": { "en": "10", "es": "10" },
+      "unit": { "en": "intersection-over-union thresholds from 0.50 through 0.95", "es": "umbrales de interseccion sobre union desde 0,50 hasta 0,95" },
+      "source": "coco"
+    }
+  ],
+  "pain": {
+    "key_message": {
+      "en": "A camera sees the froth surface continuously, yet unreliable instance boundaries make its most useful measurements unstable.",
+      "es": "Una camara observa continuamente la superficie, pero limites de instancia poco confiables vuelven inestables sus mediciones mas utiles."
+    },
+    "paragraphs": [
+      {
+        "en": "Bubble size, shape and motion respond to operating conditions in a flotation cell. Those quantities become measurable only after each touching bubble is separated from its neighbours across every frame.",
+        "es": "El tamano, la forma y el movimiento de las burbujas responden a las condiciones de una celda de flotacion. Esas cantidades solo se miden al separar cada burbuja vecina en cada cuadro."
+      },
+      {
+        "en": "Weak borders merge bubbles, bright reflections create false interiors, and blur erases narrow lamellae. A plausible overlay can therefore hide large errors in counts, size distributions and temporal identity.",
+        "es": "Los bordes debiles fusionan burbujas, los reflejos brillantes crean interiores falsos y el desenfoque borra lamelas estrechas. Una superposicion plausible puede ocultar errores grandes de conteo, distribucion e identidad temporal."
+      }
+    ],
+    "bearers": [
+      {
+        "who": { "en": "Process metallurgists", "es": "Metalurgistas de procesos" },
+        "cost": { "en": "A misleading view of froth condition and bubble size", "es": "Una lectura enganosa de la condicion y el tamano de burbuja" },
+        "measure": { "en": "Error in size percentiles and Sauter mean", "es": "Error en percentiles de tamano y media de Sauter" }
+      },
+      {
+        "who": { "en": "Control engineers", "es": "Ingenieros de control" },
+        "cost": { "en": "Noisy or delayed signals for supervisory decisions", "es": "Senales ruidosas o tardias para decisiones de supervision" },
+        "measure": { "en": "Signal stability, latency and missing-frame rate", "es": "Estabilidad, latencia y tasa de cuadros ausentes" }
+      },
+      {
+        "who": { "en": "Computer vision teams", "es": "Equipos de vision computacional" },
+        "cost": { "en": "Repeated model work without comparable evidence", "es": "Trabajo repetido de modelos sin evidencia comparable" },
+        "measure": { "en": "Reproducible runs, held-out scores and failure coverage", "es": "Corridas reproducibles, puntajes reservados y cobertura de fallas" }
+      },
+      {
+        "who": { "en": "Operations leaders", "es": "Lideres de operaciones" },
+        "cost": { "en": "Investment decisions based on demonstrations instead of validated measurement", "es": "Decisiones de inversion basadas en demostraciones y no en medicion validada" },
+        "measure": { "en": "Validated use cases, deployment uptime and review findings", "es": "Casos validados, disponibilidad y hallazgos de revision" }
+      }
+    ],
+    "figures": [
+      {
+        "heading": { "en": "Threshold and watershed implementations", "es": "Implementaciones de umbral y watershed" },
+        "value": { "en": "7", "es": "7" },
+        "unit": { "en": "complete offline implementations under the same contracts", "es": "implementaciones offline completas bajo los mismos contratos" },
+        "source": "frothseg-evidence"
+      },
+      {
+        "heading": { "en": "Learned approaches", "es": "Enfoques aprendidos" },
+        "value": { "en": "7", "es": "7" },
+        "unit": { "en": "training and inference lanes evaluated on the controlled test", "es": "carriles de entrenamiento e inferencia evaluados en la prueba controlada" },
+        "source": "frothseg-evidence"
+      },
+      {
+        "heading": { "en": "Controlled leader", "es": "Lider controlado" },
+        "value": { "en": "0.510", "es": "0,510" },
+        "unit": { "en": "mean average precision for Cellpose-SAM on the synthetic held-out set", "es": "precision promedio media de Cellpose-SAM en el conjunto sintetico reservado" },
+        "source": "frothseg-evidence"
+      }
+    ],
+    "causes": [
+      {
+        "cause": { "en": "Physical ambiguity where touching bubbles share weak or missing lamellae", "es": "Ambiguedad fisica donde burbujas vecinas comparten lamelas debiles o ausentes" },
+        "weight": null,
+        "weight_note": { "en": "No redistributable industrial labels quantify this share across operating conditions.", "es": "No existen etiquetas industriales redistribuibles que cuantifiquen esta proporcion entre condiciones." }
+      },
+      {
+        "cause": { "en": "Optical degradation from glare, motion, defocus and changing illumination", "es": "Degradacion optica por reflejos, movimiento, desenfoque e iluminacion cambiante" },
+        "weight": null,
+        "weight_note": { "en": "The relative contribution depends on camera placement and plant conditions.", "es": "La contribucion relativa depende de la ubicacion de camara y las condiciones." }
+      },
+      {
+        "cause": { "en": "Scale variation from dense microbubbles to coarse froth", "es": "Variacion de escala desde microburbujas densas hasta espuma gruesa" },
+        "weight": null,
+        "weight_note": { "en": "A representative cross-plant distribution has not been published with instance truth.", "es": "No se ha publicado una distribucion representativa entre plantas con verdad por instancia." }
+      },
+      {
+        "cause": { "en": "Scarce licensed instance annotations for authentic industrial froth", "es": "Escasez de anotaciones licenciadas por instancia para espuma industrial autentica" },
+        "weight": null,
+        "weight_note": { "en": "Available studies repeatedly identify limited labelled froth data as a constraint.", "es": "Los estudios disponibles identifican repetidamente los pocos datos etiquetados como restriccion." }
+      }
+    ]
+  },
+  "context": {
+    "key_message": {
+      "en": "Froth imaging sits between process observation and measurement, where calibration, evidence and operational context determine whether a mask is useful.",
+      "es": "La imagenologia de espuma une observacion y medicion, donde calibracion, evidencia y contexto operacional determinan si una mascara es util."
+    },
+    "paragraphs": [
+      {
+        "en": "A fixed camera can observe the only continuously visible surface of a flotation cell. The resulting two-dimensional projection changes with aeration, reagents, mineral loading, lighting, camera geometry and froth transport.",
+        "es": "Una camara fija observa la unica superficie continuamente visible de una celda de flotacion. La proyeccion bidimensional cambia con aireacion, reactivos, carga mineral, iluminacion, geometria y transporte de espuma."
+      },
+      {
+        "en": "Segmentation is one layer of a larger measurement chain. Physical sizes require an external pixel calibration, temporal events require persistent identities, and plant decisions require validation against authentic operating outcomes.",
+        "es": "La segmentacion es una capa de una cadena de medicion mayor. Los tamanos fisicos requieren calibracion externa, los eventos requieren identidades persistentes y las decisiones requieren validacion con resultados autenticos."
+      }
+    ],
+    "setting": {
+      "en": "Mineral processing operations, laboratories and vision teams using fixed or recorded cameras, governed data pipelines, offline model training and traceable deployment evidence.",
+      "es": "Operaciones de procesamiento mineral, laboratorios y equipos de vision que usan camaras, pipelines gobernados, entrenamiento offline y evidencia trazable de despliegue."
+    },
+    "forces": [
+      {
+        "force": { "en": "Pressure for continuous process visibility keeps increasing", "es": "La presion por visibilidad continua del proceso sigue aumentando" },
+        "direction": "rising"
+      },
+      {
+        "force": { "en": "Authentic labelled instance data remains scarce", "es": "Los datos autenticos etiquetados por instancia siguen siendo escasos" },
+        "direction": "steady"
+      },
+      {
+        "force": { "en": "Foundation segmentation models broaden available starting points", "es": "Los modelos fundacionales de segmentacion amplian los puntos de partida" },
+        "direction": "rising"
+      },
+      {
+        "force": { "en": "Requirements for reproducibility and provenance keep strengthening", "es": "Los requisitos de reproducibilidad y procedencia siguen fortaleciendose" },
+        "direction": "rising"
+      }
+    ],
+    "evidence": [
+      {
+        "statement": { "en": "Froth image analysis has been studied as a source of process information for flotation monitoring and control.", "es": "El analisis de imagenes de espuma se ha estudiado como fuente de informacion para monitoreo y control de flotacion." },
+        "source": "aldrich"
+      },
+      {
+        "statement": { "en": "Morphology and pixel-set features have been combined to recognise operating conditions from froth imagery.", "es": "Se han combinado rasgos morfologicos y de conjuntos de pixeles para reconocer condiciones operacionales en imagenes de espuma." },
+        "source": "wang"
+      }
+    ]
+  },
+  "situation": {
+    "key_message": {
+      "en": "Useful deployment requires process owners, measurement specialists and model teams to share one evidence chain instead of judging isolated overlays.",
+      "es": "Un despliegue util requiere que duenos de proceso, especialistas de medicion y equipos de modelos compartan una cadena de evidencia."
+    },
+    "roles": [
+      {
+        "role": { "en": "Process metallurgists", "es": "Metalurgistas de procesos" },
+        "decides": { "en": "Which froth changes require investigation or intervention", "es": "Que cambios de espuma requieren investigacion o intervencion" },
+        "needs": { "en": "Stable measurements tied to operating state and known limits", "es": "Mediciones estables ligadas al estado operacional y limites conocidos" }
+      },
+      {
+        "role": { "en": "Control engineers", "es": "Ingenieros de control" },
+        "decides": { "en": "Which signals can enter monitoring or supervisory control", "es": "Que senales pueden entrar en monitoreo o control supervisor" },
+        "needs": { "en": "Latency, calibration, failure detection and temporal continuity", "es": "Latencia, calibracion, deteccion de fallas y continuidad temporal" }
+      },
+      {
+        "role": { "en": "Computer vision teams", "es": "Equipos de vision computacional" },
+        "decides": { "en": "Which method, data and operating envelope to maintain", "es": "Que metodo, datos y rango operacional mantener" },
+        "needs": { "en": "Comparable baselines, untouched tests and reproducible pipelines", "es": "Lineas base comparables, pruebas intactas y pipelines reproducibles" }
+      },
+      {
+        "role": { "en": "Operations leaders", "es": "Lideres de operaciones" },
+        "decides": { "en": "Whether evidence supports an operational deployment", "es": "Si la evidencia respalda un despliegue operacional" },
+        "needs": { "en": "A clear boundary between controlled evidence and plant validation", "es": "Un limite claro entre evidencia controlada y validacion en planta" }
+      }
+    ],
+    "interaction": {
+      "en": "Metallurgists define the decision, control engineers define the signal contract, vision teams validate the measurement, and operations leaders accept the remaining risk.",
+      "es": "Los metalurgistas definen la decision, control define el contrato de senal, vision valida la medicion y operaciones acepta el riesgo restante."
+    },
+    "state_of_the_art": [
+      {
+        "approach": { "en": "Thresholding and watershed segmentation", "es": "Umbralizacion y segmentacion watershed" },
+        "achieves": { "en": "Fast, inspectable baselines that can run without model training", "es": "Lineas base rapidas e inspeccionables que funcionan sin entrenamiento" },
+        "falls_short": { "en": "Seeds and boundaries fail when highlights disappear or lamellae weaken", "es": "Las semillas y bordes fallan cuando desaparecen reflejos o se debilitan lamelas" },
+        "source": "aldrich"
+      },
+      {
+        "approach": { "en": "Task-trained convolutional segmentation", "es": "Segmentacion convolucional entrenada para la tarea" },
+        "achieves": { "en": "Learns texture and boundary evidence beyond fixed image rules", "es": "Aprende textura y bordes mas alla de reglas fijas de imagen" },
+        "falls_short": { "en": "Performance depends on representative labels and transfer across conditions", "es": "El desempeno depende de etiquetas representativas y transferencia entre condiciones" },
+        "source": "fu"
+      },
+      {
+        "approach": { "en": "Foundation instance segmentation", "es": "Segmentacion fundacional de instancias" },
+        "achieves": { "en": "Provides strong reusable representations and promptable masks", "es": "Entrega representaciones reutilizables fuertes y mascaras guiadas" },
+        "falls_short": { "en": "Generic masks still require domain evaluation, calibration and instance separation", "es": "Las mascaras genericas aun requieren evaluacion, calibracion y separacion de instancias" },
+        "source": "sam2"
+      },
+      {
+        "approach": { "en": "Controlled synthetic instance benchmarks", "es": "Bancos sinteticos controlados por instancia" },
+        "achieves": { "en": "Exact truth and repeatable stress tests across many methods", "es": "Verdad exacta y estresores repetibles entre muchos metodos" },
+        "falls_short": { "en": "Controlled accuracy cannot be interpreted as industrial plant accuracy", "es": "La exactitud controlada no puede interpretarse como exactitud industrial" },
+        "source": "frothseg-evidence"
+      }
+    ],
+    "status": {
+      "heading": { "en": "Best controlled result", "es": "Mejor resultado controlado" },
+      "value": { "en": "0.510", "es": "0,510" },
+      "unit": { "en": "mean average precision on 64 synthetic held-out cases", "es": "precision promedio media en 64 casos sinteticos reservados" },
+      "date": { "en": "December 2026", "es": "diciembre de 2026" },
+      "source": "frothseg-evidence"
+    }
+  },
+  "trends": {
+    "key_message": {
+      "en": "Stronger reusable models and temporal methods increase capability, while evidence quality and authentic data remain the limiting conditions.",
+      "es": "Modelos reutilizables y metodos temporales aumentan la capacidad, mientras la calidad de evidencia y los datos autenticos siguen limitando."
+    },
+    "items": [
+      {
+        "trend": { "en": "Promptable image and video segmentation becomes widely reusable", "es": "La segmentacion guiada de imagen y video se vuelve reutilizable" },
+        "kind": "technological",
+        "direction": "rising",
+        "horizon": "now",
+        "signal": {
+          "statement": { "en": "SAM 2 extends promptable segmentation across images and video with streaming memory.", "es": "SAM 2 extiende la segmentacion guiada a imagenes y video con memoria continua." },
+          "source": "sam2"
+        },
+        "effect": { "en": "Computer vision teams gain stronger starting points but still own domain validation.", "es": "Los equipos de vision ganan mejores puntos de partida, pero aun deben validar el dominio." },
+        "confidence": "high"
+      },
+      {
+        "trend": { "en": "Froth analysis moves from handcrafted descriptors toward learned representations", "es": "El analisis de espuma avanza desde descriptores manuales hacia representaciones aprendidas" },
+        "kind": "technological",
+        "direction": "rising",
+        "horizon": "two_years",
+        "signal": {
+          "statement": { "en": "Recent reviews describe growing use of deep learning for flotation froth image analysis.", "es": "Revisiones recientes describen un uso creciente de aprendizaje profundo para analizar imagenes de espuma." },
+          "source": "chen"
+        },
+        "effect": { "en": "Process metallurgists receive richer features, while vision teams face larger data and validation duties.", "es": "Los metalurgistas reciben rasgos mas ricos, mientras vision enfrenta mayores deberes de datos y validacion." },
+        "confidence": "high"
+      },
+      {
+        "trend": { "en": "Temporal identity becomes part of froth measurement", "es": "La identidad temporal pasa a ser parte de la medicion de espuma" },
+        "kind": "practice",
+        "direction": "rising",
+        "horizon": "two_years",
+        "signal": {
+          "statement": { "en": "Video segmentation models now propagate prompted objects through sequences instead of treating every frame independently.", "es": "Los modelos de video propagan objetos guiados en secuencias en vez de tratar cada cuadro por separado." },
+          "source": "sam2"
+        },
+        "effect": { "en": "Control engineers can examine stability and events, provided identity errors remain visible.", "es": "Los ingenieros de control pueden estudiar estabilidad y eventos si los errores de identidad permanecen visibles." },
+        "confidence": "medium"
+      },
+      {
+        "trend": { "en": "Evidence contracts become as important as model choice", "es": "Los contratos de evidencia se vuelven tan importantes como elegir el modelo" },
+        "kind": "practice",
+        "direction": "rising",
+        "horizon": "now",
+        "signal": {
+          "statement": { "en": "Instance segmentation benchmarks compare masks across a declared grid of overlap thresholds.", "es": "Los bancos de segmentacion comparan mascaras en una malla declarada de umbrales de traslape." },
+          "source": "coco"
+        },
+        "effect": { "en": "Operations leaders can distinguish controlled comparison from unsupported deployment claims.", "es": "Los lideres de operaciones pueden distinguir comparacion controlada de afirmaciones de despliegue sin respaldo." },
+        "confidence": "high"
+      }
+    ]
+  },
+  "proposal": {
+    "key_message": {
+      "en": "Treat froth segmentation as a governed measurement lifecycle with offline evidence, explicit limits and a small validated live surface.",
+      "es": "Tratar la segmentacion de espuma como un ciclo de medicion gobernado con evidencia offline, limites explicitos y una superficie en vivo validada."
+    },
+    "paragraphs": [
+      {
+        "en": "Build one versioned path from data selection through processing, training, inference, evaluation and export. Precompute expensive evidence offline, then let the website explore every available method without recomputing results.",
+        "es": "Construir una ruta versionada desde seleccion de datos hasta procesamiento, entrenamiento, inferencia, evaluacion y exportacion. Precalcular offline la evidencia costosa y permitir que la web explore cada metodo disponible."
+      },
+      {
+        "en": "Keep browser execution deliberately narrower than the evidence catalogue. Uploaded images may use only validated lightweight methods, while selected cases retain complete masks, metrics, distributions, sequences, provenance and exports.",
+        "es": "Mantener la ejecucion del navegador deliberadamente menor que el catalogo de evidencia. Las imagenes cargadas usan solo metodos livianos validados, mientras los casos conservan mascaras, metricas, secuencias y procedencia."
+      }
+    ],
+    "four_cs": [
+      {
+        "c": { "en": "Choice", "es": "Elección" },
+        "applies": { "en": "All implemented methods remain comparable, while deployment selects only methods supported by evidence and resource limits.", "es": "Todos los metodos implementados siguen comparables, mientras el despliegue elige solo los respaldados por evidencia y recursos." }
+      },
+      {
+        "c": { "en": "Context", "es": "Contexto" },
+        "applies": { "en": "Every result carries its data origin, calibration, stress condition, method version and intended decision boundary.", "es": "Cada resultado lleva origen de datos, calibracion, condicion, version del metodo y limite de decision previsto." }
+      },
+      {
+        "c": { "en": "Cost", "es": "Costo" },
+        "applies": { "en": "GPU training and batch inference happen offline, while the public site serves compact verified artifacts and lightweight interaction.", "es": "El entrenamiento GPU y la inferencia por lotes ocurren offline, mientras la web sirve artefactos verificados e interaccion liviana." }
+      },
+      {
+        "c": { "en": "Control", "es": "Control" },
+        "applies": { "en": "Immutable splits, contracts, checksums, gates and explicit negative results prevent a polished interface from overstating evidence.", "es": "Splits inmutables, contratos, checksums, compuertas y resultados negativos impiden que una interfaz pulida exagere la evidencia." }
+      }
+    ],
+    "actions": [
+      {
+        "action": { "en": "Define the measurement target, camera calibration and operating envelope before collecting labels.", "es": "Definir el objetivo de medicion, calibracion de camara y rango operacional antes de recolectar etiquetas." },
+        "owner": { "en": "Process metallurgists", "es": "Metalurgistas de procesos" },
+        "horizon": { "en": "Before data collection", "es": "Antes de recolectar datos" },
+        "check": { "en": "The data specification names units, conditions, exclusions and acceptance measures.", "es": "La especificacion de datos nombra unidades, condiciones, exclusiones y medidas de aceptacion." }
+      },
+      {
+        "action": { "en": "Run every candidate through the same immutable split and metric contract.", "es": "Ejecutar cada candidato con el mismo split inmutable y contrato de metricas." },
+        "owner": { "en": "Computer vision teams", "es": "Equipos de vision computacional" },
+        "horizon": { "en": "For every model release", "es": "En cada entrega de modelo" },
+        "check": { "en": "Artifacts reproduce scores, distributions, failure slices and resource use from one command.", "es": "Los artefactos reproducen puntajes, distribuciones, fallas y recursos desde un comando." }
+      },
+      {
+        "action": { "en": "Validate signal latency, continuity and failure handling before connecting operational consumers.", "es": "Validar latencia, continuidad y manejo de fallas antes de conectar consumidores operacionales." },
+        "owner": { "en": "Control engineers", "es": "Ingenieros de control" },
+        "horizon": { "en": "Before a monitored pilot", "es": "Antes de un piloto monitoreado" },
+        "check": { "en": "A replayed sequence meets declared latency and missing-signal limits without hidden fallback.", "es": "Una secuencia reproducida cumple limites declarados de latencia y senal ausente sin reemplazo oculto." }
+      },
+      {
+        "action": { "en": "Approve plant use only after authentic validation separates measurement quality from controlled synthetic evidence.", "es": "Aprobar uso en planta solo cuando validacion autentica separe calidad de medicion de evidencia sintetica controlada." },
+        "owner": { "en": "Operations leaders", "es": "Lideres de operaciones" },
+        "horizon": { "en": "Before operational deployment", "es": "Antes del despliegue operacional" },
+        "check": { "en": "The acceptance record names the validated sites, conditions, exclusions and remaining risks.", "es": "El registro de aceptacion nombra sitios validados, condiciones, exclusiones y riesgos restantes." }
+      }
+    ],
+    "risks": [
+      {
+        "en": "Synthetic geometry may reward assumptions that do not transfer to authentic froth appearance.",
+        "es": "La geometria sintetica puede premiar supuestos que no transfieren a la apariencia autentica de espuma."
+      },
+      {
+        "en": "A compact live engine may be mistaken for the stronger offline pipeline unless lane labels remain explicit.",
+        "es": "Un motor en vivo compacto puede confundirse con el pipeline offline mas fuerte si no se rotulan los carriles."
+      },
+      {
+        "en": "Physical size claims become invalid when camera calibration is missing or stale.",
+        "es": "Las afirmaciones de tamano fisico se vuelven invalidas cuando falta calibracion o esta desactualizada."
+      }
+    ],
+    "unknowns": [
+      {
+        "en": "Transfer accuracy across plants, cameras and ore conditions remains unknown without licensed authentic instance labels.",
+        "es": "La exactitud de transferencia entre plantas, camaras y minerales sigue desconocida sin etiquetas autenticas licenciadas."
+      },
+      {
+        "en": "The operational value of each morphometric signal remains unknown until linked with process outcomes.",
+        "es": "El valor operacional de cada senal morfometrica sigue desconocido hasta vincularla con resultados del proceso."
+      }
+    ],
+    "handoff": {
+      "en": "The technical view explains the physics, data construction, methods, metrics and evidence limits behind this measurement chain.",
+      "es": "La vista tecnica explica la fisica, construccion de datos, metodos, metricas y limites de evidencia de esta cadena."
+    }
+  },
+  "illustrations": {
+    "pain": {
+      "file": "executive/pain.svg",
+      "caption": {
+        "en": "Weak lamellae and optical stress turn neighbouring bubbles into ambiguous instances and distort downstream measurements.",
+        "es": "Lamelas debiles y estres optico vuelven ambiguas las burbujas vecinas y distorsionan mediciones posteriores."
+      }
+    },
+    "situation": {
+      "file": "executive/situation.svg",
+      "caption": {
+        "en": "One evidence chain connects process questions, image measurements, model validation and operational acceptance.",
+        "es": "Una cadena de evidencia conecta preguntas de proceso, medicion de imagen, validacion de modelos y aceptacion operacional."
+      }
+    },
+    "proposal": {
+      "file": "executive/proposal.svg",
+      "caption": {
+        "en": "Expensive work runs offline once, while the website explores complete verified artifacts and limits live execution to suitable methods.",
+        "es": "El trabajo costoso corre offline una vez, mientras la web explora artefactos completos y limita la ejecucion en vivo."
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "frothseg-evidence",
+      "title": {
+        "en": "FrothSeg controlled benchmark and release evidence",
+        "es": "Banco controlado y evidencia de entrega de FrothSeg"
+      },
+      "url": "https://github.com/fsantibanezleal/CAOS_FrothSeg"
+    },
+    {
+      "id": "coco",
+      "title": {
+        "en": "Microsoft COCO: Common Objects in Context",
+        "es": "Microsoft COCO: objetos comunes en contexto"
+      },
+      "url": "https://doi.org/10.1007/978-3-319-10602-1_48"
+    },
+    {
+      "id": "aldrich",
+      "title": {
+        "en": "Online monitoring and control of froth flotation systems with machine vision",
+        "es": "Monitoreo y control en linea de sistemas de flotacion con vision de maquina"
+      },
+      "url": "https://doi.org/10.1016/j.minpro.2010.04.005"
+    },
+    {
+      "id": "wang",
+      "title": {
+        "en": "Recognition of flotation working conditions through froth image statistical modelling",
+        "es": "Reconocimiento de condiciones de flotacion mediante modelado estadistico de imagenes de espuma"
+      },
+      "url": "https://doi.org/10.1016/j.mineng.2018.08.017"
+    },
+    {
+      "id": "fu",
+      "title": {
+        "en": "Deep learning for froth image analysis in flotation",
+        "es": "Aprendizaje profundo para analizar imagenes de espuma en flotacion"
+      },
+      "url": "https://doi.org/10.1016/j.mineng.2018.12.011"
+    },
+    {
+      "id": "sam2",
+      "title": {
+        "en": "SAM 2: Segment Anything in Images and Videos",
+        "es": "SAM 2: segmentar cualquier cosa en imagenes y videos"
+      },
+      "url": "https://arxiv.org/abs/2408.00714"
+    },
+    {
+      "id": "chen",
+      "title": {
+        "en": "Recent advances in flotation froth image analysis via deep learning",
+        "es": "Avances recientes en analisis de imagenes de espuma mediante aprendizaje profundo"
+      },
+      "url": "https://doi.org/10.1016/j.mineng.2025.109125"
+    }
+  ]
+}

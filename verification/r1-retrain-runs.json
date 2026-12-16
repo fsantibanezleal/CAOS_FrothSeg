@@ -30,7 +30,7 @@
       "evaluation_split": "validation",
       "evaluation_mean_ap": 0.49124999999999996,
       "calibration_mean_ap": 0.499125,
-      "output": "E:\\_Temp\\frothseg-r1\\seed-20260725"
+      "output": "external-role://temp/frothseg-r1/seed-20260725"
     },
     {
       "name": "seed-20260726",
@@ -57,7 +57,7 @@
       "evaluation_split": "validation",
       "evaluation_mean_ap": 0.5015625,
       "calibration_mean_ap": 0.51378125,
-      "output": "E:\\_Temp\\frothseg-r1\\seed-20260726"
+      "output": "external-role://temp/frothseg-r1/seed-20260726"
     },
     {
       "name": "seed-20260727",
@@ -84,7 +84,7 @@
       "evaluation_split": "validation",
       "evaluation_mean_ap": 0.5129375,
       "calibration_mean_ap": 0.51246875,
-      "output": "E:\\_Temp\\frothseg-r1\\seed-20260727"
+      "output": "external-role://temp/frothseg-r1/seed-20260727"
     },
     {
       "name": "gc-fsegnet-v1",
@@ -112,7 +112,7 @@
       "evaluation_split": "test",
       "evaluation_mean_ap": 0.3060625,
       "calibration_mean_ap": 0.31784375,
-      "output": "E:\\_Temp\\frothseg-r1\\gc-fsegnet-v1"
+      "output": "external-role://temp/frothseg-r1/gc-fsegnet-v1"
     },
     {
       "name": "deep-marker-watershed-v1",
@@ -140,7 +140,7 @@
       "evaluation_split": "test",
       "evaluation_mean_ap": 0.3383125,
       "calibration_mean_ap": 0.33906250000000004,
-      "output": "E:\\_Temp\\frothseg-r1\\deep-marker-watershed-v1"
+      "output": "external-role://temp/frothseg-r1/deep-marker-watershed-v1"
     },
     {
       "name": "unet-watershed-v2",
@@ -165,7 +165,7 @@
       "evaluation_split": "test",
       "evaluation_mean_ap": 0.42124999999999996,
       "calibration_mean_ap": 0.430640625,
-      "output": "E:\\_Temp\\frothseg-r1\\unet-watershed-v2"
+      "output": "external-role://temp/frothseg-r1/unet-watershed-v2"
     }
   ]
 }

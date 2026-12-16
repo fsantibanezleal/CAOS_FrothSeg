@@ -7,7 +7,7 @@ BEFORE any run. This script only executes it; it does not choose anything.
 It never touches the test split. Selection is validation mean AP; post-processing thresholds
 are fitted on calibration inside the training/ensemble code, as in studies v1 and v2.
 
-    python scripts/run_n1_study_v3.py --work-root E:/_Temp/n1-v3
+    python scripts/run_n1_study_v3.py --work-root <external-root>/n1-v3
 """
 
 from __future__ import annotations

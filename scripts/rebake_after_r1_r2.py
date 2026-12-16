@@ -42,8 +42,10 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import os
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -52,8 +54,9 @@ PYTHON = sys.executable
 
 # The adjacent-domain raw archive lives outside the repo. Its extraction is verified against
 # data/derived/real-adjacent-dataset-manifest.json:archive_sha256 before it is used.
-BBBC038_RAW = Path("E:/_Temp/bbbc038/extracted")
-BBBC038_ARCHIVE = Path("E:/_Temp/bbbc038/stage1_train.zip")
+EXTERNAL_ROOT = Path(os.environ.get("CAOS_TEMP_ROOT", tempfile.gettempdir()))
+BBBC038_RAW = EXTERNAL_ROOT / "bbbc038" / "extracted"
+BBBC038_ARCHIVE = EXTERNAL_ROOT / "bbbc038" / "stage1_train.zip"
 BBBC038_SHA256 = "dcb6edc2690f137406638b2309581a71522c4dff19157d118453b448dcddcb68"
 
 
@@ -154,7 +157,7 @@ def main() -> None:
         # Both sides of the domain-transfer subtraction must move together. Re-running only the
         # synthetic side turns C3's measured -0.092 transfer delta into a fabricated -0.170.
         # The raw BBBC038 archive is not in the repo (data/raw is empty by design). The local
-        # extraction under E:/_Temp verifies against the sha256 in
+        # extraction under the external temporary root verifies against the sha256 in
         # data/derived/real-adjacent-dataset-manifest.json, so this re-measurement is against the
         # same bytes the committed artifact was built from and not a fresh download that might
         # differ.

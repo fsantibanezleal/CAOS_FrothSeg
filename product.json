@@ -1,0 +1,53 @@
+{
+  "name": "FrothSeg",
+  "slug": "frothseg",
+  "tagline": {
+    "en": "Auditable bubble populations and temporal froth evidence from images.",
+    "es": "Poblaciones de burbujas auditables y evidencia temporal de espuma desde imágenes."
+  },
+  "repo": "https://github.com/fsantibanezleal/CAOS_FrothSeg",
+  "visibility": "public",
+  "license": "MIT",
+  "holder": "Felipe Santibáñez-Leal",
+  "year": 2026,
+  "app": "workbench",
+  "method_packages": [],
+  "method_entrypoints": [
+    "fslab.science.segment.otsu_cc",
+    "fslab.science.segment.watershed_immersion",
+    "fslab.science.segment.watershed_hmax",
+    "fslab.science.segment.watershed_dt",
+    "fslab.science.segment.watershed_hmin",
+    "fslab.science.segment.slic_merge",
+    "fslab.science.segment.valley_edge",
+    "fslab.learning.unet_watershed.predict",
+    "fslab.learning.infer_multitask.run",
+    "fslab.learning.infer_unet.run",
+    "fslab.temporal_bake.frame_predictor",
+    "fslab.foundation.cellpose_sam.run",
+    "fslab.foundation.sam2_1.run",
+    "fslab.infer_file.infer_path"
+  ],
+  "artifact_loaders": [
+    "fslab.io.formats.read_json",
+    "fslab.showcase.decode_label_runs"
+  ],
+  "pipeline_stage_sources": {
+    "generate": "data-pipeline/fslab/stages/generate.py",
+    "preprocess": "data-pipeline/fslab/stages/ingest.py",
+    "feature_extraction": "data-pipeline/fslab/learning/data_cache.py",
+    "train": "data-pipeline/fslab/learning/train_multitask.py",
+    "infer": "data-pipeline/fslab/learning/infer_multitask.py",
+    "evaluate": "data-pipeline/fslab/stages/benchmark.py",
+    "export": "data-pipeline/fslab/stages/export.py"
+  },
+  "manuscripts": [],
+  "showcase": {
+    "story_routes": [
+      "/story/context",
+      "/story/separation",
+      "/story/dynamics",
+      "/story/decision"
+    ]
+  }
+}

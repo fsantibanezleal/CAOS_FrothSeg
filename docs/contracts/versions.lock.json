@@ -1,0 +1,12 @@
+{
+  "derived-artifact": {
+    "version": "1.0.0",
+    "schema": "docs/contracts/schemas/derived-artifact.schema.json",
+    "sha256": "a909d630f56e577adb6835651ba177ab25602948355b35d6a782834cd99acafe"
+  },
+  "model-release": {
+    "version": "1.0.0",
+    "schema": "docs/contracts/schemas/model-release.schema.json",
+    "sha256": "4f2ca5b27be426a9ddc9461050325f40723f11128b3f3d4a91d4e2c72d55aa82"
+  }
+}

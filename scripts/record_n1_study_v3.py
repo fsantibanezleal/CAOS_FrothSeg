@@ -9,7 +9,7 @@ the e80 single model). The v3 winner is a three-member ensemble that has not bee
 so rewriting those blocks would make the record describe a model the repository does not ship.
 Promotion is a separate, deliberate step.
 
-    python scripts/record_n1_study_v3.py --work-root E:/_Temp/n1-v3
+    python scripts/record_n1_study_v3.py --work-root <external-root>/n1-v3
 """
 
 from __future__ import annotations

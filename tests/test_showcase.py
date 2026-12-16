@@ -294,7 +294,7 @@ def test_showcase_bake_keeps_previous_tree_until_staged_tree_is_complete(
     assert not list(derived_root.glob(".showcase-*"))
 
 
-def test_temporal_publisher_rejects_missing_prediction_artifact(
+def test_adversarial_temporal_publisher_rejects_missing_prediction_artifact(
     tmp_path: Path,
 ) -> None:
     report_path = tmp_path / "temporal" / "report.json"

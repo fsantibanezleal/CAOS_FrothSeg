@@ -5,8 +5,7 @@ button in the header. It is the fast visual map of the complete repository and
 its bounded companion website. The chrome
 (button plus modal) comes from the shared shell; the product supplies only its diagrams and copy.
 
-Binding decision: [`conventions/architecture/0-archetype/ADR-0058-in-app-architecture-modal.md`](../../../conventions/architecture/0-archetype/ADR-0058-in-app-architecture-modal.md)
-(in CAOS_MANAGE).
+Binding decision: ADR-0058, implemented here through the shell configuration, the product-owned diagrams, and the verification procedure below. The repository remains self-contained and does not link to a private control checkout.
 
 ## How FrothSeg wires it
 

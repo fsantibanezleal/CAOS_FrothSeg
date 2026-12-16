@@ -12,7 +12,7 @@ def test_committed_source_registry_is_valid():
     assert sources["kaggle-froth-bubbles"].access == "blocked-license-unknown"
 
 
-def test_real_coco_import_requires_grouping_and_calibration(tmp_path):
+def test_adversarial_real_coco_import_requires_grouping_and_calibration(tmp_path):
     image_root = tmp_path / "images"
     image_root.mkdir()
     (image_root / "frame.png").write_bytes(b"not-decoded-by-record-import")

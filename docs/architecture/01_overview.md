@@ -65,14 +65,14 @@ scale, empty input, and mixed distributions.
 - C1-C7 are classical and transparent.
 - L1-L4 and L6 are domain-learned methods.
 - L5 and L7 are official foundation-model integrations.
-- N1 is the in-repository LamellaStar research model. Its preregistered revision
-  clears the AP 0.30 threshold but remains below the measured Cellpose-SAM
-  leader.
+- N1 is the in-repository LamellaStar research model. Its ensemble records AP
+  0.5186 against Cellpose-SAM at 0.5099 on the controlled synthetic test, but
+  the 0.0087 margin is smaller than the measured 0.0118 ensemble spread.
 
 Reproducibility and predictive quality are separate. A method can have a
 checkpoint, inference path, evaluation, and export without leading the
-comparison. N1 is retained as a reproducible positive ablation and a measured
-non-leader; FrothSeg makes no superiority claim for it.
+comparison. N1 is retained as a reproducible positive ablation; the current
+evidence does not establish a reliable difference from Cellpose-SAM.
 
 ## Companion workbench
 

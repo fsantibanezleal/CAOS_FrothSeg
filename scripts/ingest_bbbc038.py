@@ -15,7 +15,7 @@ stops the release gate from ever mistaking it for one.
 
 Licence: CC0. The publisher waived all rights, so nothing downstream inherits a restriction.
 
-    python scripts/ingest_bbbc038.py --archive E:/_Temp/bbbc038/stage1_train.zip
+    python scripts/ingest_bbbc038.py --archive <external-root>/bbbc038/stage1_train.zip
 """
 
 from __future__ import annotations
