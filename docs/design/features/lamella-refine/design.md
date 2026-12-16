@@ -22,6 +22,8 @@ The planned research slot is governed by the existing `model-release` envelope b
 
 All arms receive identical image bytes and truth. N1 and BS-3 use their frozen watershed decoders; Cellpose-SAM uses its immutable official instance decoder. Every result then enters the same `full_instance_metrics`, failure-row, group-aggregation, condition-aggregation, topology, boundary, BSD, and d32 pipeline. A native decoder difference is not hidden as a common decoder; the common contract begins at instance labels and explicitly records each frozen decoder.
 
+The shared failure-row constructor is part of that contract, not error handling left to an adapter. It assigns the exact finite penalties fixed in the preregistration, retains the case in every denominator, and records the failure class. Archive reads pass through a ledger-aware guard. Comparator run, weight, decoder, and inference-setting hashes are sealed and checked again before the atomic burn. Both seal and burn use write, flush, fsync, and sibling-file `os.replace` so an injected crash leaves one complete prior or next state.
+
 ## Failure and ownership
 
 Official Cellpose unavailability blocks comparison. A pre-seal overlap or hash mismatch stops without CUDA. A crash after atomic confirmation burn consumes generation 3. Generation-2 l2 remains BS-2-owned and cannot be recycled. Any failed gate is a retained negative result and never an accepted model.
