@@ -205,10 +205,10 @@ sections, in this order, named in the tree's language:
   and `/srv/`, in a cell or an output. It cannot know a user name or a host name: the template holds no list of them, so a
   product reads its notebooks' outputs for them before a release.
 - **Method:** each equation in markdown with its source (DOI or URL), then run through the product's package, one step per
-  cell. A method is imported and never defined in a notebook, an oracle included: the example's final-size solver is
-  `final_size` of `data-pipeline/pipeline/oracles.py`, which shares no code with the engine, and the check refuses a cell that
-  defines a name the engine (`model/`) or the oracles module already define. The example imports the pipeline by path (`data-pipeline/`) because it publishes no package; a product imports its
-  own PyPI package.
+  cell. A method is imported and never defined in a notebook. FrothSeg imports the executable segmentation engines from
+  `data-pipeline/fslab/science/segment.py` through the local `fslab` package; the check refuses a cell that redefines a
+  package engine. The notebooks add the repository's `data-pipeline/` directory to the import path so the lesson executes
+  the checked-out implementation rather than an unrelated installation.
 - **Step by step:** every code cell is directly preceded by a markdown cell that says what it does and why, and carries at
   least one comment line. One idea per cell, one statement per line, at most 30 lines of logic and 120 characters a line.
 - **Results** interprets every figure and table: what it shows, what a validator concludes, what it does not show. Its first

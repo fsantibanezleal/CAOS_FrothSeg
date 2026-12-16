@@ -57,7 +57,7 @@ Per case, under `data/derived/synth/<case>/`:
 The authoritative record is `data/derived/manifests/<case>.json` (schema `frothseg.manifest/v1`, generator
 `laguerre-power-diagram/v1`): the generator spec and seed, each artifact's `path`, `format`, byte size and
 `sha256`, the BSD summary, the benchmark scores, and the lane/gate verdict. The manifest is a pure function of
-`(spec, seed)`, with no wall-clock, so a re-run does not dirty git. A flat `manifests/index.json` inventories
+`(spec, seed)`, with no wall-clock, so a re-run does not dirty git. The flat `data/derived/manifests/index.json` inventories
 every case.
 
 **Enforcement.**

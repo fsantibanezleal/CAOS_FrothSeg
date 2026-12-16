@@ -28,7 +28,7 @@ REDUCED = "@media (prefers-reduced-motion: reduce){.a{animation:none;opacity:1}}
 
 @pytest.fixture
 def animation_repo(tmp_path: Path) -> Path:
-    return make_tree(tmp_path / "repo", "scripts/check_svg_animation.py", "frontend/public", "frontend/scripts",
+    return make_tree(tmp_path / "repo", "scripts/check_svg_animation.py", "scripts/svg_animation.mjs", "frontend/public", "frontend/scripts",
                      "product.json", "docs/design/SDD.md", "deploy/TARGET")
 
 

@@ -13,7 +13,7 @@ Binding decision: ADR-0058, implemented here through the shell configuration, th
   bodies), passed to the `AppShell` config in `frontend/src/main.tsx`. The shell (`@fasl-work/caos-app-shell`,
   pinned `^0.2.0`) draws the info button and the `ArchitectureModal`; the button appears because the config is
   present.
-- **Diagrams**: five themed SVGs in `frontend/public/svg/tech/`. The first
+- **Diagrams**: five themed SVGs in `frontend/src/assets/architecture/`, imported as source so shell tokens remain active. The first
   three are FrothSeg-specific: the full repository, the offline/replay/bounded
   live lanes, and the leakage-safe data-to-release flow. The method ladder and
   data-contract diagrams complete the set. Every colour is a shell CSS-variable token

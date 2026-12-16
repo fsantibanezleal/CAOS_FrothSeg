@@ -103,7 +103,7 @@ Listed so nobody takes a pass for more than it is; none is fixed in 0.05.000 (fo
 - `check_sdd.py`, the executive view: the shell's schema is read from `frontend/node_modules`, so the check needs
   `npm ci` first (it fails, and says so, without it, and with a schema that is not 2.0.0) and the `jsonschema` package. The
   rules a schema cannot say (the writing limits, the 4 C's, the owners, the weights, the sources by id, the wording) are
-  held twice, in this script and in the shell's `validateExecutive` that `frontend/src/content/executive.test.ts` runs;
+  held twice, in this script and in the installed shell's `validateExecutive`, exercised by the frontend unit-test suite;
   the acronym rule, whether a figure says what its source says, and what an illustration draws are the shell's gate and a
   reviewer's judgement.
 - `check_ci_budget.py`: a regular-expression detector cannot see every way to start pytest (for example

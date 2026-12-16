@@ -79,12 +79,23 @@ def test_the_residue_allow_file_of_the_template_has_no_em_dash() -> None:
 
 
 CATALOG = "docs/contracts/catalog.md"
-DOCUMENT_ROW = "model-release"
+DOCUMENT_ROW = "planted-binary"
 DOCUMENTS, PRODUCER, CONSUMER = 5, 6, 7
 
 
 def declare_binary(repo: Path, glob: str, rel: str, payload: bytes) -> None:
-    set_cell(repo, CATALOG, DOCUMENT_ROW, DOCUMENTS, glob)
+    catalog = repo / CATALOG
+    text = catalog.read_text(encoding="utf-8")
+    if f"| {DOCUMENT_ROW} |" not in text:
+        text += (
+            f"| {DOCUMENT_ROW} | 1.0.0 | tests/adversarial/test_guard_gaps_0_09_0.py | - | - | {glob} | "
+            "tests/adversarial/test_guard_gaps_0_09_0.py | tests/adversarial/test_guard_gaps_0_09_0.py | "
+            "missing: the planted binary is unavailable | fixture:plant | bytes | "
+            "tests/adversarial/test_guard_gaps_0_09_0.py | real |\n"
+        )
+        catalog.write_text(text, encoding="utf-8")
+    else:
+        set_cell(repo, CATALOG, DOCUMENT_ROW, DOCUMENTS, glob)
     target = repo / rel
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(payload)

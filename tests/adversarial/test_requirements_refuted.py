@@ -113,7 +113,7 @@ def test_a_broken_frothseg_contract_mirror_fails_the_build_check(tmp_path: Path)
     schema that this product does not consume.  Plant an incompatible export in
     the actual FrothSeg mirror and prove TypeScript refuses it.
     """
-    repo = make_tree(tmp_path / "repo", "frontend")
+    repo = make_tree(tmp_path / "repo", "frontend", "content/executive.json")
     frontend = repo / "frontend"
     link_node_modules(frontend)
     try:
