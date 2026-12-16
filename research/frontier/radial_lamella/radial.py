@@ -8,6 +8,7 @@ proposal head, and contains no code that can read a held-out split.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import lru_cache
 
 import numpy as np
 from scipy import ndimage as ndi
@@ -61,6 +62,41 @@ def _ray_distance(
     return max(previous, 0.5)
 
 
+@lru_cache(maxsize=16)
+def _gaussian_impulse_bank(length: int, sigma: float) -> np.ndarray:
+    """Return every 1D impulse response for an axis of ``length``.
+
+    The bank preserves SciPy's default reflected image-edge behaviour while avoiding a
+    full-image Gaussian filter for every instance.  A 2D impulse response is the outer
+    product of the corresponding cached row and column responses.
+    """
+    identity = np.eye(length, dtype=np.float32)
+    return ndi.gaussian_filter1d(identity, sigma=sigma, axis=1)
+
+
+def _center_ray_distances(
+    labels: np.ndarray,
+    instance_id: int,
+    center_y: int,
+    center_x: int,
+    angles: np.ndarray,
+    max_radius: float,
+) -> np.ndarray:
+    """Vectorised equivalent of ``_ray_distance`` for every proposal ray."""
+    steps = np.arange(0.5, max_radius + 0.5, 0.5, dtype=np.float64)
+    yy = np.rint(center_y + np.sin(angles)[:, None] * steps[None]).astype(np.int32)
+    xx = np.rint(center_x + np.cos(angles)[:, None] * steps[None]).astype(np.int32)
+    valid = (yy >= 0) & (yy < labels.shape[0]) & (xx >= 0) & (xx < labels.shape[1])
+    inside = np.zeros(valid.shape, dtype=bool)
+    inside[valid] = labels[yy[valid], xx[valid]] == instance_id
+    prefix_inside = np.logical_and.accumulate(inside, axis=1)
+    counts = prefix_inside.sum(axis=1)
+    last_indices = np.maximum(counts - 1, 0)
+    distances = steps[last_indices]
+    distances[counts == 0] = 0.5
+    return (distances / max_radius).astype(np.float32)
+
+
 def radial_targets(
     labels: np.ndarray,
     *,
@@ -84,39 +120,52 @@ def radial_targets(
     rays = np.zeros((n_rays, *labels.shape), dtype=np.float32)
     angles = np.linspace(0.0, 2.0 * np.pi, n_rays, endpoint=False)
 
+    y_impulses = _gaussian_impulse_bank(labels.shape[0], 1.25)
+    x_impulses = _gaussian_impulse_bank(labels.shape[1], 1.25)
+
     for instance_id in np.unique(labels):
         if instance_id <= 0:
             continue
         instance = labels == instance_id
-        distance = ndi.distance_transform_edt(instance)
-        cy, cx = np.unravel_index(int(np.argmax(distance)), distance.shape)
-        impulse = np.zeros(labels.shape, dtype=np.float32)
-        impulse[cy, cx] = 1.0
-        heat = ndi.gaussian_filter(impulse, sigma=1.25)
-        if heat.max() > 0:
-            heat /= heat.max()
-        heat *= instance
-        center = np.maximum(center, heat)
+        instance_y, instance_x = np.nonzero(instance)
+        y0 = max(int(instance_y.min()) - 1, 0)
+        y1 = min(int(instance_y.max()) + 2, labels.shape[0])
+        x0 = max(int(instance_x.min()) - 1, 0)
+        x1 = min(int(instance_x.max()) + 2, labels.shape[1])
+        local_distance = ndi.distance_transform_edt(instance[y0:y1, x0:x1])
+        local_y, local_x = np.unravel_index(int(np.argmax(local_distance)), local_distance.shape)
+        cy, cx = y0 + int(local_y), x0 + int(local_x)
+
+        y_profile = y_impulses[cy]
+        x_profile = x_impulses[cx]
+        heat_y = np.flatnonzero(y_profile)
+        heat_x = np.flatnonzero(x_profile)
+        heat = y_profile[heat_y, None] * x_profile[None, heat_x]
+        heat /= float(heat.max())
+        instance_support = instance[np.ix_(heat_y, heat_x)]
+        center_y, center_x = np.nonzero(instance_support)
+        center_ys = heat_y[center_y]
+        center_xs = heat_x[center_x]
+        center[center_ys, center_xs] = np.maximum(
+            center[center_ys, center_xs],
+            heat[center_y, center_x],
+        )
+        support = (heat >= 0.05) & instance_support
+        support_y, support_x = np.nonzero(support)
+        ys = heat_y[support_y]
+        xs = heat_x[support_x]
         # The proposal is anchored at the most interior point. Repeating that centre's
         # polygon over the small Gaussian support supplies a learnable loss region without
         # pretending that off-centre pixels describe a second polygon and avoids an
         # O(instances * support * rays * radius) target builder.
-        center_rays = np.asarray(
-            [
-                _ray_distance(
-                    labels,
-                    int(instance_id),
-                    int(cy),
-                    int(cx),
-                    float(angle),
-                    max_radius,
-                )
-                / max_radius
-                for angle in angles
-            ],
-            dtype=np.float32,
+        center_rays = _center_ray_distances(
+            labels,
+            int(instance_id),
+            int(cy),
+            int(cx),
+            angles,
+            max_radius,
         )
-        ys, xs = np.nonzero((heat >= 0.05) & instance)
         rays[:, ys, xs] = center_rays[:, None]
 
     return np.concatenate(

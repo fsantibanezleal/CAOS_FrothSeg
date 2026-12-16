@@ -231,7 +231,7 @@ def train_member(
     weights_path = output / "weights.npz"
     np.savez_compressed(
         weights_path,
-        **{key: value.numpy() for key, value in model.state_dict().items()},
+        **{key: value.detach().cpu().numpy() for key, value in model.state_dict().items()},
     )
     report = {
         "schema": "frothseg.radial-lamella-member/v1",
@@ -503,7 +503,8 @@ def run(args: argparse.Namespace) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--cache", type=Path, default=ROOT / "data/cache/learned-v2-192.npz")
-    parser.add_argument("--output", type=Path, default=Path("E:/_Training/frothseg-radial-lamella"))
+    training_root = Path(os.environ.get("CAOS_TRAINING_ROOT", "E:/_Training/CAOS_FrothSeg"))
+    parser.add_argument("--output", type=Path, default=training_root / "frothseg-radial-lamella")
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--epochs", type=int, default=120)
     parser.add_argument("--base-channels", type=int, default=24)

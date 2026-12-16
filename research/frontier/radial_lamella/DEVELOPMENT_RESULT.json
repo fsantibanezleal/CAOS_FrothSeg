@@ -1,0 +1,115 @@
+{
+  "schema": "frothseg.radial-lamella-development-summary/v1",
+  "method": "N2 RadialLamella",
+  "completed_at": "2026-12-16",
+  "protocol": {
+    "path": "research/frontier/radial_lamella/PREREGISTRATION.md",
+    "sha256": "fe4baff490f94f65bea48876e218dca2803e795126dcec624a0311e9c2915198",
+    "surface": "already-observed validation; no test, real-adjacent, or reserve read"
+  },
+  "dataset": {
+    "logical_path": "data/cache/learned-v2-192.npz",
+    "sha256": "55b1ddd92237eca931ac242a662e05e97562a9cf749cf71b8f4b96229ba4340e"
+  },
+  "environment": {
+    "python": "3.12.10",
+    "torch": "2.12.0+cu126",
+    "cuda_runtime": "12.6",
+    "device": "NVIDIA GeForce RTX 4070 Laptop GPU"
+  },
+  "members": [
+    {
+      "seed": 20260725,
+      "epochs": 120,
+      "best_epoch": 54,
+      "best_validation_loss": 0.7597207389771938,
+      "weights_bytes": 1641374,
+      "weights_sha256": "b111cec68690a05a036ef0e3601e1ad77edb6dae2552352f526aa28a5451837c"
+    },
+    {
+      "seed": 20260726,
+      "epochs": 120,
+      "best_epoch": 48,
+      "best_validation_loss": 0.7487314604222775,
+      "weights_bytes": 1641369,
+      "weights_sha256": "ccbbe30aa19edc95a0053441d6a192eee465ff2451a4abc699e8550b92776139"
+    },
+    {
+      "seed": 20260727,
+      "epochs": 120,
+      "best_epoch": 50,
+      "best_validation_loss": 0.7626648060977459,
+      "weights_bytes": 1641161,
+      "weights_sha256": "8e3dac892ebc7fb01fce824959421d52642bbdca1b8cbd74851156015a60f55d"
+    }
+  ],
+  "calibration": {
+    "split": "calibration",
+    "n_groups": 32,
+    "mean_ap": 0.0736875,
+    "foreground_threshold": 0.6,
+    "boundary_threshold": 0.65,
+    "center_threshold": 0.2,
+    "min_distance": 3,
+    "nms_threshold": 0.3
+  },
+  "development_comparison": {
+    "split": "validation",
+    "n": 64,
+    "candidate_mean_ap": 0.07490625,
+    "reproduced_n1_mean_ap": 0.524,
+    "delta_mean_ap": -0.44909375,
+    "required_positive_margin": 0.03744,
+    "fine_froth_merges": {
+      "candidate": 40.5,
+      "reproduced_n1": 59.5
+    },
+    "coarse_froth_splits": {
+      "candidate": 4.75,
+      "reproduced_n1": 7.0
+    },
+    "minimum_condition_ap_delta": -0.71275,
+    "minimum_condition": "wide-bimodal-proxy"
+  },
+  "registered_gate": {
+    "clauses": {
+      "mean_ap_margin": false,
+      "fine_froth_merges": true,
+      "coarse_froth_splits": true,
+      "no_condition_loses_over_0_05": false
+    },
+    "passed": false
+  },
+  "stability_context": {
+    "published_n1_validation_ensemble_draw_spread": 0.011828124999999967,
+    "published_n1_single_model_seed_spread": 0.03744,
+    "absolute_candidate_deficit_over_ensemble_spread": 37.968295904887825,
+    "absolute_candidate_deficit_over_single_model_spread": 11.995025373931623,
+    "source": {
+      "path": "verification/p1-ensemble-spread.json",
+      "sha256": "449ef672f0bf17da2b7053b762bf0998f8b22feaaaabff3c175cac680804516d"
+    }
+  },
+  "published_test_context": {
+    "comparability": "context only; N2 did not open the consumed test and these values are not used for admission",
+    "cellpose_sam_mean_ap": 0.5098906249999999,
+    "lamellastar_mean_ap": 0.51859375,
+    "lamellastar_minus_cellpose_sam": 0.0087031250000001,
+    "source": {
+      "path": "verification/n1-preregistered-ablation.json",
+      "sha256": "d2c428173d02e601ef857117eb752881af3004a905cd668ddb5a88fbb1c75f60"
+    }
+  },
+  "confirmation": {
+    "opened": false,
+    "bootstrap_performed": false,
+    "reason": "The fixed development gate failed, so the preregistered confirmation and reserve read are forbidden."
+  },
+  "reserve_read": false,
+  "verdict": "null-development",
+  "full_report": {
+    "external_path": "$CAOS_TRAINING_ROOT/frothseg-radial-lamella/development.json",
+    "bytes": 347471,
+    "sha256": "4f1c439b28498a00a2a00d08e1e931a87cb907959791616c14cfebd70460adef"
+  }
+}
