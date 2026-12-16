@@ -678,7 +678,7 @@ export default function Tool() {
   });
 
   return (
-    <div className="page-body fs-layout">
+    <div className="page-body wide caos-wb fs-layout">
       <aside className="fs-side">
         {/* ADR-0070 8 asks for an entry control that is visible and obvious on the same surface
             as the scenario selector. It sat BELOW the input and method blocks, so on the

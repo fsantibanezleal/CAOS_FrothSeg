@@ -793,6 +793,9 @@ html, body { overflow-x: hidden; }
 @media (max-width: 900px) { .fs-layout { grid-template-columns: 1fr; } }
 .fs-side { display: flex; flex-direction: column; gap: 0.75rem; min-height: 0; overflow-y: auto; }
 .fs-main { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.fs-main > .tabs { display: flex; flex: 1 1 auto; min-height: 0; flex-direction: column; }
+.fs-main > .tabs > .tablist { flex: 0 0 auto; }
+.fs-main > .tabs > .tabpanel { flex: 1 1 auto; min-height: 0; }
 
 /* The rail, mirroring the reference app's `.rv-side` / `.rv-ctl` rather than a bespoke set of
    card classes. Sections are separated by a rule, not by nested panels: ADR-0071 6 wants the
@@ -983,6 +986,9 @@ html, body { overflow-x: hidden; }
   position: absolute; left: 0.6rem; top: 0.6rem; bottom: 0.6rem; width: 185px;
   display: flex; flex-direction: column; gap: 0.5rem; z-index: 2;
   overflow-y: auto; color: #eafffc; pointer-events: auto;
+}
+@media (max-width: 1400px) {
+  .fs-instrument-band { width: 150px; }
 }
 .fs-instrument-band .fs-kpi {
   padding: 0.35rem 0.55rem; border-radius: 9px; border: none;

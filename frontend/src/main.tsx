@@ -43,6 +43,7 @@ function displayVersion(semver: string): string {
 
 const config: ShellConfig = {
   product: { name: 'FrothSeg', mark: <CircleDot size={18} aria-hidden="true" /> },
+  contain: true,
   license: 'MIT',
   visibility: 'public',
   routes: [

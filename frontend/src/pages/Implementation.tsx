@@ -1,4 +1,4 @@
-import { Callout, Cite, Equation, Figure, InlineMath, Refs, SubTabs, Tabs, useShellLang } from '@fasl-work/caos-app-shell';
+import { Callout, Cite, Equation, Figure, InlineMath, Refs, Tabs, useShellLang } from '@fasl-work/caos-app-shell';
 
 /* Implementation page. Every numeric claim below carries the repository file it was read from in a
    JSX/TS comment next to it. Sources used, in the repository:
@@ -18,38 +18,14 @@ export default function Implementation() {
   const refsLabel = 'Refs';
 
   const tabs = [
-    {
-      id: 'system', label: es ? 'Sistema' : 'System', content: (
-        <SubTabs ariaLabel={es ? 'Sistema y repositorio' : 'System and repository'} tabs={[
-          { id: 'lanes', label: es ? 'Arquitectura' : 'Architecture', content: <Lanes es={es} refsLabel={refsLabel} /> },
-          { id: 'repository', label: es ? 'Repositorio' : 'Repository', content: <Repository es={es} refsLabel={refsLabel} /> },
-        ]} />
-      ),
-    },
-    {
-      id: 'pipeline', label: es ? 'Pipeline' : 'Pipeline', content: (
-        <SubTabs ariaLabel={es ? 'Precálculo y determinismo' : 'Precompute and determinism'} tabs={[
-          { id: 'precompute', label: es ? 'Precálculo' : 'Precompute', content: <Precompute es={es} refsLabel={refsLabel} /> },
-          { id: 'determinism', label: es ? 'Determinismo' : 'Determinism', content: <Determinism es={es} refsLabel={refsLabel} /> },
-        ]} />
-      ),
-    },
-    {
-      id: 'assurance', label: es ? 'Aseguramiento' : 'Assurance', content: (
-        <SubTabs ariaLabel={es ? 'Puerta y contratos' : 'Gate and contracts'} tabs={[
-          { id: 'gate', label: es ? 'La puerta' : 'The gate', content: <TheGate es={es} refsLabel={refsLabel} /> },
-          { id: 'contracts', label: es ? 'Contratos' : 'Contracts', content: <Contracts es={es} refsLabel={refsLabel} /> },
-        ]} />
-      ),
-    },
-    {
-      id: 'delivery', label: es ? 'Entrega' : 'Delivery', content: (
-        <SubTabs ariaLabel={es ? 'Evidencia y despliegue' : 'Evidence and deployment'} tabs={[
-          { id: 'evidence', label: es ? 'Evidencia y release' : 'Evidence and release', content: <Evidence es={es} refsLabel={refsLabel} /> },
-          { id: 'deployment', label: es ? 'Despliegue' : 'Deployment', content: <Deployment es={es} refsLabel={refsLabel} /> },
-        ]} />
-      ),
-    },
+    { id: 'lanes', label: es ? 'Arquitectura' : 'Architecture', content: <Lanes es={es} refsLabel={refsLabel} /> },
+    { id: 'repository', label: es ? 'Repositorio' : 'Repository', content: <Repository es={es} refsLabel={refsLabel} /> },
+    { id: 'precompute', label: es ? 'Precálculo' : 'Precompute', content: <Precompute es={es} refsLabel={refsLabel} /> },
+    { id: 'determinism', label: es ? 'Determinismo' : 'Determinism', content: <Determinism es={es} refsLabel={refsLabel} /> },
+    { id: 'gate', label: es ? 'La puerta' : 'The gate', content: <TheGate es={es} refsLabel={refsLabel} /> },
+    { id: 'contracts', label: es ? 'Contratos' : 'Contracts', content: <Contracts es={es} refsLabel={refsLabel} /> },
+    { id: 'evidence', label: es ? 'Evidencia y release' : 'Evidence and release', content: <Evidence es={es} refsLabel={refsLabel} /> },
+    { id: 'deployment', label: es ? 'Despliegue' : 'Deployment', content: <Deployment es={es} refsLabel={refsLabel} /> },
   ];
 
   return (

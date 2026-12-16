@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
-  Callout, Cite, Equation, Figure, InlineMath, Refs, SubTabs, Tabs, useShellLang,
+  Callout, Cite, Equation, Figure, InlineMath, Refs, Tabs, useShellLang,
 } from '@fasl-work/caos-app-shell';
 import {
   artifactUrl, loadMasks, loadMethodBenchmark, loadSamBenchmark, loadTemporalBenchmark,
@@ -37,38 +37,14 @@ export default function Experiments() {
   }, []);
 
   const tabs = [
-    {
-      id: 'protocol', label: es ? 'Protocolo' : 'Protocol', content: (
-        <SubTabs ariaLabel={es ? 'Diseño y casos' : 'Design and cases'} tabs={[
-          { id: 'design', label: es ? 'Diseño' : 'Design', content: <Design es={es} methods={methods} /> },
-          { id: 'cases', label: es ? 'Casos canónicos' : 'Canonical cases', content: <Cases es={es} benchmark={sam} /> },
-        ]} />
-      ),
-    },
-    {
-      id: 'evaluation', label: es ? 'Evaluación' : 'Evaluation', content: (
-        <SubTabs ariaLabel={es ? 'Divisiones y robustez' : 'Splits and robustness'} tabs={[
-          { id: 'splits', label: es ? 'Divisiones' : 'Splits', content: <Splits es={es} methods={methods} /> },
-          { id: 'robustness', label: es ? 'Robustez' : 'Robustness', content: <Robustness es={es} methods={methods} /> },
-        ]} />
-      ),
-    },
-    {
-      id: 'dynamics', label: es ? 'Dinámica' : 'Dynamics', content: (
-        <SubTabs ariaLabel={es ? 'Temporal y errores' : 'Temporal and errors'} tabs={[
-          { id: 'temporal', label: es ? 'Temporal' : 'Temporal', content: <Temporal es={es} temporal={temporal} /> },
-          { id: 'errors', label: es ? 'Anatomía del error' : 'Error anatomy', content: <ErrorAnatomy es={es} methods={methods} /> },
-        ]} />
-      ),
-    },
-    {
-      id: 'generalization', label: es ? 'Generalización' : 'Generalization', content: (
-        <SubTabs ariaLabel={es ? 'Transferencia y proveniencia' : 'Transfer and provenance'} tabs={[
-          { id: 'transfer', label: es ? 'Transferencia' : 'Transfer', content: <Transfer es={es} /> },
-          { id: 'provenance', label: es ? 'Proveniencia' : 'Provenance', content: <Provenance es={es} methods={methods} temporal={temporal} /> },
-        ]} />
-      ),
-    },
+    { id: 'design', label: es ? 'Diseño' : 'Design', content: <Design es={es} methods={methods} /> },
+    { id: 'cases', label: es ? 'Casos canónicos' : 'Canonical cases', content: <Cases es={es} benchmark={sam} /> },
+    { id: 'splits', label: es ? 'Divisiones' : 'Splits', content: <Splits es={es} methods={methods} /> },
+    { id: 'robustness', label: es ? 'Robustez' : 'Robustness', content: <Robustness es={es} methods={methods} /> },
+    { id: 'temporal', label: es ? 'Temporal' : 'Temporal', content: <Temporal es={es} temporal={temporal} /> },
+    { id: 'errors', label: es ? 'Anatomía del error' : 'Error anatomy', content: <ErrorAnatomy es={es} methods={methods} /> },
+    { id: 'transfer', label: es ? 'Transferencia' : 'Transfer', content: <Transfer es={es} /> },
+    { id: 'provenance', label: es ? 'Proveniencia' : 'Provenance', content: <Provenance es={es} methods={methods} temporal={temporal} /> },
   ];
 
   return (
