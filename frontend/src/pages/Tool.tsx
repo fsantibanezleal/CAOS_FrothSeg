@@ -828,7 +828,7 @@ export default function Tool() {
       </aside>
 
       {/* ADR-0017 1.2: aside + 1fr main, mirroring the reference app rather than re-deriving. */}
-      <div className="fs-main">
+      <div className="fs-main caos-surface-body">
         {sequenceMode
           ? <SequenceStage lane={lane} es={es} />
           : groups.length === 0
