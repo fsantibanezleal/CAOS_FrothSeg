@@ -217,7 +217,7 @@ export interface MethodBenchmarkRow {
   id: string;
   slug: string;
   name: string;
-  tier: 'classical' | 'domain-sota' | 'foundation' | 'frontier';
+  tier: string;
   lane: string;
   engine: string;
   state: 'implemented' | 'missing';

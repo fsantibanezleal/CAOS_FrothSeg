@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Pause, Play, ScanSearch } from 'lucide-react';
-import { Callout, Cite, Equation, Figure, InlineMath, Refs, useShellLang } from '@fasl-work/caos-app-shell';
+import { Callout, Cite, Equation, ExecutiveView, Figure, InlineMath, Refs, Tabs, useShellLang } from '@fasl-work/caos-app-shell';
+import executive from '../../../content/executive.json';
 import { artifactUrl, loadMethodBenchmark, loadTemporalShowcase } from '../api/artifacts';
 import type { MethodBenchmarkDoc, MethodBenchmarkRow } from '../lib/contract.types';
 import type { TemporalShowcaseManifest } from '../lib/workbench';
+import { displayNumber } from '../lib/numberFormat';
 
 const REFS = 'Refs';
 
@@ -27,15 +29,36 @@ function useMethodBenchmark(): MethodBenchmarkDoc | null {
 }
 
 const DASH = '--';
-const num = (value: number | null | undefined, digits = 3): string => (value == null ? DASH : value.toFixed(digits));
+const num = (value: number | null | undefined, digits: number, es: boolean): string => displayNumber(value, digits, es);
 const int = (value: number | null | undefined): string => (value == null ? DASH : String(value));
 
 export default function Introduction() {
   const es = useShellLang() === 'es';
+  return (
+    <div className="page-body fs-doc">
+      <div className="page-head">
+        <h1>{es ? 'Introduccion' : 'Introduction'}</h1>
+        <p className="lede">{es
+          ? 'El problema industrial y la evidencia del producto, primero para la decision y luego con toda la profundidad tecnica.'
+          : 'The industry problem and the product evidence, first for the decision and then at full technical depth.'}</p>
+      </div>
+      <Tabs
+        ariaLabel={es ? 'Vistas de la introduccion' : 'Introduction views'}
+        tabs={[
+          { id: 'executive', label: es ? 'Ejecutiva' : 'Executive', content: <ExecutiveView data={executive} base={import.meta.env.BASE_URL} /> },
+          { id: 'technical', label: es ? 'Tecnica' : 'Technical', content: <TechnicalIntroduction /> },
+        ]}
+      />
+    </div>
+  );
+}
+
+function TechnicalIntroduction() {
+  const es = useShellLang() === 'es';
   const bench = useMethodBenchmark();
 
   return (
-    <div className="page-body prose">
+    <div className="page-body prose fs-doc">
       <div className="page-head">
         <h1>{es
           ? 'De una superficie de espuma en movimiento a una distribución de tamaños medible'
@@ -242,8 +265,8 @@ export default function Introduction() {
         <h2>{es ? 'La escalera de métodos y para qué existe' : 'The method ladder and what it is for'}</h2>
 
         <p className="measure">{es
-          ? 'El repositorio no propone un segmentador; implementa una escalera y la evalúa completa, porque el objeto de estudio son los modos de falla y no un ranking. El piso clásico es transparente y sin entrenamiento: umbral de Otsu con componentes conexas (el exhibit de sub-segmentación), watershed por inmersión sin marcadores (el exhibit de sobre-segmentación), watershed controlado por marcadores en variantes sembradas por reflejos, por transformada de distancia y por supresión de mínimos, mezcla de superpíxeles por adyacencia de regiones, y una watershed restringida de valle de lamela que delinea por las costuras oscuras en lugar de los brillos, que es el método específico del dominio. Sobre ese piso está el nivel aprendido en el dominio: predicción de frontera y distancia con watershed, marcadores profundos, una red de segmentación de espuma con contexto global y un modelo de polígonos estrella-convexos, junto a un detector de una etapa con cabeza de segmentación. Encima, dos integraciones oficiales de modelos fundacionales, y por último un modelo de investigación interno de cuatro cabezas cuya cabeza de centro modula las semillas del watershed, en la línea de los diseños de ramas paralelas con supervisión de pérdida híbrida que la literatura de espuma ha propuesto.'
-          : 'The repository does not propose one segmenter; it implements a ladder and evaluates all of it, because the object of study is the failure modes rather than a ranking. The classical floor is transparent and training-free: Otsu threshold with connected components (the under-segmentation exhibit), marker-less immersion watershed (the over-segmentation exhibit), marker-controlled watershed in highlight-seeded, distance-transform and minima-suppression variants, superpixel merging over a region adjacency graph, and a lamella-valley constrained watershed that delineates by the dark seams rather than the highlights, which is the domain-specific method. Above that floor sits the domain-learned tier: boundary and distance prediction with watershed, deep markers, a froth segmentation network with global context, and a star-convex polygon model, alongside a one-stage detector with a segmentation head. Above that, two official foundation-model integrations, and finally an in-repository research model with four heads whose centre head modulates the watershed seeds, in the line of the parallel-branch designs with hybrid loss supervision the froth literature has proposed.'}{' '}<Cite id="wang2003froth" paren />{' '}<Cite id="achanta2012slic" paren />{' '}<Cite id="ronneberger2015unet" paren />{' '}<Cite id="zhu2025gcfsegnet" paren />{' '}<Cite id="fan2024parallel" paren />{' '}<Cite id="schmidt2018stardist" paren />{' '}<Cite id="redmon2016yolo" paren /></p>
+          ? 'El repositorio no propone un único segmentador; implementa y evalúa quince enfoques completos porque el objeto de estudio incluye sus modos de falla, no sólo una tabla de posiciones. Siete flujos sin entrenamiento cubren umbral de Otsu con componentes conexas, watershed por inmersión, tres variantes de watershed controlado por marcadores, fusión de superpíxeles y watershed restringido por valles de lamela. Cinco redes entrenadas en el repositorio cubren predicción de fronteras y distancias, marcadores profundos, contexto global, polígonos estrella-convexos y detección de una etapa con cabeza de segmentación. Cellpose-SAM y SAM 2.1 se integran desde sus implementaciones oficiales. LamellaStar agrega cuatro cabezas de predicción y usa su señal de centros para modular las semillas del watershed. Cada enfoque conserva su configuración, checkpoint cuando corresponde, inferencia, evaluación, exportación y procedencia.'
+          : 'The repository does not propose a single segmenter; it implements and evaluates fifteen complete approaches because the object of study includes their failure modes, not only a ranking table. Seven training-free pipelines cover Otsu thresholding with connected components, immersion watershed, three marker-controlled watershed variants, superpixel merging and lamella-valley constrained watershed. Five networks trained in the repository cover boundary and distance prediction, deep markers, global context, star-convex polygons and one-stage detection with a segmentation head. Cellpose-SAM and SAM 2.1 are integrated from their official implementations. LamellaStar adds four prediction heads and uses its centre signal to modulate watershed seeds. Every approach retains its configuration, checkpoint where applicable, inference, evaluation, export and provenance.'}{' '}<Cite id="wang2003froth" paren />{' '}<Cite id="achanta2012slic" paren />{' '}<Cite id="ronneberger2015unet" paren />{' '}<Cite id="zhu2025gcfsegnet" paren />{' '}<Cite id="fan2024parallel" paren />{' '}<Cite id="schmidt2018stardist" paren />{' '}<Cite id="redmon2016yolo" paren /></p>
 
         {/* The basin/bubble ratio is measured, not rhetorical: data/derived/method-benchmark.json
             C2 (marker-less immersion watershed) test.micro.nPred = 71918 predicted regions against
@@ -256,10 +279,10 @@ export default function Introduction() {
         <p className="measure">{es
           ? 'Reproducibilidad y calidad predictiva se tratan como cosas separadas. Un método puede tener checkpoint, ruta de inferencia, evaluación y exportación sin liderar la comparación, y el modelo de investigación interno se retiene precisamente así: como una ablación positiva reproducible y un no líder medido. La barra vigente que lee el artefacto publicado es una sola: '
           : 'Reproducibility and predictive quality are treated as separate things. A method can have a checkpoint, an inference path, an evaluation and an export without leading the comparison, and the in-repository research model is retained exactly that way: as a reproducible positive ablation and a measured non-leader. The current bar the published artifact carries is a single one: '}
-          <strong>{bench ? `${bench.current_bar.metric} ${num(bench.current_bar.threshold, 2)}` : DASH}</strong>
+          <strong>{bench ? `${bench.current_bar.metric} ${num(bench.current_bar.threshold, 2, es)}` : DASH}</strong>
           {es
-            ? ', y la bandera de reclamo por sobre el estado del arte del mismo artefacto vale '
-            : ', and the beyond-state-of-the-art claim flag in that same artifact reads '}
+            ? ', y la bandera de conclusión de superioridad del mismo artefacto vale '
+            : ', and the superiority-conclusion flag in that same artifact reads '}
           <strong>{bench ? (bench.current_bar.beyond_sota_claim ? (es ? 'verdadero' : 'true') : (es ? 'falso' : 'false')) : DASH}</strong>
           {es
             ? '. Se mantiene en falso: es una afirmación sobre el dominio, no sobre esta tabla.'
@@ -316,8 +339,8 @@ export default function Introduction() {
         <PipelineFigure es={es} bench={bench} />
 
         <p className="measure">{es
-          ? 'La frontera entre lo que corre offline y lo que corre en el navegador no es una preferencia de diseño, es una restricción técnica que se declara en lugar de disimularse. El entrenamiento y el benchmark completo necesitan bibliotecas de visión en Python, runtimes oficiales de investigación, checkpoints grandes y CUDA, así que nada de eso se traslada al navegador. La web lee resultados versionados y ofrece únicamente interacciones que son técnicamente válidas dentro del navegador: gemelos en TypeScript de tres métodos clásicos, validados contra sus implementaciones offline, más un lane liviano heredado de un SAM destilado que corre sobre WebGPU con respaldo en WASM-SIMD. Los métodos restantes quedan disponibles como exportación de un trabajo offline, no como sustitutos en el navegador. Una imagen subida se queda en el cliente.'
-          : 'The boundary between what runs offline and what runs in the browser is not a design preference, it is a technical constraint that is declared rather than papered over. Training and the full benchmark need Python vision libraries, official research runtimes, large checkpoints and CUDA, so none of that moves into the browser. The web reads versioned results and offers only interactions that are technically valid inside a browser: TypeScript twins of three classical methods, validated against their offline implementations, plus a legacy lightweight lane running a distilled SAM over WebGPU with a WASM-SIMD fallback. The remaining methods stay available as an offline job export, not as browser substitutes. An uploaded image stays on the client.'}{' '}<Cite id="chen2023slimsam" paren />{' '}<Cite id="onnxruntimeweb" paren /></p>
+          ? 'La frontera entre lo que corre offline y lo que corre en el navegador no es una preferencia de diseño, es una restricción técnica que se declara en lugar de disimularse. El entrenamiento y el benchmark completo necesitan bibliotecas de visión en Python, runtimes oficiales de investigación, checkpoints grandes y CUDA, así que nada de eso se traslada al navegador. La web lee resultados versionados y ofrece únicamente interacciones técnicamente válidas dentro del navegador: implementaciones en TypeScript de Otsu con componentes conexas, watershed sembrado por reflejos y watershed por transformada de distancia, verificadas contra sus implementaciones offline, más SlimSAM sobre WebGPU con respaldo en WASM-SIMD. Los métodos restantes quedan disponibles como resultados offline completos, no como sustitutos en el navegador. Una imagen subida se queda en el cliente.'
+          : 'The boundary between what runs offline and what runs in the browser is not a design preference, it is a technical constraint that is declared rather than papered over. Training and the full benchmark need Python vision libraries, official research runtimes, large checkpoints and CUDA, so none of that moves into the browser. The web reads versioned results and offers only interactions that are technically valid inside a browser: TypeScript implementations of Otsu with connected components, highlight-seeded watershed and distance-transform watershed, verified against their offline implementations, plus SlimSAM over WebGPU with a WASM-SIMD fallback. The remaining methods stay available as complete offline results, not as browser substitutes. An uploaded image stays on the client.'}{' '}<Cite id="chen2023slimsam" paren />{' '}<Cite id="onnxruntimeweb" paren /></p>
 
         {/* Every ingestion constant in this paragraph (MIN_SIDE 64, MAX_SIDE 8192,
             DYN_RANGE_MIN 0.06, DYN_RANGE_FLAG 0.15, SAT_FRAC_FLAG 20%, DARK_FRAC_FLAG 55%) is the
@@ -355,8 +378,8 @@ export default function Introduction() {
             search is closed, NOT that the constraint is lifted. Do not soften any sentence below. */}
 
         <p className="measure">{es
-          ? 'Ese lane adyacente ya entregó el resultado más incómodo del repositorio, y está publicado en lugar de omitido. Corrido sin cambios, con los ajustes calibrados en espuma sintética intactos, sobre 64 imágenes reales retenidas, el ranking sintético no se transfiere: el líder interno del banco de espuma cae de AP 0.519 a 0.125, los seis modelos entrenados en el repositorio se degradan sin excepción (delta medio -0.243) y cinco de los siete métodos clásicos mejoran, con un delta medio clásico de +0.071. Los dos que no mejoran se nombran en vez de promediarse. El watershed por inmersión sin marcadores ya estaba en 0.017 sobre espuma y entrega 0.0 sobre las imágenes reales, un delta de -0.017, así que el nivel clásico gana como nivel mientras su miembro más débil no tiene nada que ganar. El segundo apareció al rehornear este carril el 2026-08-01, tras adoptar la superficie de inundación de C3: C3 cae de 0.297 a 0.216, porque inundar la intensidad negada supone un reflejo especular brillante por burbuja y un borde de Plateau oscuro entre burbujas, y un núcleo celular no tiene ninguno de los dos. Queda registrado, no reparado, porque ese cambio se adoptó sobre una fuente de espuma y se confirmó sobre una porción de reserva de espuma. C7, adoptado el mismo día, se mueve al revés y sube de 0.233 a 0.301. La lectura honesta es angosta y conviene decirla exacta: el ranking de espuma es en buena parte una propiedad del generador, y nada aquí demuestra todavía que algún método sea bueno en espuma real. Tampoco muestra lo contrario, que el modelo fundacional sea mejor en espuma: ese dataset es su dominio de preentrenamiento y juega de local, mientras los especialistas reciben otra modalidad con sus umbrales de espuma puestos. Lo que la prueba mide es robustez al cambio de dominio. Una evaluación posterior, prerregistrada, sobre un split real fresco y nunca observado de 72 muestras situó al mismo ensamble publicado en AP 0.045, materialmente por debajo del 0.125 medido en el split anterior de 64 imágenes, mientras su cifra sintética se replicó dentro de 0.005 en una reserva intacta: el desplome por cambio de dominio es más profundo de lo que sugería la primera medición, no menos.'
-          : 'That adjacent lane has already produced the most uncomfortable result in the repository, and it is published rather than omitted. Run unchanged, with the settings calibrated on synthetic froth left intact, over 64 real held-out images, the synthetic ranking does not transfer: the internal froth-benchmark leader falls from AP 0.519 to 0.125, all six models trained in the repository degrade without exception (mean delta -0.243) and five of the seven classical methods improve, at a classical mean delta of +0.071. The two that do not are named rather than averaged away. The marker-less immersion watershed was already at 0.017 on froth and returns 0.0 on the real images, a delta of -0.017, so the classical tier gains as a tier while its weakest member has nothing to gain. The second appeared when this lane was re-baked on 2026-08-01 after the C3 flooding surface was adopted: C3 falls from 0.297 to 0.216, because flooding the negated intensity assumes a bright specular highlight per bubble and a dark Plateau border between bubbles, and a cell nucleus has neither. It is recorded, not repaired, because that change was adopted on a froth source and confirmed on a froth reserve slice. C7, adopted the same day, moves the other way and rises from 0.233 to 0.301. The honest reading is narrow and worth stating exactly: the froth ranking is substantially a property of the generator, and nothing here yet demonstrates that any method is good at real froth. Nor does it show the converse, that the foundation model is better on froth: that dataset is its pretraining domain and it is playing at home, while the specialists are handed a different modality with their froth thresholds intact. What the test measures is robustness to domain shift. A later pre-registered evaluation on a fresh, previously unobserved real split of 72 samples put the same published ensemble at AP 0.045, materially below the 0.125 measured on the earlier 64-image split, while its synthetic score replicated within 0.005 on an untouched reserve slice: the domain-shift collapse is deeper than the first measurement suggested, not shallower.'}{' '}<Cite id="stringer2021cellpose" paren /></p>
+          ? 'La evaluación de transferencia ya entregó el resultado más incómodo del repositorio, y está publicado en lugar de omitido. Corridos sin cambios, con los ajustes calibrados en espuma sintética intactos, sobre 64 imágenes reales retenidas, los métodos no conservan el orden medido en datos sintéticos: el líder interno cae de AP 0.519 a 0.125, los seis modelos entrenados en el repositorio se degradan sin excepción (delta medio -0.243) y cinco de los siete flujos de procesamiento de imágenes mejoran (delta medio +0.071). Los dos que no mejoran se nombran en vez de promediarse. El watershed por inmersión sin marcadores pasa de 0.017 a 0.0. El watershed sembrado por reflejos cae de 0.297 a 0.216, porque inundar la intensidad negada supone un reflejo especular brillante por burbuja y un borde de Plateau oscuro entre burbujas; un núcleo celular no tiene ninguno. El watershed restringido por valles de lamela se mueve al revés y sube de 0.233 a 0.301. La lectura honesta es angosta: el orden sintético depende en buena parte del generador, y nada aquí demuestra todavía que algún método sea bueno en espuma real. Tampoco demuestra que el modelo fundacional sea mejor en espuma: el conjunto real adyacente pertenece a su dominio de preentrenamiento, mientras los especialistas reciben otra modalidad con sus umbrales de espuma intactos. Esta prueba mide robustez al cambio de dominio. Una evaluación posterior, prerregistrada, sobre 72 muestras reales frescas situó al mismo ensamble en AP 0.045, mientras su cifra sintética se replicó dentro de 0.005 en una reserva intacta: el desplome por cambio de dominio es más profundo de lo que sugería la primera medición.'
+          : 'The transfer evaluation has already produced the repository\'s most uncomfortable result, and it is published rather than omitted. Run unchanged, with settings calibrated on synthetic froth left intact, over 64 real held-out images, the methods do not preserve the ordering measured on synthetic data: the internal leader falls from AP 0.519 to 0.125, all six models trained in the repository degrade without exception (mean delta -0.243), and five of the seven image-processing pipelines improve (mean delta +0.071). The two that do not are named rather than averaged away. Marker-less immersion watershed moves from 0.017 to 0.0. Highlight-seeded watershed falls from 0.297 to 0.216 because flooding negated intensity assumes a bright specular highlight per bubble and a dark Plateau border between bubbles; a cell nucleus has neither. Lamella-valley constrained watershed moves the other way, from 0.233 to 0.301. The honest reading is narrow: the synthetic ordering depends substantially on the generator, and nothing here yet demonstrates that any method is good at real froth. Nor does it demonstrate that the foundation model is better on froth: the adjacent real set belongs to its pretraining domain, while the specialists receive another modality with their froth thresholds intact. This test measures robustness to domain shift. A later pre-registered evaluation over 72 fresh real samples put the same ensemble at AP 0.045, while its synthetic score replicated within 0.005 on an untouched reserve slice: the domain-shift collapse is deeper than the first measurement suggested.'}{' '}<Cite id="stringer2021cellpose" paren /></p>
 
         {/* Sources for the transfer figures above, all in this repository:
             docs/benchmark/02_real-domain-transfer.md (the 64 real held-out images, N1 0.519 -> 0.125,
@@ -498,7 +521,7 @@ function MeasurementChainFigure({ es, bench }: { es: boolean; bench: MethodBench
             <text x="0" y="20" className="dg-box-sub">{es ? 'muestras de test' : 'untouched test samples'}</text>
             <text x="172" y="20" textAnchor="end" className="dg-node-label">{bench ? int(bench.coverage.expected_test_samples) : DASH}</text>
             <text x="0" y="40" className="dg-box-sub">{es ? 'mejor AP de test medido' : 'best measured test AP'}</text>
-            <text x="172" y="40" textAnchor="end" className="dg-node-label">{num(bestTestAp)}</text>
+            <text x="172" y="40" textAnchor="end" className="dg-node-label">{num(bestTestAp, 3, es)}</text>
           </g>
           <text x="556" y="234" className="dg-edge-label">D10 · D50 · D90 · d32</text>
           <text x="556" y="252" className="dg-edge-label">{es ? 'luego AP, PQ, F frontera, W1' : 'then AP, PQ, boundary F, W1'}</text>
@@ -535,7 +558,7 @@ function ErrorModeFigure({ es, bench }: { es: boolean; bench: MethodBenchmarkDoc
     const micro = row.test?.micro;
     return int(micro ? micro[key] : null);
   };
-  const bf = (row: MethodBenchmarkRow | null): string => num(row?.test?.mean_boundary_fscore ?? null, 3);
+  const bf = (row: MethodBenchmarkRow | null): string => num(row?.test?.mean_boundary_fscore ?? null, 3, es);
 
   return (
     <Figure caption={es
@@ -648,8 +671,8 @@ function PipelineFigure({ es, bench }: { es: boolean; bench: MethodBenchmarkDoc 
           <rect x="578" y="18" width="176" height="88" rx="10" className="dg-box" />
           <text x="592" y="44" className="dg-box-title">{es ? 'escalera' : 'ladder'}</text>
           <text x="592" y="64" className="dg-box-sub">{bench ? int(bench.method_count) : DASH} {es ? 'métodos' : 'methods'}</text>
-          <text x="592" y="82" className="dg-box-sub">C1-C7 · L1-L7 · N1</text>
-          <text x="592" y="99" className="dg-note">{es ? 'clásico a fundacional' : 'classical to foundation'}</text>
+          <text x="592" y="82" className="dg-box-sub">{es ? 'procesamiento · redes · modelos fundacionales' : 'image processing · trained networks · foundation models'}</text>
+          <text x="592" y="99" className="dg-note">{es ? 'todos evaluados offline' : 'all evaluated offline'}</text>
         </g>
 
         {/* row 1 to row 2: the label ends 12 px to the left of the vertical arrow it annotates */}

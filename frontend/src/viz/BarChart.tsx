@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useShellLang } from '@fasl-work/caos-app-shell';
+import { displayNumber } from '../lib/numberFormat';
 
 /** One categorical bar. `ci` draws a low/high whisker; `mark` is a short badge appended to the label and drawn
  *  at the bar end; `sub` is a secondary right-aligned readout. Mirrors the shared RotorVitals/DispatchLab bar. */
@@ -16,7 +18,7 @@ export interface BarDatum {
  *  bars): hover/focus value-readout, a Fit vs From-0 baseline toggle, theme-aware via CSS vars, keyboard-operable
  *  and a screen-reader data table. Marks are drawn + labelled, never colour-only. */
 export function BarChart({
-  data, unit = '', valueFmt = (v) => v.toFixed(1), height, ariaLabel, defaultBaseline = 'fit', highlightKey, note,
+  data, unit = '', valueFmt, height, ariaLabel, defaultBaseline = 'fit', highlightKey, note,
 }: {
   data: BarDatum[];
   unit?: string;
@@ -27,6 +29,8 @@ export function BarChart({
   highlightKey?: string;
   note?: string;
 }) {
+  const es = useShellLang() === 'es';
+  const fmtValue = valueFmt ?? ((value: number) => displayNumber(value, 1, es));
   const hostRef = useRef<HTMLDivElement>(null);
   const [w, setW] = useState(600);
   const [baseline, setBaseline] = useState<'fit' | 'zero'>(defaultBaseline);
@@ -67,7 +71,7 @@ export function BarChart({
     a = baseline === 'zero' ? Math.min(0, lo) : Math.floor(a / step) * step;
     b = Math.ceil(b / step) * step;
     const tk: number[] = [];
-    for (let t = a; t <= b + step * 0.5; t += step) tk.push(+t.toFixed(6));
+    for (let t = a; t <= b + step * 0.5; t += step) tk.push(Math.round(t * 1e6) / 1e6);
     return { d0: a, d1: b, ticks: tk };
   }, [data, baseline]);
 
@@ -79,14 +83,14 @@ export function BarChart({
     <div ref={hostRef} style={{ width: '100%', position: 'relative' }}>
       <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', marginBottom: '0.25rem', flexWrap: 'wrap' }}>
         <div className="fs-seg" role="group" aria-label="axis baseline">
-          <button type="button" className={`chip${baseline === 'fit' ? ' on' : ''}`} onClick={() => setBaseline('fit')} aria-pressed={baseline === 'fit'}>Fit</button>
-          <button type="button" className={`chip${baseline === 'zero' ? ' on' : ''}`} onClick={() => setBaseline('zero')} aria-pressed={baseline === 'zero'}>From 0</button>
+          <button type="button" className={`fs-chip${baseline === 'fit' ? ' fs-on' : ''}`} onClick={() => setBaseline('fit')} aria-pressed={baseline === 'fit'}>Fit</button>
+          <button type="button" className={`fs-chip${baseline === 'zero' ? ' fs-on' : ''}`} onClick={() => setBaseline('zero')} aria-pressed={baseline === 'zero'}>From 0</button>
         </div>
-        {broken && <span className="fs-hint small" style={{ opacity: 0.8 }}>axis starts at {valueFmt(d0)}{unit ? ` ${unit}` : ''}</span>}
+        {broken && <span className="fs-hint fs-small" style={{ opacity: 0.8 }}>axis starts at {fmtValue(d0)}{unit ? ` ${unit}` : ''}</span>}
         {clampedActive != null && (
-          <span className="fs-hint small mono" style={{ marginLeft: 'auto' }}>
-            {data[clampedActive].label}: <b>{valueFmt(data[clampedActive].value)}{unit ? ` ${unit}` : ''}</b>
-            {data[clampedActive].ci && <> ({valueFmt(data[clampedActive].ci![0])}-{valueFmt(data[clampedActive].ci![1])})</>}
+          <span className="fs-hint fs-small fs-mono" style={{ marginLeft: 'auto' }}>
+            {data[clampedActive].label}: <b>{fmtValue(data[clampedActive].value)}{unit ? ` ${unit}` : ''}</b>
+            {data[clampedActive].ci && <> ({fmtValue(data[clampedActive].ci![0])}-{fmtValue(data[clampedActive].ci![1])})</>}
           </span>
         )}
       </div>
@@ -102,7 +106,7 @@ export function BarChart({
           return (
             <g key={`t${i}`}>
               <line x1={x} y1={padT} x2={x} y2={svgH - padB} stroke="var(--color-border)" strokeWidth={0.5} opacity={0.6} />
-              <text x={x} y={svgH - padB + 14} textAnchor="middle" fill="var(--color-fg-faint)">{abbrev(t)}</text>
+              <text x={x} y={svgH - padB + 14} textAnchor="middle" fill="var(--color-fg-faint)">{abbrev(t, es)}</text>
             </g>
           );
         })}
@@ -120,7 +124,7 @@ export function BarChart({
               key={b.key}
               tabIndex={0}
               role="button"
-              aria-label={`${b.label}: ${valueFmt(b.value)}${unit ? ` ${unit}` : ''}${b.mark ? `, ${b.mark}` : ''}`}
+              aria-label={`${b.label}: ${fmtValue(b.value)}${unit ? ` ${unit}` : ''}${b.mark ? `, ${b.mark}` : ''}`}
               onMouseEnter={() => setActive(i)}
               onFocus={() => setActive(i)}
               onBlur={() => setActive(null)}
@@ -143,19 +147,19 @@ export function BarChart({
                 </g>
               )}
               <text x={Math.min(w - 2, bx + 5)} y={cy + 3} textAnchor="start" fill="var(--color-fg)" fontWeight={isActive ? 700 : 400}>
-                {abbrev(b.value)}{b.sub ? ` ${b.sub}` : ''}
+                {abbrev(b.value, es)}{b.sub ? ` ${b.sub}` : ''}
               </text>
             </g>
           );
         })}
       </svg>
 
-      {note && <p className="fs-hint small" style={{ marginTop: '0.2rem' }}>{note}</p>}
+      {note && <p className="fs-hint fs-small" style={{ marginTop: '0.2rem' }}>{note}</p>}
 
       <table style={srOnly}>
         <caption>{ariaLabel}</caption>
         <thead><tr><th>Category</th><th>Value{unit ? ` (${unit})` : ''}</th></tr></thead>
-        <tbody>{data.map((b) => <tr key={b.key}><th scope="row">{b.label}{b.mark ? ` ${b.mark}` : ''}</th><td>{valueFmt(b.value)}</td></tr>)}</tbody>
+        <tbody>{data.map((b) => <tr key={b.key}><th scope="row">{b.label}{b.mark ? ` ${b.mark}` : ''}</th><td>{fmtValue(b.value)}</td></tr>)}</tbody>
       </table>
     </div>
   );
@@ -171,14 +175,14 @@ function niceStep(raw: number): number {
   return s * p;
 }
 
-function abbrev(v: number): string {
+function abbrev(v: number, es: boolean): string {
   if (!Number.isFinite(v)) return '--';
   const a = Math.abs(v);
-  if (a >= 1e6) return (v / 1e6).toFixed(a >= 1e7 ? 0 : 1) + 'M';
-  if (a >= 1e3) return (v / 1e3).toFixed(a >= 1e4 ? 0 : 1) + 'k';
-  if (a >= 10) return v.toFixed(0);
-  if (a >= 1) return v.toFixed(1);
-  return v.toFixed(2);
+  if (a >= 1e6) return displayNumber(v / 1e6, a >= 1e7 ? 0 : 1, es) + 'M';
+  if (a >= 1e3) return displayNumber(v / 1e3, a >= 1e4 ? 0 : 1, es) + 'k';
+  if (a >= 10) return displayNumber(v, 0, es);
+  if (a >= 1) return displayNumber(v, 1, es);
+  return displayNumber(v, 2, es);
 }
 
 function truncate(s: string, n: number): string {

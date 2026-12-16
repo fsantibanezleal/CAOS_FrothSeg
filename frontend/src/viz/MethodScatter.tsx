@@ -13,6 +13,7 @@
  *  encoding, and it is doubled with shape as well as colour so it survives colour-blindness and
  *  greyscale printing. The selected method is ringed and directly labelled.
  */
+import { displayNumber } from '../lib/numberFormat';
 interface MethodPoint {
   id: string;
   name: string;
@@ -27,7 +28,7 @@ interface MethodPoint {
    deuteranopia, which is below the floor even with the shape encoding these marks already carry.
    Validated with the palette validator in both modes; the light steps are darker steps of the
    same hues, chosen for the light surface rather than reused from dark. */
-const FAMILY_ORDER = ['classical', 'trained', 'foundation model', 'research model'];
+const FAMILY_ORDER = ['image processing', 'task-trained', 'foundation model', 'research model'];
 
 export function MethodScatter({
   points, selectedId, onSelect, es, ariaLabel,
@@ -64,7 +65,7 @@ export function MethodScatter({
           return (
             <g key={f}>
               <line x1={PAD.l} x2={W - PAD.r} y1={y(v)} y2={y(v)} className="fs-scatter-grid" />
-              <text x={PAD.l - 7} y={y(v) + 3.5} textAnchor="end" className="fs-scatter-tick">{v.toFixed(2)}</text>
+              <text x={PAD.l - 7} y={y(v) + 3.5} textAnchor="end" className="fs-scatter-tick">{displayNumber(v, 2, es)}</text>
             </g>
           );
         })}
@@ -80,13 +81,13 @@ export function MethodScatter({
           return (
             <g
               key={p.id}
-              className={`fs-scatter-pt fam-${familyIndex}${on ? ' on' : ''}`}
+              className={`fs-scatter-pt fam-${familyIndex}${on ? ' fs-on' : ''}`}
               onClick={() => onSelect(p.id)}
               role="button"
               tabIndex={0}
               onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelect(p.id); } }}
             >
-              <title>{`${p.id} ${p.name} · AP ${p.ap.toFixed(3)} · ${p.ms.toFixed(1)} ms · ${p.family}`}</title>
+              <title>{`${p.name} · AP ${displayNumber(p.ap, 3, es)} · ${displayNumber(p.ms, 1, es)} ms · ${familyLabel(p.family, es)}`}</title>
               {/* Shape doubles the family encoding so it is never colour-alone. */}
               {familyIndex === 0 && <circle cx={cx} cy={cy} r={5} />}
               {familyIndex === 1 && <rect x={cx - 4.4} y={cy - 4.4} width={8.8} height={8.8} rx={1.5} />}
@@ -94,7 +95,7 @@ export function MethodScatter({
               {familyIndex === 3 && <path d={`M${cx},${cy - 6} L${cx + 5.4},${cy + 4} L${cx - 5.4},${cy + 4} Z`} />}
               {on && <circle cx={cx} cy={cy} r={10} className="fs-scatter-ring" />}
               {(on || p.ap >= 0.4) && (
-                <text x={cx + 10} y={cy + 3.5} className="fs-scatter-label">{p.id}</text>
+                <text x={cx + 10} y={cy + 3.5} className="fs-scatter-label">{p.name}</text>
               )}
             </g>
           );
@@ -117,8 +118,8 @@ export function MethodScatter({
 }
 
 function familyLabel(family: string, es: boolean): string {
-  if (family === 'classical') return es ? 'clásico' : 'classical';
-  if (family === 'trained') return es ? 'entrenado' : 'trained';
+  if (family === 'image processing') return es ? 'procesamiento de imagen' : 'image processing';
+  if (family === 'task-trained') return es ? 'entrenado para la tarea' : 'task-trained';
   if (family === 'foundation model') return es ? 'fundacional' : 'foundation';
   return es ? 'investigación' : 'research';
 }

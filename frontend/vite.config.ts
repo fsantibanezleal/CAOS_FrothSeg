@@ -26,5 +26,9 @@ export default defineConfig({
   // pre-bundling avoids the resolver choking on the wasm/worker entry points.
   optimizeDeps: { exclude: ['@huggingface/transformers'] },
   build: { target: 'esnext', outDir: 'dist', sourcemap: false },
-  test: { environment: 'node', globals: true },
+  test: {
+    environment: 'node',
+    globals: true,
+    include: ['src/**/*.test.ts', 'src/**/*.test.tsx'],
+  },
 });
