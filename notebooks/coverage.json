@@ -1,0 +1,98 @@
+{
+  "methods": {
+    "C1": [
+      "01-froth-evidence/02-watershed-separation.ipynb",
+      "01-froth-evidence/03-published-method-comparison.ipynb"
+    ],
+    "C2": [
+      "01-froth-evidence/02-watershed-separation.ipynb",
+      "01-froth-evidence/03-published-method-comparison.ipynb"
+    ],
+    "C3": [
+      "01-froth-evidence/02-watershed-separation.ipynb",
+      "01-froth-evidence/03-published-method-comparison.ipynb"
+    ],
+    "C4": [
+      "01-froth-evidence/02-watershed-separation.ipynb",
+      "01-froth-evidence/03-published-method-comparison.ipynb"
+    ],
+    "C5": [
+      "01-froth-evidence/02-watershed-separation.ipynb",
+      "01-froth-evidence/03-published-method-comparison.ipynb"
+    ],
+    "C6": [
+      "01-froth-evidence/02-watershed-separation.ipynb",
+      "01-froth-evidence/03-published-method-comparison.ipynb"
+    ],
+    "C7": [
+      "01-froth-evidence/02-watershed-separation.ipynb",
+      "01-froth-evidence/03-published-method-comparison.ipynb"
+    ],
+    "L1": [
+      "01-froth-evidence/03-published-method-comparison.ipynb"
+    ],
+    "L2": [
+      "01-froth-evidence/03-published-method-comparison.ipynb"
+    ],
+    "L3": [
+      "01-froth-evidence/03-published-method-comparison.ipynb"
+    ],
+    "L4": [
+      "01-froth-evidence/03-published-method-comparison.ipynb"
+    ],
+    "L5": [
+      "01-froth-evidence/03-published-method-comparison.ipynb"
+    ],
+    "L6": [
+      "01-froth-evidence/03-published-method-comparison.ipynb"
+    ],
+    "L7": [
+      "01-froth-evidence/03-published-method-comparison.ipynb"
+    ],
+    "BS-1": [
+      "01-froth-evidence/04-lamellastar-evidence.ipynb"
+    ]
+  },
+  "contracts": {
+    "derived-artifact": [
+      "01-froth-evidence/02-watershed-separation.ipynb",
+      "01-froth-evidence/03-published-method-comparison.ipynb",
+      "01-froth-evidence/04-lamellastar-evidence.ipynb"
+    ],
+    "model-release": [
+      "01-froth-evidence/03-published-method-comparison.ipynb",
+      "01-froth-evidence/04-lamellastar-evidence.ipynb"
+    ]
+  },
+  "stages": {
+    "generate": [
+      "01-froth-evidence/02-watershed-separation.ipynb",
+      "01-froth-evidence/03-published-method-comparison.ipynb"
+    ],
+    "preprocess": [
+      "01-froth-evidence/02-watershed-separation.ipynb",
+      "01-froth-evidence/03-published-method-comparison.ipynb"
+    ],
+    "feature_extraction": [
+      "01-froth-evidence/02-watershed-separation.ipynb",
+      "01-froth-evidence/03-published-method-comparison.ipynb"
+    ],
+    "train": [
+      "01-froth-evidence/02-watershed-separation.ipynb",
+      "01-froth-evidence/03-published-method-comparison.ipynb"
+    ],
+    "infer": [
+      "01-froth-evidence/02-watershed-separation.ipynb",
+      "01-froth-evidence/03-published-method-comparison.ipynb"
+    ],
+    "evaluate": [
+      "01-froth-evidence/02-watershed-separation.ipynb",
+      "01-froth-evidence/03-published-method-comparison.ipynb"
+    ],
+    "export": [
+      "01-froth-evidence/02-watershed-separation.ipynb",
+      "01-froth-evidence/03-published-method-comparison.ipynb"
+    ]
+  },
+  "packages": {}
+}

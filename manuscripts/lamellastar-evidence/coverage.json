@@ -1,0 +1,13 @@
+{
+  "kind": "manuscript",
+  "title_support": [
+    "tab:paper-main-results",
+    "fig:paper-uncertainty"
+  ],
+  "methods": {},
+  "contracts": {},
+  "claims": {
+    "BS-1": "sec:paper-lamellastar",
+    "NC-1": "sec:paper-evidence-protocol"
+  }
+}

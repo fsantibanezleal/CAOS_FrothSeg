@@ -1,0 +1,29 @@
+{
+  "kind": "technical-report",
+  "title_support": [
+    "tab:report-main-results",
+    "fig:report-domain-boundary"
+  ],
+  "methods": {
+    "C1": "sec:method-otsu",
+    "C2": "sec:method-immersion",
+    "C3": "sec:method-marker",
+    "C4": "sec:method-distance",
+    "C5": "sec:method-hmin",
+    "C6": "sec:method-slic",
+    "C7": "sec:method-valley",
+    "L1": "sec:method-unet",
+    "L2": "sec:method-deep-marker",
+    "L3": "sec:method-gc",
+    "L4": "sec:method-stardist",
+    "L5": "sec:method-cellpose",
+    "L6": "sec:method-yolo",
+    "L7": "sec:method-sam",
+    "BS-1": "sec:method-lamellastar"
+  },
+  "contracts": {
+    "derived-artifact": "sec:contract-derived",
+    "model-release": "sec:contract-model"
+  },
+  "claims": {}
+}
