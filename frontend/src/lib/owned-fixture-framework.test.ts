@@ -43,7 +43,7 @@ function sources() {
 function toolchain() {
   const require = createRequire(import.meta.url); const packagePath = require.resolve('vitest/package.json');
   const packageBytes = bounded(packagePath, 16_384); const pkg = object(JSON.parse(packageBytes.toString('utf8')));
-  expect(pkg.name).toBe('vitest'); expect(pkg.version).toBe('5.0.3'); expect(object(pkg.bin).vitest).toBe('./vitest.mjs');
+  expect(pkg.name).toBe('vitest'); expect(pkg.version).toBe('4.1.10'); expect(object(pkg.bin).vitest).toBe('./vitest.mjs');
   expect(object(object(object(pkg.exports)['.']).import).default).toBe('./dist/index.js');
   const root = dirname(packagePath); const cli = resolve(root, 'vitest.mjs'); const api = resolve(root, 'dist/index.js');
   return { cli, api, bindings: [packagePath, cli, api].map((path) => ({ path, sha256: sha(bounded(path, 16_384)) })) };
