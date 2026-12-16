@@ -8,7 +8,7 @@
     "dev": "vite",
     "prebuild": "node copy-data.mjs",
     "build": "tsc --noEmit && vite build",
-    "postbuild": "node create-spa-routes.mjs",
+    "postbuild": "node create-spa-routes.mjs && node scripts/materialize-routes.mjs",
     "preview": "vite preview",
     "test": "node --test --test-concurrency=1 scripts/codegen-compatibility.test.mjs scripts/normalize-contract-document.test.mjs && vitest run",
     "check:story": "node scripts/check_story_mode.mjs",
