@@ -87,12 +87,14 @@ def declare_binary(repo: Path, glob: str, rel: str, payload: bytes) -> None:
     catalog = repo / CATALOG
     text = catalog.read_text(encoding="utf-8")
     if f"| {DOCUMENT_ROW} |" not in text:
-        text += (
+        row = (
             f"| {DOCUMENT_ROW} | 1.0.0 | tests/adversarial/test_guard_gaps_0_09_0.py | - | - | {glob} | "
             "tests/adversarial/test_guard_gaps_0_09_0.py | tests/adversarial/test_guard_gaps_0_09_0.py | "
             "missing: the planted binary is unavailable | fixture:plant | bytes | "
             "tests/adversarial/test_guard_gaps_0_09_0.py | real |\n"
         )
+        assert "\n## History" in text
+        text = text.replace("\n## History", f"\n{row}\n## History", 1)
         catalog.write_text(text, encoding="utf-8")
     else:
         set_cell(repo, CATALOG, DOCUMENT_ROW, DOCUMENTS, glob)

@@ -10,4 +10,4 @@ Build from the document's folder with `latexmk -pdf -interaction=nonstopmode -ha
 
 Run `python scripts/check_manuscript_depth.py --report` and the existing metadata/voice/publication checks before release. A copied, unfilled blueprint must fail the authored-content check. The mechanical floors are 12,000/7,000 prose words, 25/12 display equations, 10/6 figures, 8/4 tables, 30/25 cited references and 3/1 algorithms for report/paper. They supplement the full required structure, section depth, method/contract/contribution coverage and independent scientific/content/visual review. Counts do not establish novelty or correctness.
 
-The frozen [source manifest](../../tests/fixtures/manuscript-depth/source.json) binds the authored FrothSeg manuscript sources used by the adversarial gate. It is test evidence only, not a publication record or an independent scientific qualification.
+The adversarial suite binds the authored FrothSeg manuscript sources to a frozen hash manifest. That manifest is test evidence only, not a publication record or an independent scientific qualification.
