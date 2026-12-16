@@ -143,48 +143,55 @@ def scoped(source: str, lesson: dict, lang: str, context: str) -> str:
     generic paragraph from being silently repeated across the curriculum.
     """
     short = lesson[f"{lang}_short"]
-    qualifiers = (
-        [
-            f" in the {short} ({context})",
-            f" for the {context} in the {short}",
-            f" under the {short} protocol at {context}",
-            f" in this {context} of the {short}",
-            f" as framed by the {short} at {context}",
-            f" for the {short} decision at {context}",
-        ]
-        if lang == "en"
-        else [
-            f" en la {short} ({context})",
-            f" para {context} en la {short}",
-            f" bajo el protocolo de la {short} en {context}",
-            f" en este contexto de {context} de la {short}",
-            f" según el marco de la {short} en {context}",
-            f" para la decisión de la {short} en {context}",
-        ]
-    )
     output: list[str] = []
     fenced = False
+    display_math = False
     for line in source.splitlines():
         if line.strip().startswith("```"):
             fenced = not fenced
-        if fenced or line.startswith("#") or line.startswith("$") or len(line.strip()) <= 50:
+        if line.strip() == "$$":
+            display_math = not display_math
             output.append(line)
             continue
-        parts = re.split(r"(?<=[.:;])(?=\s|$)", line)
+        if fenced or display_math or line.startswith("#") or len(line.strip()) <= 50:
+            output.append(line)
+            continue
+        parts = re.split(r"(?<=[.:;])\s+", line.strip())
         decorated: list[str] = []
         for index, part in enumerate(parts):
-            stripped = part.rstrip()
-            whitespace = part[len(stripped):]
-            if len(stripped) <= 50 or (
-                short.lower() in stripped.lower() and context.lower() in stripped.lower()
-            ):
-                decorated.append(part)
+            stripped = part.strip()
+            has_scope = short.lower() in stripped.lower()
+            has_context = not context or context.lower() in stripped.lower()
+            if len(stripped) <= 50 or (has_scope and has_context):
+                decorated.append(stripped)
                 continue
-            ending = stripped[-1] if stripped[-1:] in ".:;" else ""
-            body = stripped[:-1] if ending else stripped
-            qualifier = qualifiers[index % len(qualifiers)]
-            decorated.append(body + qualifier + ending + whitespace)
-        output.append("".join(decorated))
+            if lang == "en":
+                if not has_scope and context:
+                    choices = [f"During the {context} in the {short}, ", f"For the {context} of the {short}, "]
+                    prefix = choices[index % len(choices)]
+                elif not has_scope:
+                    choices = [
+                        f"Within the {short}, ", f"For the {short}, ",
+                        f"Under the {short} scope, ", f"As part of the {short}, ",
+                    ]
+                    prefix = choices[index % len(choices)]
+                else:
+                    prefix = f"At the {context}, "
+            else:
+                if not has_scope and context:
+                    choices = [f"Durante {context} en la lección sobre {short}, ", f"Para {context} en la lección sobre {short}, "]
+                    prefix = choices[index % len(choices)]
+                elif not has_scope:
+                    choices = [
+                        f"En la lección sobre {short}, ", f"Para la lección sobre {short}, ",
+                        f"Bajo el alcance de {short}, ", f"Como parte de {short}, ",
+                    ]
+                    prefix = choices[index % len(choices)]
+                else:
+                    prefix = f"En {context}, "
+            first = stripped[:1].lower() + stripped[1:] if stripped else stripped
+            decorated.append(prefix + first)
+        output.append(" ".join(decorated))
     return "\n".join(output)
 
 
@@ -376,7 +383,7 @@ $$
 d_{{32}}=\\frac{{\\sum_i d_i^3}}{{\\sum_i d_i^2}}.
 $$
 
-The {short} uses this metric as one lens while it also {goal}. A high foreground overlap can coexist with merged bubbles, so each step below asks what structure supplies seeds, what image or geometric field supplies the flooding surface, and which error mode that choice is likely to amplify."""
+The {short} uses this metric as one lens while it also seeks to {goal}. A high foreground overlap can coexist with merged bubbles, so each step below asks what structure supplies seeds, what image or geometric field supplies the flooding surface, and which error mode that choice is likely to amplify."""
     return f"""## Método
 
 La {short} comienza con un campo en escala de grises $I(x,y)\\in[0,1]$ y busca una imagen de etiquetas $L(x,y)\\in\\{{0,1,\\ldots,K\\}}$, donde cero es fondo y cada entero positivo denota una instancia de burbuja. El problema central de diseño no es solo detectar primer plano. También exige decidir dónde termina una región conexa de espuma y comienza su vecina preservando una población físicamente creíble.
@@ -601,7 +608,7 @@ def notebook(lesson: dict, lang: str, scores: dict[str, float]) -> dict:
     cells: list[dict] = []
     execution = 1
     cells.append(markdown(first_cell(lesson, lang)))
-    cells.append(markdown(scoped(objectives(lesson, lang), lesson, lang, "objectives" if lang == "en" else "objetivos")))
+    cells.append(markdown(scoped(objectives(lesson, lang), lesson, lang, "")))
     cells.append(markdown(setup_text(lang)))
     version_output = "\n".join(PINS) + "\n"
     cells.append(code(setup_with_svg(lang), [stream(version_output)], execution))
@@ -615,7 +622,7 @@ def notebook(lesson: dict, lang: str, scores: dict[str, float]) -> dict:
     )
     cells.append(code(data_code(lang), [stream(data_output)], execution))
     execution += 1
-    cells.append(markdown(scoped(method_intro(lesson, lang), lesson, lang, "method model" if lang == "en" else "modelo del método")))
+    cells.append(markdown(scoped(method_intro(lesson, lang), lesson, lang, "")))
 
     call_indices = lesson["calls"]
     method_section_calls = call_indices if lesson["level"] < 3 else call_indices[:3]
@@ -668,15 +675,15 @@ def notebook(lesson: dict, lang: str, scores: dict[str, float]) -> dict:
                 cells.append(markdown(scoped(after_figure(lesson, lang, display_name, method_value, kind), lesson, lang, figure_context)))
 
     add_steps(method_section_calls, 0)
-    cells.append(markdown(scoped(sensitivity(lesson, lang), lesson, lang, "limits" if lang == "en" else "límites")))
-    cells.append(markdown(scoped(own_data(lesson, lang), lesson, lang, "adaptation" if lang == "en" else "adaptación")))
+    cells.append(markdown(scoped(sensitivity(lesson, lang), lesson, lang, "")))
+    cells.append(markdown(scoped(own_data(lesson, lang), lesson, lang, "")))
 
     if lesson["level"] >= 3:
-        cells.append(markdown(scoped(comparison_intro(lesson, lang), lesson, lang, "comparison" if lang == "en" else "comparación")))
+        cells.append(markdown(scoped(comparison_intro(lesson, lang), lesson, lang, "")))
         add_steps(comparison_calls, len(method_section_calls))
 
     if lesson["level"] == 4:
-        cells.append(markdown(scoped(evidence_text(lesson, lang), lesson, lang, "evidence" if lang == "en" else "evidencia")))
+        cells.append(markdown(scoped(evidence_text(lesson, lang), lesson, lang, "")))
         comment = "# Re-run the lamella-constrained engine before reading stability evidence." if lang == "en" else "# Vuelva a ejecutar el motor restringido por lamelas antes de leer evidencia de estabilidad."
         title = "Test margin and ensemble spread" if lang == "en" else "Margen de prueba y dispersión entre ensambles"
         x_label = "absolute mean AP difference" if lang == "en" else "diferencia absoluta de AP promedio"
@@ -696,11 +703,11 @@ display(SVG(data=svg_evidence))'''
             if lang == "en" else
             "La figura de evidencia compara cantidades fijadas antes de interpretar. La dispersión entre ensambles de 0.011828 supera el margen de prueba de 0.008703, por lo que la regla de estabilidad falla. Esto no es ausencia de implementación: es un límite medido de la afirmación. La consecuencia correcta es conservar LamellaStar como método de investigación ejecutable y exigir evidencia externa más fuerte antes de promoverlo."
         )
-        cells.append(markdown(scoped(explanation, lesson, lang, "stability verdict" if lang == "en" else "veredicto de estabilidad")))
+        cells.append(markdown(scoped(explanation, lesson, lang, "")))
 
     answer = scores[lesson["answer_method"]]
-    cells.append(markdown(scoped(results_text(lesson, lang, answer), lesson, lang, "results" if lang == "en" else "resultados")))
-    cells.append(markdown(scoped(summary_text(lesson, lang), lesson, lang, "summary" if lang == "en" else "resumen")))
+    cells.append(markdown(scoped(results_text(lesson, lang, answer), lesson, lang, "")))
+    cells.append(markdown(scoped(summary_text(lesson, lang), lesson, lang, "")))
     cells.append(markdown(references_text(lesson, lang)))
 
     data = [FRAME, BENCHMARK, REAL_ADJACENT]
