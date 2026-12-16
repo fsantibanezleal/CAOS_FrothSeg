@@ -10,6 +10,10 @@ def test_committed_source_registry_is_valid():
     sources = load_source_registry(Path("manifests/source-registry.json"))
     assert sources["frothseg-synthetic-v2"].scoreable is True
     assert sources["kaggle-froth-bubbles"].access == "blocked-license-unknown"
+    assert sources["peng-2026-froth-boundaries"].license == "UNKNOWN"
+    assert sources["peng-2026-froth-boundaries"].scoreable is False
+    assert sources["sungun-copper-froth-code"].access == "blocked-images-not-distributed"
+    assert sources["sungun-copper-froth-code"].scoreable is False
 
 
 def test_adversarial_real_coco_import_requires_grouping_and_calibration(tmp_path):

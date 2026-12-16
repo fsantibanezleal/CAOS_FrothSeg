@@ -32,6 +32,42 @@
       "domain": "froth"
     },
     {
+      "source_id": "peng-2026-froth-boundaries",
+      "title": "Feature extraction of static foam images dataset and boundary maps",
+      "kind": "real-boundary-annotated",
+      "license": "UNKNOWN",
+      "access": "open-files-license-missing",
+      "redistribution": "forbidden",
+      "url": "https://github.com/LDG229/data",
+      "scoreable": false,
+      "calibration_required": false,
+      "license_verification": {
+        "checked_on": "2026-12-16",
+        "method": "PLOS ONE data availability statement plus GitHub repository metadata and recursive tree API",
+        "reported_license": "No repository or dataset license declared",
+        "conclusion": "The repository exposes U-Net code, froth images, boundary masks, a checkpoint, and results, but public access is not a reuse grant. The files cannot enter training, evaluation, redistribution, or a scored lane without a license from the rights holder."
+      },
+      "domain": "froth"
+    },
+    {
+      "source_id": "sungun-copper-froth-code",
+      "title": "Copper froth segmentation reproduction code",
+      "kind": "real-data-unavailable",
+      "license": "DATA-NOT-DISTRIBUTED",
+      "access": "blocked-images-not-distributed",
+      "redistribution": "forbidden",
+      "url": "https://github.com/RezaDadbin/copper-froth-segmentation",
+      "scoreable": false,
+      "calibration_required": false,
+      "license_verification": {
+        "checked_on": "2026-12-16",
+        "method": "Repository README and license reviewed separately for code and image data",
+        "reported_license": "MIT for code; Sungun copper-company images are not distributed",
+        "conclusion": "The implementation can inform method research under its code license, but it supplies no image dataset and cannot provide training or held-out froth evidence."
+      },
+      "domain": "froth"
+    },
+    {
       "source_id": "bbbc038-dsb2018",
       "title": "BBBC038v1 / Data Science Bowl 2018 nuclei instance segmentation",
       "kind": "real-adjacent-domain",
@@ -59,8 +95,8 @@
     }
   ],
   "froth_source_search": {
-    "checked_on": "2026-07-28",
-    "conclusion": "No openly licensed, real, per-bubble-annotated froth dataset exists in public repositories. Every froth candidate is unlicensed (Kaggle), non-commercial (Roboflow, dropped on instruction), or paywalled (IEEE DataPort). Zenodo returns no froth segmentation dataset at all. Froth imagery is operational plant data and plants do not publish it.",
+    "checked_on": "2026-12-16",
+    "conclusion": "No openly licensed, real, per-bubble-annotated froth dataset was available among the reviewed public sources. The December refresh found public froth images and boundary maps in LDG229/data, but the repository declares no license; the Sungun reproduction repository licenses code while withholding its plant images. Earlier candidates remain unlicensed (Kaggle), non-commercial (Roboflow, dropped on instruction), or paywalled (IEEE DataPort), and the recorded Zenodo queries returned no froth segmentation dataset.",
     "consequence": "A genuine froth accuracy claim requires Felipe's own annotated frames. Fifty to a hundred from one cell, with a known camera and a real scale, beats any public alternative because the provenance and the licence are owned."
   }
 }
