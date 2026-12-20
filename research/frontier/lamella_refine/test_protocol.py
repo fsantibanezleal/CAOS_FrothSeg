@@ -344,7 +344,7 @@ def test_wrong_but_agreeing_surface_and_binding_are_refused():
         )
 
 
-def test_failure_rows_are_identical_finite_and_retained_in_all_arms():
+def test_failure_rows_are_identical_finite_and_never_dropped():
     arms = {
         name: _arm_rows(groups=2, **values)
         for name, values in {
@@ -428,7 +428,7 @@ def test_adversarial_concurrent_burn_has_exactly_one_winner(tmp_path):
     assert results.count("winner") == 1
 
 
-def test_access_order_requires_oracle_and_development_evidence(tmp_path, monkeypatch):
+def test_access_order_and_comparator_hashes_are_fail_closed(tmp_path, monkeypatch):
     called = []
     policy = StoragePolicy.testing(tmp_path)
     monkeypatch.setattr(StoragePolicy, "production", classmethod(lambda cls: policy))
@@ -533,6 +533,15 @@ def test_confirmation_overlap_and_contract_mutation_are_refused(tmp_path):
     rows[0]["spec"]["seed"] = 9_000_000
     with pytest.raises(ValueError, match="canonical"):
         _seal(tmp_path / "spec", rows)
+
+
+def test_adversarial_appearance_seed_overlap_is_refused(tmp_path):
+    protected = protected_key_sets()
+    for generation in ("working", "reserve_g1", "reserve_g2"):
+        rows = confirmation_plan()
+        rows[0]["appearance_seed"] = min(protected[generation]["appearance_seed"])
+        with pytest.raises(ValueError, match="appearance_seed"):
+            _seal(tmp_path / generation, rows)
 
 
 def test_manifest_and_archive_mutation_are_refused(tmp_path):

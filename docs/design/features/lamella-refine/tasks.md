@@ -1,8 +1,8 @@
 # LamellaRefine implementation tasks
 
 - [x] Declare BS-3, its adverse literature, fixed protocol, model-release slot, and gates before production code.
-- [ ] Write the red protocol tests named by requirements and adversarial validation.
-- [ ] Implement deterministic generation-3 manifest, four-key overlap proof, archive digest, and atomic sealed-unspent ledger.
+- [x] Write the red protocol tests named by requirements and adversarial validation.
+- [x] Implement deterministic generation-3 manifest, four-key overlap proof, archive digest, and atomic sealed-unspent ledger.
 - [x] Implement age-encrypted in-memory archive construction, the guarded single-use reader, exact shared failure-row constructor, canonical comparator hash binding, exclusive burn claim, and crash-injected seal/burn tests.
 - [ ] Generate and seal 8 groups per condition by 16 conditions by 2 appearances before any CUDA operation, without inspecting content.
 - [ ] Implement the calibration-only CPU seam oracle and falsification report.
