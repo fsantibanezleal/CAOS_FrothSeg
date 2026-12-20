@@ -148,7 +148,7 @@ python scripts/benchmark_sam2_video.py --output data/derived/temporal/sam2_1.jso
 python -m fslab.pipeline showcase --input data/derived --output <sandbox>
 
 # encode the five browser previews and register their hashes in showcase/manifest.json
-python scripts/build_sequence_videos.py --temp-root E:/_Temp/frothseg-sequence-videos
+python scripts/build_sequence_videos.py --temp-root "$CAOS_TEMP_ROOT/frothseg-sequence-videos"
 ```
 
 Pass a sandbox `--output-root` when probing. The canonical root is a release artifact.
