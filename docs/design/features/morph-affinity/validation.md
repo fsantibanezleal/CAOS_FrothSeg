@@ -1,0 +1,15 @@
+# MorphAffinity adversarial validation
+
+| requirement | adversarial check | gate |
+|---|---|---|
+| MA-001 | Mutate AffinityGraph admission/training code, a selected checkpoint, comparator failure-row code, generator code, or one runtime package version; require refusal before calibration or burn. | `research/frontier/morph_affinity/test_protocol.py::test_adversarial_execution_closure_or_environment_mutation_is_refused` |
+| MA-002 | Attempt to reconstruct a surface from public code and artifacts; require independent random plans and verify that no public JSON contains geometry seeds, appearance seeds, specifications, or plan rows. | `research/frontier/morph_affinity/test_protocol.py::test_adversarial_public_artifacts_disclose_no_reconstructible_plan` |
+| MA-003 | Reuse one identity or one working/prior/cross-surface seed; alter an internal plan after encryption; require creation or open-time refusal. | `research/frontier/morph_affinity/test_protocol.py::test_adversarial_overlap_or_internal_plan_mutation_is_refused` |
+| MA-004 | Supply multiple fragments, unassociated fragments, and Cellpose-only pixels; require only eligible AffinityGraph labels to merge and foreground support to remain identical. | `research/frontier/morph_affinity/test_selector.py::test_adversarial_repair_cannot_add_remove_or_reassign_foreground` |
+| MA-005 | Exercise learned-arm eligibility, native fallback, exact ties, empty masks, exceptions, and non-finite features; require the frozen order and fail-closed result. | `research/frontier/morph_affinity/test_selector.py::test_adversarial_selector_errors_and_nonfinite_features_fail_closed` |
+| MA-006 | Produce a null calibration and attempt a second grid; replace either surface after calibration; omit selected decisions or summaries; require terminal refusal. | `research/frontier/morph_affinity/test_protocol.py::test_adversarial_null_rerun_or_surface_replacement_is_refused` |
+| MA-007 | Improve AP while regressing one preservation metric, one condition, or one paired interval; require development rejection with all 256 cases retained. | `research/frontier/morph_affinity/test_admission.py::test_adversarial_partial_development_pass_is_refused` |
+| MA-008 | Race two burn processes, crash around the spent transition, delete access files, or attempt a second open; require exactly one capability and permanent refusal thereafter. | `research/frontier/morph_affinity/test_protocol.py::test_adversarial_concurrent_or_repeated_burn_is_refused` |
+| MA-009 | Raise after burn during decrypt, model load, CUDA, inference, or scoring; require a spent surface and one immutable negative-infrastructure/no-verdict result. | `research/frontier/morph_affinity/test_evaluator.py::test_adversarial_post_burn_failure_is_terminal_no_verdict_evidence` |
+| MA-010 | Return empty, malformed, exceptional, or non-finite predictions from each arm; require the registered empty-mask values or shared finite failure row with no dropped denominator. | `research/frontier/morph_affinity/test_selector.py::test_adversarial_empty_malformed_or_nonfinite_output_is_retained` |
+

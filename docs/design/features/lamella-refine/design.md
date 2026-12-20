@@ -9,14 +9,12 @@ BS-3 asks whether image-conditioned residual detail can correct exact lamella pl
 1. Freeze the preregistration and source/dataset/checkpoint hashes.
 2. Generate the fixed generation-3 archive without visual or numerical inspection; prove four-key overlap isolation and atomically seal it.
 3. Run the calibration-only CPU oracle. A failed mechanism ends BS-3 before CUDA.
-4. Exercise CUDA forward, loss, backward, checkpoint, resume, and decode.
-5. Train the first fixed member. Its kill rules decide whether members two and three are permitted.
-6. Freeze calibration once and score candidate, N1, and official Cellpose-SAM on development.
-7. Only a full development pass authorizes atomic confirmation-ledger burn and one common evaluation.
+4. Stop when the oracle fails any fixed clause. CUDA, training, development, and confirmation are prohibited after that result.
+5. Retain the compact negative mechanism evidence and keep the confirmation surface sealed-unspent.
 
 ## Model-release slot
 
-The planned research slot is governed by the existing `model-release` envelope but remains external and research-only until confirmation admission. Its compact document must bind candidate id and version, frozen N1 member hashes, source dataset hash, architecture/loss/seed/optimizer configuration, selected checkpoint hashes, resume history digest, calibration, official Cellpose run hash, confirmation seal/ledger hash, metric implementation, and verdict. Missing or mismatched fields refuse inference or promotion; no large field cache or checkpoint is committed merely to make the slot appear complete.
+The research slot is governed by the existing `model-release` envelope and remains external and research-only. Its compact negative document binds the candidate, frozen N1 identity, working surface, oracle configuration, confirmation seal, metric implementation, and failed verdict. The mechanism gate failed before any candidate checkpoint could exist, so no trained model-release document or registry row is permitted. Missing or mismatched evidence refuses inference or promotion; no large field cache or checkpoint is committed merely to make the slot appear complete.
 
 ## Evaluator contract
 

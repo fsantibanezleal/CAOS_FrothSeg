@@ -13,7 +13,11 @@ This catalog governs the two persisted artifact boundaries owned by FrothSeg. De
 
 | slot | governing contract | external evidence | promotion boundary | status |
 |---|---|---|---|---|
-| LamellaRefine BS-3 | model-release 1.0.0 plus `docs/design/features/lamella-refine/design.md` | `$CAOS_TRAINING_ROOT/n3-lamella-refine` | no promoted LamellaRefine model document or registry row may exist until every oracle, development, and fresh-confirmation clause in `research/frontier/lamella_refine/PREREGISTRATION.md` passes | preregistered, not admitted |
+| LamellaRefine BS-3 | model-release 1.0.0 plus `docs/design/features/lamella-refine/design.md` | `$CAOS_TRAINING_ROOT/n3-lamella-refine` | the failed exact-boundary mechanism gate prohibits training, confirmation access, and a registry row | retained negative mechanism result |
+| InstanceVector BS-4 | model-release 1.0.0 plus `research/frontier/instance_vector/PREREGISTRATION.md` | `$CAOS_TRAINING_ROOT/n4-instance-vector` | the failed exact-target mechanism gate prohibits training, confirmation access, and a registry row | retained negative mechanism result |
+| AffinityGraph BS-5 | model-release 1.0.0 plus `research/frontier/affinity_graph/PREREGISTRATION.md` | `$CAOS_TRAINING_ROOT/n5-affinity-graph` | failed morphometry, condition, and topology preservation prohibits confirmation access and a registry row | retained negative development result |
+| AffinityGuard BS-6 | derived-artifact 1.0.0 plus `research/frontier/affinity_guard/PREREGISTRATION.md` | compact feasibility evidence only | arithmetic infeasibility prohibits implementation, surface generation, and a registry row | retained negative design-feasibility result |
+| MorphAffinity BS-7 | model-release 1.0.0 and derived-artifact 1.0.0 plus `docs/design/features/morph-affinity/design.md` | `$CAOS_TRAINING_ROOT/n7-morph-affinity` | no registry row may exist until one-shot calibration, fresh development, and independent confirmation pass every fixed clause with valid custody and closure evidence | reviewed, implementation active, not admitted |
 
 ## History
 

@@ -1,6 +1,6 @@
 # LamellaRefine research admission
 
-Status: planned
+Status: implemented and concluded as a negative mechanism result before GPU execution
 
 | ID | Requirement | Gate |
 |---|---|---|

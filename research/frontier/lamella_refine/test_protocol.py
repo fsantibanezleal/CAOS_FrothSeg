@@ -671,3 +671,43 @@ def test_failed_study_cannot_promote_or_reassign_protected_data():
         assert_promotable({"passed": False}, reserve_owner="l2")
     with pytest.raises(RuntimeError, match="N2-owned"):
         assert_promotable({"passed": True}, reserve_owner="l2", requested_reserve="l2")
+
+
+# Named adversarial gates retained for SDD traceability after the mechanism-null conclusion.
+def test_adversarial_confirmation_overlap_or_unsealed_archive_is_refused(tmp_path):
+    test_confirmation_overlap_and_contract_mutation_are_refused(tmp_path)
+
+
+def test_adversarial_partial_oracle_pass_is_still_falsified():
+    baseline = _summary(0.52, 0.61, merges=60, splits=7)
+    partials = (
+        _summary(0.55744, 0.67, merges=59, splits=6),
+        _summary(0.58, 0.659, merges=59, splits=6),
+        _summary(0.58, 0.67, merges=60, splits=6),
+        _summary(0.58, 0.67, merges=59, splits=7),
+    )
+    assert all(not mechanism_admission(baseline, oracle)["passed"] for oracle in partials)
+
+
+def test_adversarial_resume_mismatch_is_refused():
+    test_training_resume_semantics_are_fail_closed("epoch-gap")
+
+
+def test_adversarial_crash_after_burn_cannot_reopen_confirmation(tmp_path):
+    test_access_crash_after_ledger_burns_surface_before_receipt(tmp_path)
+
+
+def test_adversarial_failed_candidate_or_l2_reuse_is_refused():
+    test_failed_study_cannot_promote_or_reassign_protected_data()
+
+
+def test_adversarial_failure_rows_are_identical_finite_and_never_dropped():
+    test_failure_rows_are_identical_finite_and_never_dropped()
+
+
+def test_adversarial_access_order_and_comparator_hashes_are_fail_closed(tmp_path, monkeypatch):
+    test_access_order_and_comparator_hashes_are_fail_closed(tmp_path, monkeypatch)
+
+
+def test_adversarial_atomic_ledger_crashes_preserve_one_valid_state(tmp_path):
+    test_atomic_ledger_crashes_preserve_one_valid_state(tmp_path)
