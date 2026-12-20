@@ -1,8 +1,10 @@
 # MorphAffinity fixed calibration, fresh-development, and confirmation protocol
 
-Status: frozen before N7 calibration, implementation, fresh-surface creation, or protected evaluation.
+Status: amended during pre-execution adversarial implementation review and frozen before any N7 calibration, fresh-surface creation, or protected evaluation.
 Candidate: N7 MorphAffinity selective consensus ensemble.
 Scope: controlled synthetic instance-segmentation evidence only; no plant-domain or universal claim.
+
+Amendment before first execution: the earlier public geometry-seed bases 9,000,000 and 10,000,000 are superseded. Because the renderer and truth generator are public repository code, fixed public seeds made the nominally encrypted holdouts exactly reconstructible and therefore made custody illusory. No N7 surface or calibration existed when this defect was found. The cryptographic-entropy custody contract in section 3 is the frozen replacement, and this amended preregistration hash is part of the executed closure.
 
 ## 1. Rationale after N5 and N6
 
@@ -24,12 +26,12 @@ Calibration runs once on all 64 working calibration cases. A configuration is el
 
 N7 binds N5 candidate identity SHA-256 `4220ff4e0ab02a5acfd781042c5dbdbb79f7a36f4bec2d3a326edebead6e7996`, every selected checkpoint hash, N5 decoder and inference-code hashes, and canonical N1 and Cellpose-SAM comparator bindings. Runtime verification recomputes every binding; agreeing metadata without matching files is refused.
 
-Before calibration, two independent age-encrypted archives are created and sealed under `$CAOS_TRAINING_ROOT/n7-morph-affinity`:
+Before calibration, two independent age-encrypted archives are created and sealed under `$CAOS_TRAINING_ROOT/n7-morph-affinity`. Each plan is generated only at seal time from the operating system cryptographic random-number generator. The plaintext plan, including all sample, group, geometry-seed, appearance-seed, and generator-spec records, exists only inside its encrypted archive. Public manifests retain only strong plan, generator, identity-set, overlap-proof, binding, code-closure, and ciphertext commitments; they never disclose reconstructible seeds or row/spec lists. The distinct archive decryption identities, not the entropy source, are externally owner-custodied.
 
-- generation 7 is fresh development: 16 conditions, 8 geometry groups per condition, 2 appearances per group, 128 groups and 256 images, geometry seeds starting at 9,000,000;
-- generation 8 is fresh confirmation with the same dimensions and geometry seeds starting at 10,000,000.
+- generation 7 is fresh development: 16 conditions, 8 high-entropy geometry groups per condition, 2 appearances per group, 128 groups and 256 images;
+- generation 8 is fresh confirmation with the same dimensions and an independently sampled high-entropy plan.
 
-Both surfaces require zero overlap in sample, group, geometry-seed, and appearance-seed identities with working data, generations 1 through 5, and each other. Generation 6 does not exist and its absence is recorded. Both archives, generator contracts, bindings, overlap proofs, candidate code closure, and distinct age recipients are sealed before calibration. Prior archives remain candidate-owned and unavailable.
+Both surfaces require zero overlap in sample, group, geometry-seed, and appearance-seed identities with working data, generations 1 through 5, and each other. Generation 6 does not exist and its absence is recorded. Each encrypted archive contains its complete private plan and commitments to the other surface's high-entropy identity sets. After its permanent single-use access claim, the decrypted plan, array identities, prior-surface overlap, and cross-surface commitments are reverified against the public sealed commitments before scoring. Both archives, generator contracts, bindings, overlap proofs, complete executed code closure, and distinct age recipients are sealed before calibration. Prior archives remain candidate-owned and unavailable.
 
 The fixed order is: seal generations 7 and 8; verify all identities; run one working-calibration grid; freeze the selector; atomically spend and open generation 7 once; run the development decision; atomically spend and open generation 8 once only if development passes.
 
