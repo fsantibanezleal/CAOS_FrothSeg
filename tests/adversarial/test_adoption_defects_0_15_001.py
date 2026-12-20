@@ -160,7 +160,7 @@ def test_adversarial_no_story_route_is_written_in_the_base_runner_or_story_check
         assert example not in story, f"check_story_mode.mjs holds the example's {example!r}"
 
 
-SDD_INPUTS = ("scripts/*.py", "docs/design", "tests", "data", "frontend/src/**/*.test.ts", "frontend/src/**/*.test.tsx",
+SDD_INPUTS = ("scripts/*.py", "docs/design", "tests", "data", "research", "frontend/src/**/*.test.ts", "frontend/src/**/*.test.tsx",
               "frontend/scripts", "requirements*.txt", "data-pipeline/requirements.txt", "content", "frontend/public/executive",
               "product.json", "deploy/TARGET", ".template-source")
 

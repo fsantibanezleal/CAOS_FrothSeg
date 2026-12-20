@@ -8,6 +8,8 @@
   "contracts": {},
   "claims": {
     "BS-1": "sec:paper-lamellastar",
+    "BS-2": "sec:paper-lamellastar",
+    "BS-3": "sec:paper-lamellastar",
     "NC-1": "sec:paper-evidence-protocol"
   }
 }

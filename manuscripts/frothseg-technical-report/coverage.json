@@ -19,7 +19,9 @@
     "L5": "sec:method-cellpose",
     "L6": "sec:method-yolo",
     "L7": "sec:method-sam",
-    "BS-1": "sec:method-lamellastar"
+    "BS-1": "sec:method-lamellastar",
+    "BS-2": "sec:method-lamellastar",
+    "BS-3": "sec:method-lamellastar"
   },
   "contracts": {
     "derived-artifact": "sec:contract-derived",

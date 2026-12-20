@@ -567,6 +567,28 @@ Three independently trained seeds are combined under the declared ensemble rule.
 Adjacent-domain AP of 0.0446 exposes a large transfer failure even though a synthetic reserve remains close to its expected controlled behavior. This pairing supports domain mismatch rather than a broken checkpoint, but microscopy remains distinct from flotation froth. The result directs future work toward authorized real-source calibration, illumination and scale variation, and preregistered acceptance thresholds instead of further optimizing a synthetic headline.
 
 The common evaluation retains overlap, panoptic, boundary, count, distribution, uncertainty, timing, memory, field, and artifact evidence for every case. Checkpoints and promoted labels are generated offline and linked by digest. A web replay can compare fields and failures but cannot retrain, recalibrate, or elevate the controlled result into plant evidence. LamellaStar remains a falsifiable research implementation whose current external-validity conclusion is negative.
+
+The proposal sequence is evaluated as a chain of falsifiable mechanisms rather than a leaderboard label. For candidate $k$, admission depends on a vector of clauses, not a single overlap score:
+\begin{equation}
+A_k=\mathbb{1}[\Delta\mathrm{AP}_k>m]\prod_j\mathbb{1}[g_{k,j}\geq 0],
+\end{equation}
+where $m$ is fixed before evaluation and $g_{k,j}$ contains boundary, size-distribution, topology, condition, and uncertainty preservation margins. A failed clause leaves $A_k=0$ even when another metric improves. This prevents a favorable topology count from concealing degraded instance overlap or boundary placement.
+
+Independent-group uncertainty is computed after averaging appearance variants inside each latent geometry group. For condition $c$ and resampled group indices $I_c^{(b)}$, the paired bootstrap statistic is
+\begin{equation}
+\Delta^{(b)}=\frac{1}{|C|}\sum_{c\in C}\frac{1}{|I_c^{(b)}|}\sum_{i\in I_c^{(b)}}\left(\overline{\mathrm{AP}}^{\mathrm{candidate}}_{c,i}-\overline{\mathrm{AP}}^{\mathrm{reference}}_{c,i}\right).
+\end{equation}
+The grouping is essential because two rendered appearances of one geometry are not independent experimental units. Together, the clause vector and grouped statistic distinguish a complete negative implementation from an absent experiment.
+
+\subsection{RadialLamella negative development study}
+\label{sec:method-radial-lamella}
+RadialLamella was implemented as a three-seed GPU study with a fixed 120-epoch trajectory, radial-distance targets, frozen calibration, checkpoint hashes, and interruption-safe external evidence. Its development mean AP was 0.07490625 against the reproduced LamellaStar value of 0.524. The candidate therefore failed before any test or reserve read. The retained result is an implemented negative experiment: selected topology counts improved, but overlap and condition stability did not satisfy the registered admission rule.
+
+The radial representation was intended to make instance ownership explicit around local centres, but the measured result shows that a geometrically interpretable target is not sufficient when centre evidence is unstable under glare, defocus, scale mixtures, and dense contacts. The run retained all fixed seeds, epoch histories, chosen checkpoints, calibration traces, hashes, and failure clauses. It did not replace a failed seed, widen a threshold search, or spend another protected split. Consequently, its low AP is scientifically informative: it localizes the failure to the proposed representation and decoding trajectory on the observed development surface rather than to missing compute, an incomplete implementation, or selective case removal.
+
+\subsection{LamellaRefine negative mechanism study}
+\label{sec:method-lamella-refine}
+LamellaRefine conditioned a zero-residual detail head on the source image and frozen LamellaStar fields. Before CUDA, a truth-guided calibration oracle tested whether exact seam substitution could provide enough headroom to justify training. Mean AP increased from 0.53165625 to 0.60553125, fine-froth merges fell from 65.5 to 45.5, and coarse-froth splits fell from 6.5 to 5.0. Exact-pixel boundary F nevertheless changed from 0.62330625 to 0.62054375, failing the preregistered requirement of a gain of at least 0.05. The study stopped before CUDA, training, development, test, reserve, or confirmation access; its encrypted generation-3 surface remains sealed and unopened.
 A gated encoder-decoder predicts foreground, boundary, distance, centre, and offset fields before deterministic watershed decoding. The full pathway is invoked by the offline registry and emits an integer label map whose zero value denotes background. The observed margin over the strongest published reference remains below measured ensemble spread.
 \begin{equation}\hat Y_{15}=D_{15}\!\left(F_{15}(N(X);\theta_{15}),\,\tau_{15}\right),\qquad \hat Y_{15}(p)\in\mathbb{N}_0.\end{equation}
 

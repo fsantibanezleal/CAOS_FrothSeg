@@ -47,7 +47,7 @@
     "confirmation_opened": false
   },
   "external_evidence": {
-    "root": "E:/_Training/FrothSeg/n3-lamella-refine",
+    "root": "$CAOS_TRAINING_ROOT/n3-lamella-refine",
     "report": "oracle-negative.json",
     "report_sha256": "815199f79da09a7c65c225b886989c3761e6933983399bc056ad211bfba2366b",
     "seal": "oracle-negative.seal.json",

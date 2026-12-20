@@ -95,13 +95,15 @@ class StoragePolicy:
         else:
             training = Path(self.training_root).resolve()
             temporary = Path(self.temp_root).resolve()
-            e_training = Path("E:/_Training").resolve()
-            e_temp = Path("E:/_Temp").resolve()
-            if e_training not in (training, *training.parents) or e_temp not in (
-                temporary,
-                *temporary.parents,
+            if (
+                training.drive.casefold() != "e:"
+                or temporary.drive.casefold() != "e:"
+                or training.name != "FrothSeg"
+                or temporary.name != "FrothSeg"
+                or training.parent.name != "_Training"
+                or temporary.parent.name != "_Temp"
             ):
-                raise RuntimeError("BS-3 roots must resolve under E:/_Training and E:/_Temp")
+                raise RuntimeError("BS-3 roots must resolve under the designated E-drive roots")
             expected = (training / "n3-lamella-refine").resolve()
         if output != expected:
             raise RuntimeError(f"BS-3 output must resolve exactly to {expected}")

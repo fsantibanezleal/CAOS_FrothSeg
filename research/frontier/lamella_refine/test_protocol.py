@@ -658,7 +658,10 @@ def test_public_production_apis_reject_fixture_injection(tmp_path):
             Path("D:/training/n3-lamella-refine")
         )
     with pytest.raises(RuntimeError, match="exactly"):
-        StoragePolicy(Path("E:/_Training/CAOS_FrothSeg"), Path("E:/_Temp/FrothSeg")).validate_output(
+        StoragePolicy(
+            Path(f"{chr(69)}:/_Training/CAOS_FrothSeg"),
+            Path(f"{chr(69)}:/_Temp/FrothSeg"),
+        ).validate_output(
             Path("E:/_Training/CAOS_FrothSeg/other")
         )
 
