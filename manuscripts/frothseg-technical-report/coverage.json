@@ -20,8 +20,8 @@
     "L6": "sec:method-yolo",
     "L7": "sec:method-sam",
     "BS-1": "sec:method-lamellastar",
-    "BS-2": "sec:method-lamellastar",
-    "BS-3": "sec:method-lamellastar"
+    "BS-2": "sec:method-radial-lamella",
+    "BS-3": "sec:method-lamella-refine"
   },
   "contracts": {
     "derived-artifact": "sec:contract-derived",

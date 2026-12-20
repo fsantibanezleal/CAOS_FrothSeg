@@ -154,6 +154,133 @@ Because data preparation, training, inference, evaluation, and export share stab
 \end{tikzpicture}
 \caption{LamellaStar shares gated encoder features across five supervised heads and uses calibrated deterministic decoding to form auditable instances.}\label{fig:paper-model}
 \end{figure}
+\section{RadialLamella development study}
+\label{sec:paper-radial-lamella}
+RadialLamella tested whether an explicitly object-centred representation could improve the separation of touching bubbles. LamellaStar forms instances by combining dense fields and watershed assignment; RadialLamella instead predicts a centre and a closed radial contour for each candidate object. This makes ownership direct and gives a simple explanation for every predicted boundary point. It also imposes a strong geometric assumption: the visible bubble must be represented adequately by one star-convex polygon around the selected centre. The experiment was registered as a distinct candidate with its own target generator, training configuration, calibration variables, decoder, and evidence identity. It was not an alternate display of LamellaStar and could not inherit its results.
+
+For instance $Y_i$ with declared centre $c_i$, the target generator samples 32 fixed directions $u_k$ and records the first support exit along each ray:
+\begin{equation}
+r_i(k)=\inf\{r>0:c_i+r u_k\notin Y_i\},\qquad u_k=(\cos\phi_k,\sin\phi_k),\quad \phi_k=2\pi k/32.
+\end{equation}
+The convention is deterministic for every admitted training label. Invalid centres, truncated instances, and rays without a valid crossing are handled by declared target masks rather than discarded opportunistically. Related appearance variants share their latent geometry group before split assignment, so a network cannot learn a contour from one rendering and be evaluated on another. Images and radial targets undergo the same geometric augmentation. Label identifiers are never passed through ordinary image interpolation.
+
+The decoder converts predicted radii into polygon vertices around a retained centre:
+\begin{equation}
+v_{ik}=\hat c_i+\hat r_i(k)u_k,\qquad P_i=\operatorname{Rasterize}(v_{i0},\ldots,v_{i31}).
+\end{equation}
+Centre confidence proposes candidates, radial quality rejects unsupported contours, and calibrated mask-overlap suppression resolves conflicts. These operations are fixed before protected evaluation. They do not consult truth to choose a more favorable centre, rotate rays for a particular image, or repair a failed polygon. The decoder records candidate scores, radii, polygons, suppression decisions, and final labels so a false merge or split can be traced to centre formation, contour regression, rasterization, or overlap resolution. Zero objects and failed cases retain explicit rows and remain in metric denominators.
+
+Training optimizes centre evidence, valid radial distances, support consistency, and contour quality under a declared composite objective:
+\begin{equation}
+\mathcal{L}_{R}=\lambda_c\mathcal{L}_{\mathrm{centre}}+\lambda_r\mathcal{L}_{\mathrm{radius}}+\lambda_s\mathcal{L}_{\mathrm{support}}+\lambda_q\mathcal{L}_{\mathrm{quality}}.
+\end{equation}
+The weights, optimizer, scheduler, augmentation policy, checkpoint rule, and 120-epoch horizon were frozen for three independent seeds. The first seed was subject to a registered kill rule; continuation to the full grid depended on declared signals rather than informal visual judgment. Smoke execution exercised target creation, one optimization step, checkpoint writing, resume, inference, and evidence serialization before the complete run. Resume restored optimizer, scheduler, random-number, and sampler state so interruption did not create an unrecorded training variant.
+
+Calibration used only allowed development evidence and selected centre confidence, minimum support, radial quality, and mask-overlap thresholds from a bounded grid. Polygon suppression followed a fixed mask intersection-over-union rule,
+\begin{equation}
+\operatorname{IoU}(P_i,P_j)=\frac{|P_i\cap P_j|}{|P_i\cup P_j|},\qquad P_j\ \text{is suppressed if}\ \operatorname{IoU}(P_i,P_j)>\tau_{\mathrm{nms}}
+\end{equation}
+for the lower-ranked member of the pair. The search did not expand after observing failures, and no threshold was chosen from test or reserve outcomes. Each calibrated member remained bound to its checkpoint; thresholds from a more favorable seed could not be transferred. Ensemble construction used the registered member set and aggregation rule rather than selecting whichever subset produced the best post hoc value.
+
+The full three-seed development result was mean AP 0.07490625, while the pinned official LamellaStar comparator reproduced mean AP 0.52400000 on the same eligible cases. Their paired point difference was
+\begin{equation}
+\Delta_{\mathrm{AP}}=0.07490625-0.52400000=-0.44909375.
+\end{equation}
+This is not a near tie requiring rhetorical interpretation. It is a large failure of the candidate on its registered development surface. Some selected topology counts improved, including particular fine-froth merge and coarse-froth split patterns, but contour proposals lost too much instance overlap and varied across declared conditions. All completed and failed rows were retained. The mean was not rescued by excluding empty outputs, difficult conditions, or members that reached a terminal failure.
+
+The observed failure is consistent with the representation's limitations. A displaced centre biases every vertex even when local image evidence is strong. A non-star-convex contact seam may require a ray to cross background and re-enter support, which the first-exit target cannot express. Small centre errors have disproportionate effects on fine bubbles, while coarse or occluded bubbles can produce long correlated radius errors. Glare can create a confident but geometrically misplaced centre; defocus can flatten the evidence required to stop a ray; dense contacts can make two valid polygons overlap even when each individual radial profile appears plausible. These explanations are mechanisms to investigate, not excuses that alter the result.
+
+Admission was explicitly conjunctive. A favorable secondary measure could not override failed overlap, condition, or uncertainty clauses:
+\begin{equation}
+A_R=\mathbb{1}[\Delta_{\mathrm{AP}}>m]\prod_{j\in J_R}\mathbb{1}[g_j\geq0].
+\end{equation}
+Here $m$ and every margin represented by $g_j$ were fixed before the protected decision. Because the AP difference was strongly negative, $A_R=0$ regardless of isolated topology improvements. The study stopped before untouched test or reserve access. This protects later research: those surfaces remain unavailable as informal tuning aids, and a successor cannot claim independence after learning their case-level behavior.
+
+The evidence package closes the identity of the negative result. It records source and split manifests, target-generation configuration, seed schedule, selected checkpoints, calibration grid, per-case predictions, condition summaries, failures, resources, environment, code identity, and artifact hashes. A scheduled case that failed inference has an explicit terminal record. A training member that stopped has an explicit reason. Evidence is stored under the governed training root and joined by digest; repository prose cannot manufacture a successful release by naming a missing artifact. The official comparator is likewise pinned to its evaluated checkpoint, decoder settings, and code identity.
+
+No claim is made that the study exhausts radial representations. More rays, flexible centres, contour deformation, or a hybrid seam decoder are possible future hypotheses, but each changes the mechanism and requires a new preregistration. Reusing the current negative result to select those changes places them on a new development lineage. This completed experiment answers only its registered question: the 32-ray centre-conditioned proposal, trained and calibrated as specified, did not improve the official reference and failed by a wide margin.
+
+The result remains valuable because it separates implementation completeness from scientific success. The candidate was trained on the GPU for the declared horizon across three seeds, resumed deterministically, calibrated, evaluated, and preserved with negative evidence. None of those engineering facts converts the measured failure into admission. Conversely, the failure is not evidence that the implementation was absent. RadialLamella is therefore an implemented development study, not a promoted segmentation method, not a test-set result, and not a superior model.
+
+Resource interpretation follows the same boundary. Training time, peak device memory, inference latency, and stored prediction size describe the executable that produced the negative evidence. They do not license a cheaper unmeasured browser substitute. The companion site may explain the mechanism and replay explicitly promoted evidence, but it cannot recompute a protected comparison or list RadialLamella among accepted methods. Any future implementation that changes precision, export format, contour rasterizer, or suppression behavior must establish parity and, when topology changes, receive a separate evaluated identity.
+
+The final conclusion is deliberately limited. Radial polygons supplied interpretable proposals and occasionally changed topology in the intended direction, yet centre sensitivity, star-convex restriction, overlap loss, and condition instability dominated development performance. The registered gate rejected the candidate, and the protocol stopped without touching test or reserve data. That negative result is preserved in full because it narrows the design space and demonstrates that an intuitively appealing geometric representation must still satisfy common instance, boundary, distribution, and reliability obligations.
+
+Case-level inspection supports that bounded interpretation. Fine-froth failures commonly combine many small candidate centres with short rays, so modest centre displacement changes a large fraction of each contour. In coarse froth, long rays can cross weak or occluded lamellae and terminate on unrelated contrast, expanding a polygon into adjacent support. Mixed-scale scenes stress both behaviors simultaneously. The retained condition grid makes these modes visible without allowing conditions to be redefined after observation. A condition summary is informative only because every scheduled case contributes either a metric row or a terminal failure row under the same denominator policy.
+
+Population measurements provide another reason not to promote the candidate. Bubble-size distributions and Sauter diameter depend on coherent instance areas, not merely recognizable contours. A star-convex decoder that merges neighboring supports or truncates concave caps can bias quantiles even when a visual overlay appears plausible. The common evaluation therefore checks count error, area distribution, and morphology beside AP. RadialLamella did not earn an exception from those obligations. Its interpretable geometry helps diagnose the direction of an error, but interpretability cannot substitute for quantitative preservation of the population that downstream process analysis would consume.
+
+The study also demonstrates why protected surfaces are spent only after development admission. Reading test or reserve cases could not make the measured development deficit disappear; it would only reveal additional information that a later candidate might exploit. Stopping early retains the value of those surfaces and keeps the negative result attributable to a declared experiment. The appropriate next step is not to tune against hidden outcomes, but to formulate a materially different mechanism, predeclare its data access and failure rules, and establish development evidence before requesting another protected read.
+
+This boundary also governs publication. Aggregate development measurements may be reported with conditions and limitations, while protected case content remains undisclosed and unused. Negative figures or examples, if later prepared, must come from the allowable development surface and carry the same candidate and comparator identities as the numeric result. They cannot be selected from test data for visual impact. These constraints keep explanatory material subordinate to the experiment rather than allowing presentation choices to become an unrecorded second evaluation. The conclusion remains stable whether or not a particular failure image is visually persuasive.
+
+\section{LamellaRefine mechanism study}
+\label{sec:paper-lamella-refine}
+LamellaRefine addressed a different failure hypothesis. Rather than replace LamellaStar's global representation, it proposed a small detail head conditioned on the grayscale image and frozen reference fields. The intended role was to correct local seam, centre, foreground, and distance errors that cause fine-froth merges or coarse-froth splits. The study began with a preregistered mechanism oracle before accelerator initialization. This ordering was essential: if privileged exact seam information could not provide sufficient improvement while every other component remained fixed, training a network to approximate that information would lack demonstrated headroom. The oracle was therefore a stop gate, not a favorable upper-bound result to publish as model performance.
+
+For image $X$ and pinned reference fields $P_f^{(0)},P_b^{(0)},D^{(0)},P_c^{(0)}$, the proposed detail input is
+\begin{equation}
+Z_R=\left[N(X),P_f^{(0)},P_b^{(0)},D^{(0)},P_c^{(0)}\right].
+\end{equation}
+The field order, normalization, comparator checkpoint, and decoder configuration are part of candidate identity. Frozen reference inference is performed under that identity; fields from another seed, epoch, export, or decoder cannot be substituted. The proposed head has a zero-residual initialization so the untrained candidate reproduces the reference instead of perturbing it unpredictably. A later difference could then be attributed to learned residuals under the registered pipeline, provided identity and parity checks passed.
+
+The proposed correction would produce bounded residual fields,
+\begin{equation}
+(\delta_f,\delta_b,\delta_d,\delta_c)=R_{\theta}(Z_R),\qquad
+P_q^{(1)}=\operatorname{clip}(P_q^{(0)}+\alpha_q\delta_q,0,1),
+\end{equation}
+with the appropriate range convention for the distance term. Residual scales, support masks, and clipping rules were fixed before protected evidence. The unchanged deterministic decoder would consume the corrected fields. This design tests a local-repair mechanism while holding global encoder features and watershed logic constant. It does not claim the detail head is independently useful, nor does it treat oracle truth as a deployable input.
+
+The mechanism oracle used calibration representatives only. Its privileged seam target was derived from exact instance labels under a fixed width and contact convention:
+\begin{equation}
+B^{\star}(p)=\mathbb{1}\!\left[p\in\partial Y\ \lor\ p\ \text{separates two distinct valid instances}\right].
+\end{equation}
+The oracle substituted only permitted boundary evidence and retained the pinned foreground, distance, centre, and decoder behavior. It did not search arbitrary combinations of truth fields. Cases were paired with the reference, and failed or empty outputs remained explicit. Because the oracle reads exact labels, its outputs are diagnostic counterfactuals. They cannot be exported as model predictions, ranked beside deployable engines, or used to imply accuracy on an authentic source.
+
+Decoder behavior remained the scientific object of the oracle. Corrected seam evidence modifies flooding relief, but markers and support still constrain possible instances:
+\begin{equation}
+\hat Y_{R}=\operatorname{Watershed}\!\left(-\widetilde D(P_b^{\star},D^{(0)}),M(P_c^{(0)}),S(P_f^{(0)})\right).
+\end{equation}
+This isolation matters because a perfect seam map may still fail when the reference supplies one marker for two bubbles, misses foreground, or places an unstable distance basin. Conversely, seam substitution can split support and increase AP while locating the exact boundary poorly. The criteria therefore included overlap, exact and tolerant boundary measures, topology, condition stability, and uncertainty instead of assuming that fewer merges validated the mechanism.
+
+On calibration representatives, mean AP increased from 0.53165625 for the pinned reference to 0.60553125 under the truth-guided oracle. Fine-froth merges decreased from 65.5 to 45.5, and coarse-froth splits decreased from 6.5 to 5.0. These changes show that seam intervention can alter instance assignment. They do not authorize continuation. The oracle's exact-pixel boundary F changed from 0.62330625 to 0.62054375:
+\begin{equation}
+\Delta F_{\partial}^{\mathrm{exact}}=0.62054375-0.62330625=-0.00276250.
+\end{equation}
+The preregistered requirement was a gain of at least 0.05. The observed change not only missed that margin but was negative. This is the decisive mechanism result.
+
+Exact boundary F was included because the proposal specifically claimed local seam refinement. AP can improve when a decoder separates instances along an approximately useful cut even if that cut is displaced from the labelled lamella. A tolerant boundary score can likewise reward a nearby response without establishing pixel-level correction. The exact measure tests the stated local mechanism directly. Requiring it alongside AP prevents a global topology improvement from being relabelled as precise seam recovery. The failed clause cannot be removed after observing the oracle, replaced by the most favorable metric, or averaged away across unrelated conditions.
+
+Continuation was defined by a conjunction of registered margins:
+\begin{equation}
+A_O=\mathbb{1}[\Delta\mathrm{AP}\geq m_{\mathrm{AP}}]
+\mathbb{1}[\Delta F_{\partial}^{\mathrm{exact}}\geq0.05]
+\prod_{j\in J_O}\mathbb{1}[g_j\geq0].
+\end{equation}
+Since the exact-boundary indicator equals zero, $A_O=0$ regardless of AP and topology improvements. The protocol stopped before CUDA initialization, model training, development evaluation, untouched test, reserve, or fresh confirmation access. No seed grid was started, no checkpoint was selected, and no negative training run is implied. The negative evidence concerns the mechanism oracle and its registered continuation decision.
+
+This early stop is a scientific result rather than a missing implementation step. Expensive training was conditional on evidence that an idealized version of the proposed signal could satisfy the intended claims. That condition failed. Spending GPU time afterward would have violated the preregistration and could not repair the logical absence of mechanism headroom. The stop also prevents research momentum from consuming protected surfaces merely because infrastructure exists. Compute availability is not permission to bypass a failed clause.
+
+The fresh confirmation surface was designed as a one-use independent generation with encrypted archive handling and an atomic access ledger. It remains sealed and unopened because the prerequisite chain never reached confirmation. Its cases, appearances, metrics, and outcomes have not been used to choose the detail head, thresholds, or narrative. The access entitlement is not burned by describing the protocol. A future candidate cannot inherit that entitlement automatically; it must establish a new preregistered identity and satisfy every earlier gate before guarded confirmation execution can occur.
+
+Retained evidence includes the comparator manifest and hashes, oracle configuration, calibration-case identities, paired per-case metrics, common failure accounting, clause evaluation, code identity, environment, and terminal stop record. The absence of a model checkpoint is expected and meaningful. No promoted model release, browser engine, or registry row is created. Documentation can name the mechanism and report its negative study, but it must not create a filesystem-shaped promise that an admitted release exists. Artifact cataloging therefore distinguishes protocol evidence under the governed training root from promoted model assets in the repository.
+
+Several possible explanations remain, none changing the decision. The exact seam convention may expose label ambiguity that AP tolerates. The frozen centre field may limit what boundary correction can achieve. Watershed relief may transform a precise seam into an offset cut. A local residual head may need a different target, or the proposed field combination may be insufficient. Each explanation motivates a separate hypothesis. Selecting one after seeing these results and then reusing the same protected evidence would create leakage; a successor must document its new mechanism, allowable development surface, and margins before execution.
+
+The oracle AP gain must be interpreted conservatively. It is achieved with privileged truth unavailable at inference and on representatives used expressly for mechanism testing. It is not an estimate of what a learned residual head would achieve, and it carries no claim for untouched synthetic data, adjacent microscopy, or flotation froth. The topology reductions are diagnostic counts, not production performance. The admissible conclusion is conditional: exact seam substitution under the pinned decoder changed some assignments, but failed the exact-boundary continuation requirement.
+
+Operationally, the stop preserves reproducibility. Comparator and oracle code hashes close the executed transaction; a later code change cannot silently reinterpret it. Per-case denominators ensure an error cannot disappear from a mean. Terminal evidence distinguishes a deliberate registered stop from a crash. The protected archive remains independent because its plaintext was never exposed. These controls let another team verify why training did not start without receiving confirmation content or mistaking an absent checkpoint for lost work.
+
+The product-language consequence is direct. LamellaRefine is not an accepted method and is not offered in the live upload selector. It is a documented research proposal with a completed negative mechanism study. The companion application may explain that stopping result within methodology or evidence material, provided it does not expose internal tier vocabulary, imply a released model, or present oracle masks as ordinary predictions. Scientific transparency requires showing the failure; product accuracy requires showing it in the correct place with limitations attached.
+
+The final result narrows the next research question. Local seam information can alter overlap and selected topology, yet perfect seam substitution did not meet the exact boundary margin under the frozen reference decoder. A future approach must explain why it should improve precise boundary placement, not merely repeat a residual head with more epochs. Until such a candidate is preregistered and independently admitted, LamellaStar remains the pinned research reference, the generation-3 confirmation surface remains sealed, and no claim of superiority or field readiness is supported.
+
+This decision also protects model identity. Had training proceeded, each seed would have required its own checkpoint, optimizer history, calibration result, and terminal evidence, followed by a frozen candidate manifest before protected evaluation. None of those downstream objects exists, and documentation must not imply otherwise. The only executed identity is the oracle transaction bound to its comparator, calibration representatives, code, and clause results. A later model cannot adopt the LamellaRefine name and claim continuity while changing the target, residual channels, decoder, or margins; those changes define a new candidate and evidentiary lineage.
+
+The negative oracle is nevertheless reproducible and useful. A verifier can reconstruct the exact seam target on admitted calibration labels, run pinned comparator fields through the declared substitution, retain common failures, and recover the paired AP, topology, and boundary decisions. Successful reproduction confirms the stopping logic, not a deployable segmentation score. This is the proper role for privileged counterfactuals: they can reject an implausible training program cheaply and transparently while remaining outside method catalogs, release assets, and authentic-domain claims.
+
+Accordingly, the study closes with a verified negative decision, not an unfinished promise. Its evidence is sufficient to audit the gate and insufficient to advertise a trained method, exactly as the preregistration intended.
+
 \section{Unified evidence protocol}
 \label{sec:paper-evidence-protocol}
 The unified protocol defines when a segmentation result becomes eligible evidence. It binds source identity, license and domain, latent grouping, split role, executable configuration, environment, model asset, prediction payload, metrics, resources, and replay artifact into one traceable record. A mask detached from any of these boundaries is an image output, not an admissible comparison cell. This rule applies equally to deterministic morphology, trained networks, official foundation runtimes, and prompt-conditioned propagation.

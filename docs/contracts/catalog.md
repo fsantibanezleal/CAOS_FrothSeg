@@ -13,7 +13,7 @@ This catalog governs the two persisted artifact boundaries owned by FrothSeg. De
 
 | slot | governing contract | external evidence | promotion boundary | status |
 |---|---|---|---|---|
-| LamellaRefine BS-3 | model-release 1.0.0 plus `docs/design/features/lamella-refine/design.md` | `$CAOS_TRAINING_ROOT/n3-lamella-refine` | no `models/lamella-refine-v1` document or registry row may exist until every oracle, development, and fresh-confirmation clause in `research/frontier/lamella_refine/PREREGISTRATION.md` passes | preregistered, not admitted |
+| LamellaRefine BS-3 | model-release 1.0.0 plus `docs/design/features/lamella-refine/design.md` | `$CAOS_TRAINING_ROOT/n3-lamella-refine` | no promoted LamellaRefine model document or registry row may exist until every oracle, development, and fresh-confirmation clause in `research/frontier/lamella_refine/PREREGISTRATION.md` passes | preregistered, not admitted |
 
 ## History
 
