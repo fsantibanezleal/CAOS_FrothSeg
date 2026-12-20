@@ -1,0 +1,63 @@
+{
+  "schema": "frothseg.affinity-graph-development-summary/v1",
+  "candidate": "AffinityGraph",
+  "state": "negative-development",
+  "surface": "all 64 frozen validation cases",
+  "confirmation_generation": 5,
+  "confirmation_state": "sealed-unspent",
+  "confirmation_ciphertext_sha256": "93d5fb4c91d48c90319ecba7ef881c85644fe04e94e3bbda6e14e75d5f9ae795",
+  "confirmation_seal_sha256": "e3335831cab6b86b7d16d4e1eae1f224f3e68e62cdb6a3e348cec55f86c2efaf",
+  "candidate_identity_sha256": "4220ff4e0ab02a5acfd781042c5dbdbb79f7a36f4bec2d3a326edebead6e7996",
+  "training_report_sha256": "16798e6bf28b366e67cdf872dd91c6db9f63d8b847a0b2f8181f1e19fab4a2d0",
+  "mean_ap": {
+    "candidate": 0.5760937500000001,
+    "n1": 0.5240312500000001,
+    "cellpose_sam": 0.508875
+  },
+  "paired_ap_delta": {
+    "against_n1": {
+      "observed": 0.05206250000000001,
+      "lower_95": 0.04265546875,
+      "upper_95": 0.061328515624999996
+    },
+    "against_cellpose_sam": {
+      "observed": 0.06721875,
+      "lower_95": 0.058234375000000005,
+      "upper_95": 0.07609414062499999
+    }
+  },
+  "preservation": {
+    "candidate_boundary_f": 0.8259953124999999,
+    "n1_boundary_f": 0.6215265625,
+    "cellpose_sam_boundary_f": 0.5881593749999999,
+    "candidate_d32_relative_error": 0.27648125,
+    "n1_d32_relative_error": 0.0325734375,
+    "cellpose_sam_d32_relative_error": 0.03773125000000001,
+    "candidate_bsd_wasserstein": 1.538171875,
+    "n1_bsd_wasserstein": 0.8375937499999999,
+    "cellpose_sam_bsd_wasserstein": 0.648,
+    "candidate_fine_merges": 50.0,
+    "n1_fine_merges": 59.5,
+    "cellpose_sam_fine_merges": 50.25,
+    "candidate_coarse_splits": 0.5,
+    "n1_coarse_splits": 7.0,
+    "cellpose_sam_coarse_splits": 0.0
+  },
+  "admission": {
+    "passed": false,
+    "passed_ap_margin_and_intervals": true,
+    "failed_morphometry_preservation": true,
+    "failed_condition_floor": true,
+    "failed_cellpose_coarse_split_preservation": true
+  },
+  "execution": {
+    "cuda_training_completed": true,
+    "members": 3,
+    "epochs_per_member": 100,
+    "development_read": true,
+    "test_or_reserve_read": false,
+    "confirmation_read": false
+  },
+  "external_report_sha256": "1902a43c4c505fef5ac914e4254e613af203a913cde420894ce09d1e7418efc7",
+  "external_seal_sha256": "9b4b72c412f183bc711c3563858fc867542797c26e1e24f8d18dbd2ffaebc9bf"
+}
