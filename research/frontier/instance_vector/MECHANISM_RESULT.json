@@ -1,0 +1,46 @@
+{
+  "schema": "frothseg.instance-vector-mechanism-result/v1",
+  "candidate": "InstanceVector",
+  "state": "negative-mechanism",
+  "surface": "32 calibration group representatives",
+  "confirmation_generation": 4,
+  "confirmation_state": "sealed-unspent",
+  "confirmation_ciphertext_sha256": "eca39bf67a162213293298da1e2366edfc8e4efffd6b5cb117e7fe8c1f6bdeb3",
+  "confirmation_seal_sha256": "7d11bd66cd75abef94ee77de64cb7ae70f120c6030e8073f4a332e773cae80ae",
+  "baseline": {
+    "mean_ap": 0.53165625,
+    "mean_exact_boundary_fscore": 0.6233062500000001,
+    "mean_d32_relative_error": 0.027262500000000002,
+    "mean_bsd_wasserstein": 0.75178125,
+    "fine_froth_mean_merges": 65.5,
+    "coarse_froth_mean_splits": 6.5
+  },
+  "oracle": {
+    "mean_ap": 0.21946875,
+    "mean_exact_boundary_fscore": 0.542428125,
+    "mean_d32_relative_error": 0.49417500000000003,
+    "mean_bsd_wasserstein": 3.1704375,
+    "fine_froth_mean_merges": 108.0,
+    "coarse_froth_mean_splits": 9.0
+  },
+  "admission": {
+    "passed": false,
+    "ap_delta": -0.31218750000000006,
+    "clauses": {
+      "ap_delta_strictly_over_0_05": false,
+      "exact_boundary_not_worse": false,
+      "fine_merges_lower": false,
+      "coarse_splits_lower": false,
+      "d32_not_worse": false,
+      "bsd_not_worse": false
+    }
+  },
+  "execution": {
+    "cuda_initialized": false,
+    "training_started": false,
+    "development_read": false,
+    "confirmation_read": false
+  },
+  "external_report_sha256": "bab1ac6b075ac9902fc5db32e6c851726718e855053e0e9e57c253945573f1bf",
+  "external_seal_sha256": "e260ce00d480f8ef1c06890deaf782b64b521fae243f3c72b0f0dabb9be8f91d"
+}
