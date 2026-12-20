@@ -739,9 +739,12 @@ def _n3_code_hashes() -> dict[str, str]:
                 "PREREGISTRATION.md",
                 "admission.py",
                 "experiment.py",
+                "evaluator.py",
                 "model.py",
                 "oracle.py",
                 "protocol.py",
+                "training.py",
+                "working_data.py",
             )
         },
         "froth_gen.py": PIPELINE / "fslab/science/froth_gen.py",
@@ -762,6 +765,7 @@ def record_oracle_evidence(output: Path, report: Mapping) -> dict:
         raise RuntimeError("oracle evidence is already frozen")
     from .admission import mechanism_admission
     from .model import CALIBRATION_GRID
+    from .working_data import SOURCE_CONTRACT_SHA256, verify_working_cache
 
     document = dict(report)
     recomputed = mechanism_admission(document.get("baseline", {}), document.get("oracle", {}))
@@ -771,6 +775,7 @@ def record_oracle_evidence(output: Path, report: Mapping) -> dict:
         "d9b4ef87ac34da77bd9737e798602908b0724267901361d819318674cba2fafe",
         "2829f56c141ec86d98a905a6ff6ca92162e269dd4ba5719d70687bd505895c4e",
     ]
+    working_manifest, _ = verify_working_cache(output)
     if (
         document.get("admission") != recomputed
         or not recomputed.get("passed")
@@ -780,10 +785,11 @@ def record_oracle_evidence(output: Path, report: Mapping) -> dict:
         or set(configuration) != set(CALIBRATION_GRID)
         or any(configuration[name] not in CALIBRATION_GRID[name] for name in CALIBRATION_GRID)
         or document.get("base_member_hashes") != expected_base_hashes
-        or document.get("cache", {}).get("sha256")
-        != "55b1ddd92237eca931ac242a662e05e97562a9cf749cf71b8f4b96229ba4340e"
-        or Path(document.get("cache", {}).get("path", "")).resolve()
-        != (ROOT / "data/cache/learned-v2-192.npz").resolve()
+        or document.get("cache", {}).get("sha256") != working_manifest["archive"]["sha256"]
+        or document.get("cache", {}).get("path") != working_manifest["archive"]["path"]
+        or document.get("cache", {}).get("source_contract_sha256") != SOURCE_CONTRACT_SHA256
+        or document.get("cache", {}).get("working_contract_sha256")
+        != working_manifest["working_contract_sha256"]
     ):
         raise RuntimeError("failed oracle evidence cannot authorize CUDA")
     document["confirmation_seal_sha256"] = _sha256(output / SEAL_NAME)
@@ -801,6 +807,8 @@ def record_oracle_evidence(output: Path, report: Mapping) -> dict:
 
 
 def verify_oracle_evidence(output: Path) -> dict:
+    from .working_data import SOURCE_CONTRACT_SHA256, verify_working_cache
+
     output = Path(output)
     report_path = output / ORACLE_REPORT_NAME
     receipt_path = output / ORACLE_SEAL_NAME
@@ -809,6 +817,7 @@ def verify_oracle_evidence(output: Path) -> dict:
     report = json.loads(report_path.read_text(encoding="utf-8"))
     receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
     verified = verify_sealed_surface(output)
+    working_manifest, _ = verify_working_cache(output)
     expected_seal_hash = _sha256(output / SEAL_NAME)
     if (
         receipt.get("report_sha256") != _sha256(report_path)
@@ -817,8 +826,8 @@ def verify_oracle_evidence(output: Path) -> dict:
         or report.get("code_sha256") != _n3_code_hashes()
         or receipt.get("code_sha256") != _n3_code_hashes()
         or report.get("comparators") != verified["seal"]["comparators"]
-        or report.get("cache", {}).get("sha256")
-        != "55b1ddd92237eca931ac242a662e05e97562a9cf749cf71b8f4b96229ba4340e"
+        or report.get("cache", {}).get("sha256") != working_manifest["archive"]["sha256"]
+        or report.get("cache", {}).get("source_contract_sha256") != SOURCE_CONTRACT_SHA256
         or not report.get("admission", {}).get("passed")
     ):
         raise RuntimeError("oracle evidence is failed, stale, or tampered")
@@ -835,7 +844,7 @@ def record_development_evidence(output: Path, arms: Mapping[str, Sequence[Mappin
     candidate = canonical_candidate_binding(output)
     if (output / DEVELOPMENT_SEAL_NAME).exists():
         raise RuntimeError("development evidence is already frozen")
-    paired = build_paired_evaluation(arms, split="validation")
+    paired = build_paired_evaluation(arms, split="validation", output=output)
     verdict = development_admission(paired)
     if not verdict.get("passed"):
         raise RuntimeError("failed development evidence cannot authorize confirmation burn")
@@ -874,7 +883,7 @@ def verify_development_evidence(
         raise RuntimeError("authenticated passed development evidence is required before burn")
     report = json.loads(report_path.read_text(encoding="utf-8"))
     receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
-    paired = build_paired_evaluation(report.get("rows", {}), split="validation")
+    paired = build_paired_evaluation(report.get("rows", {}), split="validation", output=output)
     verdict = development_admission(paired)
     if (
         receipt.get("report_sha256") != _sha256(report_path)
@@ -1004,14 +1013,54 @@ def _test_burn_confirmation(
     )
 
 
-def validate_spent_capability(output: Path, capability: str) -> dict:
+def validate_spent_capability(
+    output: Path,
+    capability: str,
+    *,
+    require_unclaimed: bool = False,
+) -> dict:
     verified = verify_sealed_surface(output)
     seal = verified["seal"]
     if seal["state"] != "spent":
         raise RuntimeError("confirmation archive cannot be opened before the spent transition")
     if hashlib.sha256(capability.encode()).hexdigest() != seal.get("access_capability_sha256"):
         raise RuntimeError("confirmation access capability mismatch")
+    if require_unclaimed and seal.get("access_claimed") is True:
+        raise RuntimeError("confirmation archive access has already been consumed")
     return verified
+
+
+def verify_confirmation_access(output: Path) -> dict:
+    """Authenticate the permanent access receipt against the spent ledger.
+
+    Result writers can call this after the guarded read to bind their evidence to
+    the exact one-use transition.  The ledger marker remains authoritative even
+    if the receipt is subsequently removed, so deletion can never re-enable a
+    second decrypt.
+    """
+
+    output = Path(output)
+    verified = verify_sealed_surface(output)
+    seal = verified["seal"]
+    receipt_path = output / "confirmation-g3.accessed.json"
+    if seal.get("state") != "spent" or seal.get("access_claimed") is not True:
+        raise RuntimeError("confirmation archive access has not been claimed")
+    if not receipt_path.is_file():
+        raise RuntimeError("confirmation access receipt is missing")
+    receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+    expected = {
+        "schema": "frothseg.lamella-refine-confirmation-access/v1",
+        "state": "access-claimed",
+        "archive_sha256": seal.get("archive_sha256"),
+        "capability_sha256": seal.get("access_capability_sha256"),
+        "candidate": seal.get("candidate"),
+    }
+    if (
+        seal.get("access_receipt_sha256") != _sha256(receipt_path)
+        or {key: receipt.get(key) for key in expected} != expected
+    ):
+        raise RuntimeError("confirmation access receipt differs from the spent ledger")
+    return receipt
 
 
 def _guarded_open_confirmation_impl(
@@ -1021,25 +1070,67 @@ def _guarded_open_confirmation_impl(
     identity: Path,
     crypto=None,
     storage_policy: StoragePolicy | None = None,
+    crash_at: str | None = None,
 ) -> dict[str, np.ndarray]:
     policy = storage_policy or StoragePolicy.production()
     output = policy.validate_output(Path(output))
-    verified = validate_spent_capability(output, capability)
+    verified = validate_spent_capability(output, capability, require_unclaimed=True)
     crypto = crypto or AgeCrypto()
     if crypto.recipient_for_identity(Path(identity)) != verified["seal"]["recipient"]:
         raise RuntimeError("confirmation age identity mismatch")
     receipt = output / "confirmation-g3.accessed.json"
+    lock = output / "confirmation-g3.access.lock"
+    capability_sha256 = hashlib.sha256(capability.encode()).hexdigest()
+    receipt_document = {
+        "schema": "frothseg.lamella-refine-confirmation-access/v1",
+        "state": "access-claimed",
+        "archive_sha256": verified["seal"]["archive_sha256"],
+        "capability_sha256": capability_sha256,
+        "candidate": verified["seal"].get("candidate"),
+    }
+    receipt_payload = (json.dumps(receipt_document, indent=2, sort_keys=True) + "\n").encode()
     try:
-        fd = os.open(receipt, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        lock_fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY | getattr(os, "O_BINARY", 0))
     except FileExistsError as error:
         raise RuntimeError("confirmation archive access has already been consumed") from error
     try:
-        payload = json.dumps({"state": "access-claimed", "seal_sha256": _sha256(output / SEAL_NAME)}).encode()
-        os.write(fd, payload)
-        os.fsync(fd)
+        os.write(lock_fd, b"access-claim\n")
+        os.fsync(lock_fd)
     finally:
-        os.close(fd)
-    _fsync_parent(receipt)
+        os.close(lock_fd)
+    _fsync_parent(lock)
+    claim_committed = False
+    try:
+        # Recheck under the exclusive claim before committing the irreversible ledger marker.
+        verified = validate_spent_capability(output, capability, require_unclaimed=True)
+        claimed_seal = {
+            **verified["seal"],
+            "access_claimed": True,
+            "access_receipt_sha256": hashlib.sha256(receipt_payload).hexdigest(),
+        }
+        atomic_write_json(output / SEAL_NAME, claimed_seal, forbid_spent_reopen=True)
+        claim_committed = True
+        if crash_at == "access_after_ledger":
+            raise RuntimeError("injected-access-after-ledger")
+        if crash_at not in {None, "access_after_ledger"}:
+            raise ValueError(f"unknown access crash hook: {crash_at}")
+        try:
+            fd = os.open(
+                receipt,
+                os.O_CREAT | os.O_EXCL | os.O_WRONLY | getattr(os, "O_BINARY", 0),
+            )
+        except FileExistsError as error:
+            raise RuntimeError("confirmation archive access receipt already exists") from error
+        try:
+            os.write(fd, receipt_payload)
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+        _fsync_parent(receipt)
+    finally:
+        if not claim_committed:
+            lock.unlink(missing_ok=True)
+    verify_confirmation_access(output)
     # Read and hash the same descriptor bytes that are decrypted; no verify/open path race.
     with (output / ARCHIVE_NAME).open("rb") as stream:
         ciphertext = stream.read()
@@ -1068,6 +1159,7 @@ def _test_guarded_open_confirmation(
     identity: Path,
     crypto: TestCrypto,
     storage_policy: StoragePolicy,
+    crash_at: str | None = None,
 ) -> dict[str, np.ndarray]:
     if "PYTEST_CURRENT_TEST" not in os.environ or not storage_policy.test_only:
         raise RuntimeError("fixture confirmation reader is test-only")
@@ -1077,6 +1169,7 @@ def _test_guarded_open_confirmation(
         identity=identity,
         crypto=crypto,
         storage_policy=storage_policy,
+        crash_at=crash_at,
     )
 
 

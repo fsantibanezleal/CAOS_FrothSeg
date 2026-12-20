@@ -18,7 +18,6 @@ PIPELINE = ROOT / "data-pipeline"
 if str(PIPELINE) not in sys.path:
     sys.path.insert(0, str(PIPELINE))
 
-from fslab.learning.data_cache import load_cache, select_split  # noqa: E402
 from fslab.learning.multitask_models import build_model, probabilities_to_instances  # noqa: E402
 from fslab.science.segment import full_instance_metrics, mask_ap  # noqa: E402
 from .admission import aggregate_rows, mechanism_admission  # noqa: E402
@@ -28,6 +27,12 @@ from .protocol import (  # noqa: E402
     canonical_comparator_bindings,
     record_oracle_evidence,
     verify_sealed_surface,
+)
+from .working_data import (  # noqa: E402
+    SOURCE_CONTRACT_SHA256,
+    build_working_cache,
+    select_split,
+    verify_working_cache,
 )
 
 LEARNED_V2_PATH = ROOT / "data/cache/learned-v2-192.npz"
@@ -114,7 +119,7 @@ def _metric_rows(predictions: list[np.ndarray], split: dict) -> list[dict]:
     return rows
 
 
-def run(*, cache_path: Path, output: Path) -> dict:
+def run(*, output: Path) -> dict:
     policy = StoragePolicy.production()
     output = policy.validate_output(output)
     sealed = verify_sealed_surface(output)
@@ -122,15 +127,8 @@ def run(*, cache_path: Path, output: Path) -> dict:
         raise RuntimeError("mechanism oracle requires a sealed-unspent confirmation surface")
     if canonical_comparator_bindings() != sealed["seal"]["comparators"]:
         raise RuntimeError("comparator binding drifted after confirmation sealing")
-    cache_path = Path(cache_path).resolve()
-    if (
-        cache_path != LEARNED_V2_PATH.resolve()
-        or cache_path.stat().st_size != LEARNED_V2_BYTES
-        or hashlib.sha256(cache_path.read_bytes()).hexdigest() != LEARNED_V2_SHA256
-    ):
-        raise RuntimeError("oracle requires the pinned learned-v2 cache path, size, and digest")
-
-    cache = load_cache(cache_path)
+    build_working_cache(output)
+    working_manifest, cache = verify_working_cache(output)
     calibration = select_split(cache, "calibration")
     _, indices = np.unique(calibration["group_ids"], return_index=True)
     indices = np.sort(indices)
@@ -188,7 +186,12 @@ def run(*, cache_path: Path, output: Path) -> dict:
         "confirmation_seal_sha256": hashlib.sha256(
             (output / "confirmation-g3.seal.json").read_bytes()
         ).hexdigest(),
-        "cache": {"path": str(cache_path), "sha256": hashlib.sha256(cache_path.read_bytes()).hexdigest()},
+        "cache": {
+            "path": working_manifest["archive"]["path"],
+            "sha256": working_manifest["archive"]["sha256"],
+            "source_contract_sha256": SOURCE_CONTRACT_SHA256,
+            "working_contract_sha256": working_manifest["working_contract_sha256"],
+        },
         "base_member_hashes": base_hashes,
         "configuration": best["configuration"],
         "baseline": {key: value for key, value in baseline.items() if key != "rows"},
@@ -208,10 +211,9 @@ def run(*, cache_path: Path, output: Path) -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--cache", type=Path, default=LEARNED_V2_PATH)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    report = run(cache_path=args.cache, output=args.output)
+    report = run(output=args.output)
     print(json.dumps({"admission": report["admission"], "configuration": report["configuration"]}, indent=2))
     return 0
 

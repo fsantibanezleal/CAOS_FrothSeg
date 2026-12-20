@@ -185,15 +185,62 @@ def candidate_loss(logits, truth, *, config: CandidateConfig | None = None):
 
 
 def assert_resume_compatible(
-    stored: Mapping, *, config: CandidateConfig, dataset_sha256: str, base_hashes: Sequence[str]
+    stored: Mapping,
+    *,
+    config: CandidateConfig,
+    dataset_sha256: str,
+    base_hashes: Sequence[str],
+    field_binding: Mapping | None = None,
 ) -> None:
     expected = {
         "config": config.to_contract(),
         "dataset_sha256": dataset_sha256,
         "base_hashes": list(base_hashes),
     }
+    if field_binding is not None:
+        expected["field_binding"] = dict(field_binding)
     if {k: stored.get(k) for k in expected} != expected:
         raise RuntimeError("checkpoint trajectory contract differs from requested run")
+    if "history" not in stored:
+        return
+    history = stored.get("history")
+    epoch = stored.get("epoch")
+    best_epoch = stored.get("best_epoch")
+    if (
+        not isinstance(epoch, int)
+        or epoch < 0
+        or epoch >= config.epochs
+        or not isinstance(history, list)
+        or len(history) != epoch + 1
+    ):
+        raise RuntimeError("checkpoint epoch/history continuity is invalid")
+    validation = []
+    for expected_epoch, row in enumerate(history):
+        if not isinstance(row, Mapping) or row.get("epoch") != expected_epoch:
+            raise RuntimeError("checkpoint epoch/history continuity is invalid")
+        try:
+            train_loss = float(row["train_loss"])
+            validation_loss = float(row["validation_loss"])
+        except (KeyError, TypeError, ValueError) as error:
+            raise RuntimeError("checkpoint history loss contract is invalid") from error
+        if not np.isfinite(train_loss) or not np.isfinite(validation_loss):
+            raise RuntimeError("checkpoint history contains a non-finite loss")
+        validation.append(validation_loss)
+    expected_best = min(range(len(validation)), key=lambda index: (validation[index], index))
+    if best_epoch != expected_best:
+        raise RuntimeError("checkpoint best epoch differs from the first validation minimum")
+    model = stored.get("model")
+    best_model = stored.get("best_model")
+    optimizer = stored.get("optimizer")
+    if (
+        not isinstance(model, Mapping)
+        or not model
+        or not isinstance(best_model, Mapping)
+        or set(best_model) != set(model)
+        or not isinstance(optimizer, Mapping)
+        or not optimizer
+    ):
+        raise RuntimeError("checkpoint recovery state is incomplete")
 
 
 def _validated_checkpoint_path(path: Path) -> Path:
@@ -232,11 +279,22 @@ def atomic_checkpoint_save(document: Mapping, path: Path) -> None:
 
 
 def load_recovery_checkpoint(
-    path: Path, *, config: CandidateConfig, dataset_sha256: str, base_hashes: Sequence[str]
+    path: Path,
+    *,
+    config: CandidateConfig,
+    dataset_sha256: str,
+    base_hashes: Sequence[str],
+    field_binding: Mapping | None = None,
 ) -> dict:
     import torch
 
     path = _validated_checkpoint_path(path)
     document = torch.load(path, map_location="cpu", weights_only=False)
-    assert_resume_compatible(document, config=config, dataset_sha256=dataset_sha256, base_hashes=base_hashes)
+    assert_resume_compatible(
+        document,
+        config=config,
+        dataset_sha256=dataset_sha256,
+        base_hashes=base_hashes,
+        field_binding=field_binding,
+    )
     return document

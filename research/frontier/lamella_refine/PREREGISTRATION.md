@@ -25,7 +25,7 @@ The source boundary was refreshed on 2026-12-16. Peng et al. (PLOS ONE 2026, DOI
 
 ## Information boundary
 
-Development uses only `data/cache/learned-v2-192.npz`, SHA-256 `55b1ddd92237eca931ac242a662e05e97562a9cf749cf71b8f4b96229ba4340e`:
+Development uses the frozen learned-v2 generator contract, source-contract SHA-256 `5c41f1da13d98f1b02566e5aa607b2aadf573a62221d6b891fd1ead1ca8d9835`. Because the published mixed NPZ also contains the consumed test arrays, N3 never opens that NPZ. Before the oracle, it filters `learned_dataset_matrix()` by metadata to train, validation, and calibration, then materializes and seals a separate working-only archive under `$CAOS_TRAINING_ROOT/n3-lamella-refine`; its fixed 320-row contract SHA-256 is `5866f0b850d8b76c515bb4ea2919c8041d62bf62353d6580699902765fcff404`:
 
 - `train`: fit refiner weights;
 - `validation`: select the lowest fixed composite validation-loss checkpoint and perform the one development admission evaluation;

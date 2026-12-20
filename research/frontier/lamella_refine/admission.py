@@ -39,7 +39,6 @@ CANONICAL_CONDITIONS = (
 DEVELOPMENT_BOOTSTRAP_SEED = 2026121603
 CONFIRMATION_BOOTSTRAP_SEED = 2026121604
 BOOTSTRAP_RESAMPLES = 10_000
-LEARNED_V2_SHA256 = "55b1ddd92237eca931ac242a662e05e97562a9cf749cf71b8f4b96229ba4340e"
 
 
 def failure_row(
@@ -260,34 +259,22 @@ def _build_paired_evaluation(
     )
 
 
-def _sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as stream:
-        for block in iter(lambda: stream.read(4 * 1024 * 1024), b""):
-            digest.update(block)
-    return digest.hexdigest()
+def _development_surface(output: Path) -> dict[str, tuple[str, str, int]]:
+    from .working_data import select_split, verify_working_cache
 
-
-def _development_surface() -> dict[str, tuple[str, str, int]]:
-    cache_path = Path(__file__).resolve().parents[3] / "data/cache/learned-v2-192.npz"
-    if _sha256(cache_path) != LEARNED_V2_SHA256:
-        raise RuntimeError("learned-v2 cache path/hash differs from the preregistered development surface")
-    with np.load(cache_path, allow_pickle=False) as archive:
-        selected = np.flatnonzero(archive["splits"] == "validation")
-        rows = []
-        for index in selected:
-            sample_id = str(archive["sample_ids"][index])
-            suffix = sample_id.rsplit("-a", 1)[-1]
-            if not suffix.isdigit():
-                raise RuntimeError("development sample id does not encode an appearance index")
-            rows.append(
-                {
-                    "sample_id": sample_id,
-                    "group_id": str(archive["group_ids"][index]),
-                    "condition_id": str(archive["conditions"][index]),
-                    "appearance_index": int(suffix),
-                }
-            )
+    _, cache = verify_working_cache(output)
+    validation = select_split(cache, "validation")
+    rows = []
+    for index, sample_id_value in enumerate(validation["sample_ids"]):
+        sample_id = str(sample_id_value)
+        rows.append(
+            {
+                "sample_id": sample_id,
+                "group_id": str(validation["group_ids"][index]),
+                "condition_id": str(validation["conditions"][index]),
+                "appearance_index": int(validation["appearance_indices"][index]),
+            }
+        )
     return _surface(rows)
 
 
@@ -303,7 +290,9 @@ def build_paired_evaluation(
 
     current_bindings = canonical_comparator_bindings()
     if split == "validation":
-        expected_surface = _development_surface()
+        if output is None:
+            raise ValueError("validation paired evaluation requires the sealed working-cache output root")
+        expected_surface = _development_surface(output)
         groups = 2
         sealed_bindings = current_bindings
     elif split == "confirmation":

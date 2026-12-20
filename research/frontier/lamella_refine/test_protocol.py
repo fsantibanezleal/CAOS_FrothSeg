@@ -48,6 +48,7 @@ from research.frontier.lamella_refine.protocol import (
     record_oracle_evidence,
     read_confirmation_state,
     verify_development_evidence,
+    verify_confirmation_access,
     verify_oracle_evidence,
     verify_sealed_surface,
 )
@@ -230,6 +231,51 @@ def test_candidate_contract_and_resume_are_frozen():
 
 
 @pytest.mark.parametrize(
+    "mutation",
+    [
+        "epoch-gap",
+        "row-gap",
+        "wrong-best",
+        "nonfinite",
+        "missing-state",
+    ],
+)
+def test_training_resume_semantics_are_fail_closed(mutation):
+    config = CandidateConfig(SEEDS[0])
+    stored = {
+        "config": config.to_contract(),
+        "dataset_sha256": "a" * 64,
+        "base_hashes": ["b" * 64],
+        "epoch": 1,
+        "history": [
+            {"epoch": 0, "train_loss": 2.0, "validation_loss": 2.0},
+            {"epoch": 1, "train_loss": 1.0, "validation_loss": 1.0},
+        ],
+        "best_epoch": 1,
+        "model": {"weight": 1},
+        "best_model": {"weight": 1},
+        "optimizer": {"state": {}},
+    }
+    if mutation == "epoch-gap":
+        stored["epoch"] = 2
+    elif mutation == "row-gap":
+        stored["history"][1]["epoch"] = 2
+    elif mutation == "wrong-best":
+        stored["best_epoch"] = 0
+    elif mutation == "nonfinite":
+        stored["history"][1]["validation_loss"] = float("nan")
+    else:
+        stored["best_model"] = {}
+    with pytest.raises(RuntimeError, match="checkpoint"):
+        assert_resume_compatible(
+            stored,
+            config=config,
+            dataset_sha256="a" * 64,
+            base_hashes=["b" * 64],
+        )
+
+
+@pytest.mark.parametrize(
     "field,value",
     [
         ("epochs", 81),
@@ -392,6 +438,19 @@ def test_confirmation_access_is_atomic_single_use(tmp_path):
         tmp_path, capability=burned.capability, identity=crypto.identity, crypto=crypto, storage_policy=policy
     )
     assert archive["images"].shape[0] == CONFIRMATION_SAMPLES
+    receipt = verify_confirmation_access(tmp_path)
+    assert receipt["state"] == "access-claimed"
+    with pytest.raises(RuntimeError, match="consumed"):
+        _test_guarded_open_confirmation(
+            tmp_path,
+            capability=burned.capability,
+            identity=crypto.identity,
+            crypto=crypto,
+            storage_policy=policy,
+        )
+    (tmp_path / "confirmation-g3.accessed.json").unlink()
+    with pytest.raises(RuntimeError, match="receipt is missing"):
+        verify_confirmation_access(tmp_path)
     with pytest.raises(RuntimeError, match="consumed"):
         _test_guarded_open_confirmation(
             tmp_path,
@@ -402,6 +461,30 @@ def test_confirmation_access_is_atomic_single_use(tmp_path):
         )
 
 
+def test_access_crash_after_ledger_burns_surface_before_receipt(tmp_path):
+    _seal(tmp_path)
+    burned = _burn(tmp_path)
+    policy, _, _, crypto = _fixture(tmp_path)
+    with pytest.raises(RuntimeError, match="after-ledger"):
+        _test_guarded_open_confirmation(
+            tmp_path,
+            capability=burned.capability,
+            identity=crypto.identity,
+            crypto=crypto,
+            storage_policy=policy,
+            crash_at="access_after_ledger",
+        )
+    assert read_confirmation_state(tmp_path)["access_claimed"] is True
+    assert not (tmp_path / "confirmation-g3.accessed.json").exists()
+    (tmp_path / "confirmation-g3.access.lock").unlink(missing_ok=True)
+    with pytest.raises(RuntimeError, match="consumed"):
+        _test_guarded_open_confirmation(
+            tmp_path,
+            capability=burned.capability,
+            identity=crypto.identity,
+            crypto=crypto,
+            storage_policy=policy,
+        )
 def test_atomic_ledger_crashes_preserve_one_valid_state(tmp_path):
     pre = tmp_path / "pre"
     with pytest.raises(RuntimeError, match="before-replace"):
@@ -455,15 +538,24 @@ def test_missing_evidence_is_refused(tmp_path):
         verify_development_evidence(tmp_path, {"candidate": 1}, {"comparators": 1})
 
 
-def test_oracle_evidence_is_recomputed_bound_and_tamper_evident(tmp_path):
+def test_oracle_evidence_is_recomputed_bound_and_tamper_evident(tmp_path, monkeypatch):
+    import research.frontier.lamella_refine.working_data as working_data
+
     _seal(tmp_path)
+    working_manifest = {
+        "archive": {"path": "working-learned-v2-192.npz", "sha256": "w" * 64},
+        "working_contract_sha256": working_data.WORKING_CONTRACT_SHA256,
+    }
+    monkeypatch.setattr(working_data, "verify_working_cache", lambda output: (working_manifest, {}))
     baseline = _summary(0.52, 0.61, merges=60, splits=7)
     oracle = _summary(0.558, 0.67, merges=59, splits=6)
     report = {
         "surface": "calibration representatives only; confirmation archive remained encrypted and unopened",
         "cache": {
-            "path": str(Path(__file__).resolve().parents[3] / "data/cache/learned-v2-192.npz"),
-            "sha256": "55b1ddd92237eca931ac242a662e05e97562a9cf749cf71b8f4b96229ba4340e",
+            "path": working_manifest["archive"]["path"],
+            "sha256": working_manifest["archive"]["sha256"],
+            "source_contract_sha256": working_data.SOURCE_CONTRACT_SHA256,
+            "working_contract_sha256": working_data.WORKING_CONTRACT_SHA256,
         },
         "base_member_hashes": [
             "996d4d911724d59287ceb084273559028276895973f9c4aa94682002eed7dba8",
