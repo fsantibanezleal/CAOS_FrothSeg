@@ -1,10 +1,14 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 import pytest
 
 from . import oracle
+
+
+RESULT = Path(__file__).with_name("MECHANISM_RESULT.json")
 
 
 def test_failed_mechanism_is_immutably_retained_without_authorizing_cuda(tmp_path, monkeypatch) -> None:
@@ -35,3 +39,24 @@ def test_failed_mechanism_is_immutably_retained_without_authorizing_cuda(tmp_pat
 def test_passed_mechanism_cannot_be_mislabeled_as_negative(tmp_path) -> None:
     with pytest.raises(RuntimeError, match="passed oracle"):
         oracle._record_negative(tmp_path, {"admission": {"passed": True}})
+
+
+def test_compact_mechanism_result_preserves_the_failed_gate_and_closed_surfaces() -> None:
+    result = json.loads(RESULT.read_text(encoding="utf-8"))
+    assert result["state"] == "negative-mechanism"
+    assert result["admission"]["ap_delta"] == 0.07387500000000002
+    assert result["admission"]["exact_boundary_delta"] == -0.002762500000000112
+    assert result["admission"]["clauses"] == {
+        "ap_headroom_over_0_03744": True,
+        "exact_boundary_gain_at_least_0_05": False,
+        "fine_merges_improve": True,
+        "coarse_splits_improve": True,
+    }
+    assert result["protected_surfaces"] == {
+        "cuda_initialized": False,
+        "trained": False,
+        "test_read": False,
+        "reserve_read": False,
+        "confirmation_state": "sealed-unspent",
+        "confirmation_opened": False,
+    }
