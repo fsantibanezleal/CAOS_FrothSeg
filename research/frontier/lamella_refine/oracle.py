@@ -24,6 +24,8 @@ from .admission import aggregate_rows, mechanism_admission  # noqa: E402
 from .model import CALIBRATION_GRID, exact_seam_target  # noqa: E402
 from .protocol import (  # noqa: E402
     StoragePolicy,
+    _n3_code_hashes,
+    atomic_write_json,
     canonical_comparator_bindings,
     record_oracle_evidence,
     verify_sealed_surface,
@@ -38,6 +40,40 @@ from .working_data import (  # noqa: E402
 LEARNED_V2_PATH = ROOT / "data/cache/learned-v2-192.npz"
 LEARNED_V2_SHA256 = "55b1ddd92237eca931ac242a662e05e97562a9cf749cf71b8f4b96229ba4340e"
 LEARNED_V2_BYTES = 14_617_768
+NEGATIVE_RESULT = "oracle-negative.json"
+NEGATIVE_RESULT_SEAL = "oracle-negative.seal.json"
+
+
+def _record_negative(output: Path, report: dict) -> dict:
+    """Retain a failed mechanism gate without creating CUDA-authorizing evidence."""
+
+    output = Path(output)
+    report_path, seal_path = output / NEGATIVE_RESULT, output / NEGATIVE_RESULT_SEAL
+    if report.get("admission", {}).get("passed"):
+        raise RuntimeError("passed oracle evidence cannot be recorded as a negative")
+    if report_path.exists() or seal_path.exists():
+        raise RuntimeError("oracle negative evidence is already frozen")
+    verified = verify_sealed_surface(output)
+    document = {
+        **report,
+        "state": "negative-mechanism",
+        "confirmation_seal_sha256": hashlib.sha256(
+            (output / "confirmation-g3.seal.json").read_bytes()
+        ).hexdigest(),
+        "comparators": verified["seal"]["comparators"],
+        "code_sha256": _n3_code_hashes(),
+    }
+    atomic_write_json(report_path, document)
+    atomic_write_json(
+        seal_path,
+        {
+            "schema": "frothseg.lamella-refine-oracle-negative-seal/v1",
+            "report_sha256": hashlib.sha256(report_path.read_bytes()).hexdigest(),
+            "confirmation_seal_sha256": document["confirmation_seal_sha256"],
+            "code_sha256": document["code_sha256"],
+        },
+    )
+    return document
 
 
 def decode_oracle(
@@ -206,7 +242,9 @@ def run(*, output: Path) -> dict:
             "launch_command": "python -m research.frontier.lamella_refine.oracle",
         },
     }
-    return record_oracle_evidence(output, report)
+    if verdict["passed"]:
+        return record_oracle_evidence(output, report)
+    return _record_negative(output, report)
 
 
 def main() -> int:
