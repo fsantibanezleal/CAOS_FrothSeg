@@ -237,4 +237,3 @@ def test_authenticated_candidate_rejects_decoder_drift(tmp_path: Path, monkeypat
     )
     with pytest.raises(RuntimeError, match="inconsistent"):
         evaluator._authenticated_candidate(tmp_path)
-
