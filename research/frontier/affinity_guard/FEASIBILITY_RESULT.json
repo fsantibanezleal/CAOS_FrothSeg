@@ -1,0 +1,18 @@
+{
+  "schema": "frothseg.affinity-guard-feasibility-result/v1",
+  "candidate": "AffinityGuard",
+  "state": "negative-design-feasibility",
+  "implementation_started": false,
+  "generation_created": false,
+  "protected_surface_read": false,
+  "reason": "The fixed selector can only return native N1 or frozen N5 per case, but neither arm can satisfy the Cellpose-SAM coarse-split preservation clause on the consumed validation surface.",
+  "coarse_case_splits": [
+    {"n1": 9, "n5": 1},
+    {"n1": 8, "n5": 1},
+    {"n1": 5, "n5": 0},
+    {"n1": 6, "n5": 0}
+  ],
+  "best_possible_selector_mean_coarse_splits": 0.5,
+  "required_cellpose_sam_mean_coarse_splits": 0.0,
+  "decision": "stop before implementation and preregister a mask-changing candidate"
+}
