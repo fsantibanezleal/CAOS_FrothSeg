@@ -1,7 +1,7 @@
 # InstanceVector fixed mechanism, development, and confirmation protocol
 
-Status: frozen before any N4 target oracle, model construction, generation-4 archive, or CUDA operation.  
-Candidate: N4 InstanceVector.  
+Status: frozen before any N4 target oracle, model construction, generation-4 archive, or CUDA operation.
+Candidate: N4 InstanceVector.
 Scope: controlled synthetic instance-segmentation evidence only; no plant-domain or universal claim.
 
 ## 1. Rationale after the N3 null
