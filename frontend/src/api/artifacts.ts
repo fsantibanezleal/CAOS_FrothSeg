@@ -2,7 +2,7 @@
 // the baked benchmark + the synthetic samples the App runs bounded live tools on; live inference itself is
 // in-browser (src/sam), no backend.
 import type { BenchmarkDoc, CaseCard, CaseIndex, CaseManifest, LearnedBenchmarkDoc, MasksDoc, MethodBenchmarkDoc, SamBenchmarkDoc, TemporalBenchmarkDoc } from '../lib/contract.types';
-import type { TemporalShowcaseManifest } from '../lib/workbench';
+import type { SequenceVideoManifest, TemporalShowcaseManifest } from '../lib/workbench';
 
 const base = import.meta.env.BASE_URL;
 
@@ -31,3 +31,5 @@ export const loadTemporalBenchmark = (): Promise<TemporalBenchmarkDoc> =>
   getJSON<TemporalBenchmarkDoc>('temporal/unet_watershed.json');
 export const loadTemporalShowcase = (): Promise<TemporalShowcaseManifest> =>
   getJSON<TemporalShowcaseManifest>('showcase/temporal/manifest.json');
+export const loadSequenceVideos = (): Promise<SequenceVideoManifest> =>
+  getJSON<SequenceVideoManifest>('showcase/temporal/videos/manifest.json');
