@@ -1,35 +1,42 @@
-# MorphAffinity fixed calibration, development, and confirmation protocol
+# MorphAffinity fixed calibration, fresh-development, and confirmation protocol
 
-Status: frozen before N7 calibration, implementation, generation-7 creation, or protected evaluation.
-Candidate: N7 MorphAffinity.
+Status: frozen before N7 calibration, implementation, fresh-surface creation, or protected evaluation.
+Candidate: N7 MorphAffinity selective consensus ensemble.
 Scope: controlled synthetic instance-segmentation evidence only; no plant-domain or universal claim.
 
 ## 1. Rationale after N5 and N6
 
-N5 learned affinities improved AP, boundary F, and N1 topology but distorted bubble-size evidence when used as a whole-image decoder. N6 proposed a case selector between N1 and N5, but a preregistered feasibility check proved that no selector over those two fixed arms could satisfy the Cellpose-SAM coarse-split clause. N7 therefore changes the mask partition while preserving N1's foreground union exactly.
+N5 learned affinities improved AP, boundary F, and N1 topology but distorted bubble-size evidence when used as a whole-image decoder. N6 proposed a case selector between N1 and N5, but a preregistered feasibility check proved that no selector over those two arms could equal Cellpose-SAM's zero coarse splits. N7 adds a mask-changing Cellpose-consensus repair and may select among native N1, raw N5, repaired N5, and native Cellpose-SAM. It is a selective consensus ensemble over frozen implementations, not an independent new backbone.
 
-The hypothesis is narrow: N5 labels can identify where a merged N1 instance should be partitioned, while N1's foreground support protects contour area and morphometry. N7 is deterministic post-processing over the frozen N1 and N5 identities. It does not retrain either model or reinterpret N5's failed verdict.
+Because the N7 mechanism was chosen after inspecting the consumed N5 validation result, that validation surface is forbidden for N7 admission. N7 uses existing working calibration only for parameter selection, then one fresh candidate-owned development generation and one separately sealed confirmation generation.
 
-## 2. Fixed constrained partition
+## 2. Fixed consensus repair and selector
 
-For each native N1 instance, N7 intersects that mask with the frozen N5 label map. N5 fragments smaller than a calibrated fraction of the N1 instance are discarded as daughter proposals. If fewer than two or more than the calibrated maximum number of daughters remain, the original N1 instance is returned unchanged. Otherwise every pixel in the original N1 mask is assigned to the nearest retained daughter seed by exact Euclidean distance, with source label then row and column as deterministic tie breakers. The output partitions the original N1 mask: it cannot add or remove foreground pixels, merge two N1 instances, or create an unassigned pixel.
+The repair maps every N5 instance to the Cellpose-SAM instance with greatest pixel overlap. A mapping is eligible only when intersection divided by N5 instance area is at least a calibrated containment threshold. All eligible N5 fragments mapped to the same Cellpose instance are merged by relabelling their existing pixels; the repair never adds foreground outside the frozen N5 component masks. Unassociated N5 instances remain unchanged. Empty masks have count zero, d32 zero, foreground IoU one only when both masks are empty, and IoU zero when exactly one is empty.
 
-After partitioning the case, a truth-free guard compares the candidate with native N1. It returns the partition only when predicted instance count does not decrease, absolute count ratio is within the calibrated threshold, and absolute predicted d32 ratio is within the calibrated threshold. Otherwise it returns native N1 exactly.
+For each case, the selector computes four truth-free features for raw N5 and repaired N5 against native N1 and Cellpose-SAM: absolute count ratio, absolute predicted d32 ratio, foreground-mask IoU, and mean containment support among associated fragments. Feature computation or inference failure closes to native N1 with the shared failure row retained.
 
-The calibration grid is daughter fraction `{0.05, 0.10, 0.20, 0.30}`, maximum daughters `{2, 3, 4}`, count ratio `{0.05, 0.10, 0.20, 0.30}`, and d32 ratio `{0.02, 0.05, 0.10, 0.20}`. It is evaluated once on all 64 calibration cases. A configuration is eligible only if it exceeds N1 mean AP by more than 0.03, exact boundary F is not worse, d32 error and BSD are no worse than both N1 and Cellpose-SAM, fine merges and coarse splits are no worse than both, and no condition loses more than 0.05 AP against either comparator. The eligible configuration with highest mean AP wins; lexicographic first wins ties. No eligible configuration is a calibration null and stops the candidate.
+The deterministic grid is containment threshold `{0.50, 0.70, 0.90}`, count ratio `{0.05, 0.10, 0.20, 0.30}`, d32 ratio `{0.02, 0.05, 0.10, 0.20}`, support IoU `{0.80, 0.90, 0.95}`, and containment support `{0.50, 0.70, 0.90}`. For each case the ordered choices are repaired N5, raw N5, native N1, then native Cellpose-SAM. A learned-affinity arm is eligible only if it meets every selected feature threshold against at least one reference; otherwise the two native references are resolved by the smaller N1-versus-Cellpose d32 disagreement to the ensemble calibration median, with N1 winning an exact tie.
 
-## 3. Bound inputs and protected surfaces
+Calibration runs once on all 64 working calibration cases. A configuration is eligible only if it exceeds the stronger native comparator by more than 0.03 mean AP, exact boundary F is not worse, d32 error and BSD are not worse than both comparators, fine merges and coarse splits are no worse than both, and no condition loses more than 0.05 AP against either. Highest eligible mean AP wins, and lexicographic first wins ties. No eligible configuration is a calibration null and stops N7.
 
-N7 binds N5 identity SHA-256 `4220ff4e0ab02a5acfd781042c5dbdbb79f7a36f4bec2d3a326edebead6e7996`, its selected checkpoints, decoder, and the canonical N1 and Cellpose-SAM comparator bindings. It uses only the working calibration surface to choose the fixed partition and guard parameters.
+## 3. Bound identities and two sealed fresh surfaces
 
-Before calibration, a new age-encrypted generation-7 archive is created under `$CAOS_TRAINING_ROOT/n7-morph-affinity`. It contains 16 conditions, 8 independent geometry groups per condition, and 2 appearances per group: 128 groups and 256 images. Geometry seeds start at 9,000,000. Sample, group, geometry-seed, and appearance-seed overlap with working data and generations 1 through 5 must be zero; generation 6 does not exist and its absence is recorded. The archive, generator contract, N1/N5/Cellpose bindings, and overlap proofs are atomically sealed. Prior candidate archives remain unavailable.
+N7 binds N5 candidate identity SHA-256 `4220ff4e0ab02a5acfd781042c5dbdbb79f7a36f4bec2d3a326edebead6e7996`, every selected checkpoint hash, N5 decoder and inference-code hashes, and canonical N1 and Cellpose-SAM comparator bindings. Runtime verification recomputes every binding; agreeing metadata without matching files is refused.
 
-The fixed order is: seal generation 7; verify all identities; run one calibration grid; if calibration passes, freeze the candidate; run one development comparison on every validation case; burn and open generation 7 exactly once only if development passes.
+Before calibration, two independent age-encrypted archives are created and sealed under `$CAOS_TRAINING_ROOT/n7-morph-affinity`:
 
-## 4. Development and confirmation admission
+- generation 7 is fresh development: 16 conditions, 8 geometry groups per condition, 2 appearances per group, 128 groups and 256 images, geometry seeds starting at 9,000,000;
+- generation 8 is fresh confirmation with the same dimensions and geometry seeds starting at 10,000,000.
 
-Development evaluates N7, native N1, and official fine-tuned Cellpose-SAM on identical validation cases with shared failure rows. N7 passes only if mean AP exceeds the stronger comparator by more than 0.03744; both 10,000-resample paired group-bootstrap lower bounds are above zero; exact boundary F, d32 error, BSD distance, fine merges, and coarse splits are no worse than either comparator; and no condition loses more than 0.05 AP. Bootstrap seed is 2027010703.
+Both surfaces require zero overlap in sample, group, geometry-seed, and appearance-seed identities with working data, generations 1 through 5, and each other. Generation 6 does not exist and its absence is recorded. Both archives, generator contracts, bindings, overlap proofs, candidate code closure, and distinct age recipients are sealed before calibration. Prior archives remain candidate-owned and unavailable.
 
-Confirmation evaluates the fixed candidate and both comparators exactly once on all generation-7 images after an atomic spent transition and permanent access claim. It passes only if the lower 95 percent AP-delta bound exceeds 0.011828125 against Cellpose-SAM and zero against N1, mean AP exceeds both, all preservation and condition clauses hold, and every condition is retained. Bootstrap seed is 2027010704. Infrastructure failure after burn consumes the surface and is retained without a verdict.
+The fixed order is: seal generations 7 and 8; verify all identities; run one working-calibration grid; freeze the selector; atomically spend and open generation 7 once; run the development decision; atomically spend and open generation 8 once only if development passes.
 
-Only a full confirmation pass permits the limited statement that MorphAffinity improved the controlled synthetic generation-7 protocol. Any failure is retained and cannot be repaired by changing this frozen grid or its criteria.
+## 4. Fresh development and confirmation admission
+
+Fresh development evaluates N7, native N1, and official fine-tuned Cellpose-SAM on every generation-7 case with identical failure rows. N7 passes only if mean AP exceeds the stronger comparator by more than 0.03744; both 10,000-resample paired group-bootstrap lower bounds are above zero; exact boundary F, d32 error, BSD distance, fine merges, and coarse splits are no worse than either comparator; and no condition loses more than 0.05 AP. Bootstrap seed is 2027010703.
+
+Confirmation evaluates the same frozen candidate and comparators exactly once on all generation-8 cases. It passes only if the lower 95 percent AP-delta bound exceeds 0.011828125 against Cellpose-SAM and zero against N1, mean AP exceeds both, all preservation and condition clauses hold, and every condition is retained. Bootstrap seed is 2027010704. Infrastructure failure after either burn consumes that surface and is retained without a verdict.
+
+Only a full confirmation pass permits the limited statement that MorphAffinity improved the controlled synthetic generation-8 protocol. Any failure is retained and cannot be repaired by changing this frozen mechanism, grid, ordering, surfaces, or criteria.
