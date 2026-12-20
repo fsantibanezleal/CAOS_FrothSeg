@@ -1999,12 +1999,13 @@
     "watery"
   ],
   "complete": true,
+  "delivery_finalized_by": "scripts/build_sequence_videos.py",
   "excluded_primary_cases": [
     "empty-control"
   ],
-  "file_count": 1241,
+  "file_count": 1252,
   "generated_by": "python -m fslab.pipeline showcase",
-  "hashed_file_count": 1240,
+  "hashed_file_count": 1251,
   "method_count": 15,
   "methods": [
     "C1",
@@ -2033,6 +2034,18 @@
     "prediction_frame_count": 600,
     "prediction_method_count": 15,
     "prediction_sequence_count": 75,
-    "sequence_count": 5
+    "sequence_count": 5,
+    "videos": {
+      "artifact_count": 10,
+      "complete": true,
+      "containers": [
+        "mp4",
+        "webm"
+      ],
+      "hashed_file_count": 11,
+      "manifest_path": "showcase/temporal/videos/manifest.json",
+      "manifest_sha256": "6d73efd0fb7ecab500af01edbc6e701ccaea54c496669499cf6afb2920342377",
+      "sequence_count": 5
+    }
   }
 }

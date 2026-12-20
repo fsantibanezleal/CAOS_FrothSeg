@@ -146,6 +146,9 @@ python scripts/benchmark_sam2_video.py --output data/derived/temporal/sam2_1.jso
 
 # publish to the web contract
 python -m fslab.pipeline showcase --input data/derived --output <sandbox>
+
+# encode the five browser previews and register their hashes in showcase/manifest.json
+python scripts/build_sequence_videos.py --temp-root E:/_Temp/frothseg-sequence-videos
 ```
 
 Pass a sandbox `--output-root` when probing. The canonical root is a release artifact.

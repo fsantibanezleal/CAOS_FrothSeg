@@ -20,6 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_MANIFEST = ROOT / "data/derived/showcase/temporal/manifest.json"
 OUTPUT_ROOT = ROOT / "data/derived/showcase/temporal/videos"
+SHOWCASE_MANIFEST = ROOT / "data/derived/showcase/manifest.json"
 SEQUENCE_IDS = ("poly-normal", "fine-froth", "glare-storm", "motion-fast", "bursting")
 FRAME_COUNT = 8
 FPS = 4
@@ -52,6 +53,82 @@ def ffmpeg_path(explicit: str | None) -> str:
 
 def _run(command: list[str]) -> None:
     subprocess.run(command, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+
+
+def _write_json_atomic(path: Path, document: dict[str, object]) -> None:
+    """Replace one JSON document without exposing a partially written release manifest."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    handle, temporary = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
+    try:
+        with os.fdopen(handle, "w", encoding="utf-8", newline="\n") as stream:
+            json.dump(document, stream, indent=2, sort_keys=True)
+            stream.write("\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, path)
+    finally:
+        temporary_path = Path(temporary)
+        if temporary_path.exists():
+            temporary_path.unlink()
+
+
+def register_video_bundle(
+    document: dict[str, object],
+    *,
+    manifest_path: Path,
+    output_root: Path,
+    showcase_manifest: Path = SHOWCASE_MANIFEST,
+) -> None:
+    """Attach the independently encoded delivery bundle to the canonical showcase identity."""
+    if manifest_path.parent.resolve() != output_root.resolve():
+        raise ValueError("video manifest must be written inside the declared output root")
+    if not showcase_manifest.is_file():
+        raise FileNotFoundError(f"showcase manifest is missing: {showcase_manifest}")
+    showcase = json.loads(showcase_manifest.read_text(encoding="utf-8"))
+    temporal = showcase.get("temporal")
+    if not isinstance(temporal, dict):
+        raise ValueError("showcase manifest has no temporal contract")
+    if temporal.get("manifest_path") != document.get("source_manifest"):
+        raise ValueError("video bundle is not derived from the showcase temporal manifest")
+    if temporal.get("manifest_sha256") != document.get("source_manifest_sha256"):
+        raise ValueError("video bundle source manifest hash is stale")
+
+    output_paths = {
+        str(output["path"])
+        for sequence in document.get("sequences", [])
+        for output in sequence.get("outputs", {}).values()
+    }
+    expected_artifact_count = len(SEQUENCE_IDS) * 2
+    if len(output_paths) != expected_artifact_count:
+        raise ValueError("video bundle must contain one MP4 and one WebM per sequence")
+    for relative_path in output_paths:
+        path = ROOT / "data/derived" / relative_path
+        if not path.is_file():
+            raise FileNotFoundError(f"video bundle output is missing: {relative_path}")
+
+    relative_manifest = manifest_path.relative_to(ROOT / "data/derived").as_posix()
+    temporal["videos"] = {
+        "manifest_path": relative_manifest,
+        "manifest_sha256": sha256(manifest_path),
+        "artifact_count": expected_artifact_count,
+        "hashed_file_count": expected_artifact_count + 1,
+        "sequence_count": len(SEQUENCE_IDS),
+        "containers": ["mp4", "webm"],
+        "complete": True,
+    }
+    actual_files = {
+        path.relative_to(showcase_manifest.parent.parent).as_posix()
+        for path in showcase_manifest.parent.rglob("*")
+        if path.is_file() and path != showcase_manifest
+    }
+    declared_video_paths = output_paths | {relative_manifest}
+    if not declared_video_paths <= actual_files:
+        raise ValueError("video bundle registration does not cover its generated files")
+    showcase["hashed_file_count"] = len(actual_files)
+    showcase["file_count"] = len(actual_files) + 1
+    showcase["complete"] = bool(showcase.get("complete")) and temporal["videos"]["complete"]
+    showcase["delivery_finalized_by"] = "scripts/build_sequence_videos.py"
+    _write_json_atomic(showcase_manifest, showcase)
 
 
 def encode(ffmpeg: str, source_pattern: Path, destination: Path, container: str) -> None:
@@ -192,7 +269,12 @@ def build(*, ffmpeg: str, temp_root: Path, output_root: Path = OUTPUT_ROOT) -> d
         "sequences": records,
     }
     manifest_path = output_root / "manifest.json"
-    manifest_path.write_text(json.dumps(document, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    _write_json_atomic(manifest_path, document)
+    register_video_bundle(
+        document,
+        manifest_path=manifest_path,
+        output_root=output_root,
+    )
     return document
 
 

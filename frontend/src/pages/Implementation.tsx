@@ -168,7 +168,7 @@ function ArchitectureSVG({ es }: { es: boolean }) {
   /* Six top-level nodes, one labelled edge between each. Values read from:
      manifests/learned-dataset-v2.json (16 conditions, 384 samples, 192 groups, splits),
      data/derived/method-benchmark.json (15 methods, 960 cells),
-     data/derived/showcase/manifest.json (180 pairs, 795 temporal artifacts, 1240 hashed files),
+     data/derived/showcase/manifest.json (180 pairs, 795 temporal artifacts, 10 videos, 1251 hashed files),
      data-pipeline/fslab/core/gate.py (1500 ms, 262144 bytes),
      .github/workflows/deploy-pages.yml + frontend/copy-data.mjs (build and overlay),
      docs/architecture/04_live-lane-pyodide.md + 07_deploy.md (live method set, device choice). */
@@ -195,7 +195,7 @@ function ArchitectureSVG({ es }: { es: boolean }) {
         ? ['13 manifiestos de caso · frothseg.manifest/v1', 'benchmark unificado: 15 x 64 = 960 celdas', 'showcase 180 pares · temporal 795 archivos']
         : ['13 case manifests · frothseg.manifest/v1', 'unified benchmark: 15 x 64 = 960 cells', 'showcase 180 pairs · temporal 795 files'],
       tag: es ? 'versionado' : 'committed',
-      edge: es ? 're-hash de 1240 archivos, byte a byte' : 're-hash of 1240 files, byte for byte',
+      edge: es ? 're-hash de 1251 archivos, byte a byte' : 're-hash of 1251 files, byte for byte',
     },
     {
       title: es ? '4 · Puertas de verificación' : '4 · Verification gates',
@@ -233,8 +233,8 @@ function ArchitectureSVG({ es }: { es: boolean }) {
       </title>
       <desc id="fs-arch-desc">
         {es
-          ? 'Seis etapas en cadena. El generador produce el dataset agrupado; los motores offline producen etiquetas y métricas; la evidencia versionada guarda manifiestos, el benchmark de 960 celdas, 180 pares de showcase y 795 archivos temporales; las puertas de verificación vuelven a hashear 1240 archivos; el bundle estático superpone los artefactos; el navegador los reproduce y solo ejecuta en vivo cuatro métodos acotados.'
-          : 'Six chained stages. The generator produces the grouped dataset; the offline engines produce labels and metrics; the versioned evidence stores manifests, the 960-cell benchmark, 180 showcase pairs, and 795 temporal files; the verification gates re-hash 1240 files; the static bundle overlays the artifacts; the browser replays them and runs only four bounded methods live.'}
+          ? 'Seis etapas en cadena. El generador produce el dataset agrupado; los motores offline producen etiquetas y métricas; la evidencia versionada guarda manifiestos, el benchmark de 960 celdas, 180 pares de showcase, 795 artefactos temporales y 10 videos; las puertas de verificación vuelven a hashear 1251 archivos; el bundle estático superpone los artefactos; el navegador los reproduce y solo ejecuta en vivo cuatro métodos acotados.'
+          : 'Six chained stages. The generator produces the grouped dataset; the offline engines produce labels and metrics; the versioned evidence stores manifests, the 960-cell benchmark, 180 showcase pairs, 795 temporal artifacts, and 10 videos; the verification gates re-hash 1251 files; the static bundle overlays the artifacts; the browser replays them and runs only four bounded methods live.'}
       </desc>
       <DgArrowDefs id={marker} />
       {boxes.map((box, index) => {
@@ -468,7 +468,7 @@ function Determinism({ es, refsLabel }: { es: boolean; refsLabel: string }) {
 function ContractChainSVG({ es }: { es: boolean }) {
   const marker = 'fs-chain-arrow';
   /* Values read from data/derived/manifests/poly-normal.json (seed 102, 197 instances, artifact
-     byte sizes), data/derived/showcase/manifest.json (hashed_file_count 1240) and
+     byte sizes), data/derived/showcase/manifest.json (hashed_file_count 1251) and
      scripts/check_artifacts.py (the checks performed). */
   return (
     <svg viewBox="0 0 760 616" className="fig-svg wide" role="img" aria-labelledby="fs-chain-title fs-chain-desc">
@@ -510,8 +510,8 @@ function ContractChainSVG({ es }: { es: boolean }) {
         x={100} y={452} w={270} h={114}
         title={es ? 'Auditoría en Python' : 'Python audit'}
         lines={es
-          ? ['existe · no vacío · bytes', 'sha256 · lane = puerta', 'inventario exacto: 1240']
-          : ['exists · non-empty · bytes', 'sha256 · lane = gate', 'exact inventory: 1240']}
+          ? ['existe · no vacío · bytes', 'sha256 · lane = puerta', 'inventario exacto: 1251']
+          : ['exists · non-empty · bytes', 'sha256 · lane = gate', 'exact inventory: 1251']}
       />
       <DgBox
         x={390} y={452} w={270} h={114}
@@ -671,9 +671,9 @@ function Contracts({ es, refsLabel }: { es: boolean; refsLabel: string }) {
       </p>
       <p className="measure">
         {es
-          ? 'La capa de reproducción se comprueba como identidades, no como muestreo. El manifiesto del showcase debe contener los quince métodos y los doce casos de presentación, con el control vacío declarado como exclusión explícita y los trece casos del benchmark contados aparte; el conjunto observado de pares debe ser igual al conjunto esperado, no solo del mismo tamaño. Cada par aporta tres archivos hasheados. La auditoría compara además el inventario completo del directorio contra el conjunto esperado y falla tanto por un archivo que falta como por uno que sobra, con 1240 archivos hasheados y 1241 contados. El ráster compacto de etiquetas tiene su propia validación estructural: encabezado con número mágico y versión, y la suma de las longitudes de secuencia debe ser exactamente el número de píxeles, con al menos una secuencia de primer plano, así que un archivo truncado o vacío no pasa como resultado.'
-          : 'The replay layer is checked as identities, not as sampling. The showcase manifest must contain the fifteen methods and the twelve presentation cases, with the empty control declared as an explicit exclusion and the thirteen benchmark cases counted separately; the observed set of pairs must equal the expected set, not merely match in size. Each pair contributes three hashed files. The audit also compares the full directory inventory against the expected set and fails both on a missing file and on an extra one, with 1240 hashed files and 1241 counted. The compact label raster has its own structural validation: a header with a magic number and version, and the sum of the run lengths must be exactly the pixel count, with at least one foreground run, so a truncated or empty file cannot pass as a result.'}
-        {/* 15 / 12 / 13 / 180, 1240 hashed and 1241 counted: data/derived/showcase/manifest.json;
+          ? 'La capa de reproducción se comprueba como identidades, no como muestreo. El manifiesto del showcase debe contener los quince métodos y los doce casos de presentación, con el control vacío declarado como exclusión explícita y los trece casos del benchmark contados aparte; el conjunto observado de pares debe ser igual al conjunto esperado, no solo del mismo tamaño. Cada par aporta tres archivos hasheados. El manifiesto anidado de video añade dos contenedores por secuencia y su propia identidad. La auditoría compara además el inventario completo del directorio contra el conjunto esperado y falla tanto por un archivo que falta como por uno que sobra, con 1251 archivos hasheados y 1252 contados. El ráster compacto de etiquetas tiene su propia validación estructural: encabezado con número mágico y versión, y la suma de las longitudes de secuencia debe ser exactamente el número de píxeles, con al menos una secuencia de primer plano, así que un archivo truncado o vacío no pasa como resultado.'
+          : 'The replay layer is checked as identities, not as sampling. The showcase manifest must contain the fifteen methods and the twelve presentation cases, with the empty control declared as an explicit exclusion and the thirteen benchmark cases counted separately; the observed set of pairs must equal the expected set, not merely match in size. Each pair contributes three hashed files. The nested video manifest adds two containers per sequence and its own identity. The audit also compares the full directory inventory against the expected set and fails both on a missing file and on an extra one, with 1251 hashed files and 1252 counted. The compact label raster has its own structural validation: a header with a magic number and version, and the sum of the run lengths must be exactly the pixel count, with at least one foreground run, so a truncated or empty file cannot pass as a result.'}
+        {/* 15 / 12 / 13 / 180, 1251 hashed and 1252 counted: data/derived/showcase/manifest.json;
             the set equality, inventory and RLE structural checks: scripts/check_artifacts.py */}
       </p>
       <Equation

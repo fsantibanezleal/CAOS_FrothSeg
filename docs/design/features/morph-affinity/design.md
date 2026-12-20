@@ -37,4 +37,3 @@ The calibration ledger is terminal even when no configuration qualifies. Develop
 ## Admission and product boundary
 
 All arms receive identical authenticated image bytes and truth, retain every case and condition, and use the common metric implementation. Native decoders remain native and are explicitly bound. Development requires the fixed AP margin, both positive paired lower bounds, and no regression against either comparator in exact-boundary F, d32 error, BSD distance, fine merges, coarse splits, or the condition floor. Confirmation adds the registered Cellpose-SAM lower-bound threshold. Until all clauses pass, MorphAffinity remains research-only and the accepted 15-method product registry is unchanged.
-

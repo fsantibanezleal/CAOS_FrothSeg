@@ -50,6 +50,11 @@ jobs:
           python -c "import sys, yaml, pathlib; [yaml.safe_load(p.read_text()) for p in pathlib.Path('.github/workflows').glob('*.yml')]; print('workflows: OK')"
       - name: CONTRACT 2, manifests and artifacts consistent
         run: python scripts/check_artifacts.py
+      - name: Product completeness matches the branch release boundary
+        run: |
+          profile=development
+          if [ "$GITHUB_REF" = "refs/heads/main" ]; then profile=release; fi
+          python scripts/check_product_completeness.py --profile "$profile"
       - name: VERSION is the single source (T4)
         run: python scripts/check_version_coherence.py
       - name: The SDD, every requirement with a real gate (ADR-0075)

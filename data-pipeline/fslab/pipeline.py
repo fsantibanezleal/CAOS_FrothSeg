@@ -21,13 +21,16 @@ from .core.manifest import build_index
 from .io.formats import write_json
 from .model_registry import registry_document
 from .showcase import (
+    bake as bake_showcase_artifacts,
+    decode_label_runs,
+)
+from .showcase_contract import (
     PRIMARY_EXCLUDED_CASE_IDS,
     TEMPORAL_CASE_IDS,
     TEMPORAL_FRAMES,
     TEMPORAL_METRIC_FIELDS,
     TEMPORAL_PREDICTION_SOURCES,
-    bake as bake_showcase_artifacts,
-    decode_label_runs,
+    verify_sequence_video_bundle,
 )
 from .stages import benchmark, export, generate
 
@@ -373,6 +376,14 @@ def check() -> int:
                             mismatches += 1
                         if isinstance(relative_path, str):
                             expected_showcase_paths.add(relative_path)
+            video_errors, video_paths = verify_sequence_video_bundle(
+                temporal_summary.get("videos", {}),
+                derived_root=DERIVED,
+            )
+            for error in video_errors:
+                print(f"  DRIFT {error}")
+                mismatches += 1
+            expected_showcase_paths |= video_paths
         actual_showcase_paths = {
             path.relative_to(DERIVED).as_posix()
             for path in showcase_path.parent.rglob("*")

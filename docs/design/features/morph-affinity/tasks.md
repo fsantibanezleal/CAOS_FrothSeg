@@ -11,4 +11,3 @@
 - [ ] On calibration pass only, spend and evaluate generation 7 once; retain every admission clause.
 - [ ] On development pass only, spend and evaluate generation 8 once; retain every confirmation clause.
 - [ ] Promote only compact evidence and add MorphAffinity to the accepted registry only after full confirmation admission.
-

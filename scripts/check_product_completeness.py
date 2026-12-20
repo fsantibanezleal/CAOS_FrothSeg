@@ -11,12 +11,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "data-pipeline"))
 
 from fslab.model_registry import METHODS, validate_registry  # noqa: E402
-from fslab.registry import list_cases  # noqa: E402
-from fslab.showcase import (  # noqa: E402
+from fslab.showcase_contract import (  # noqa: E402
+    CANONICAL_CASE_IDS,
     PRIMARY_EXCLUDED_CASE_IDS,
     TEMPORAL_CASE_IDS,
     TEMPORAL_FRAMES,
     TEMPORAL_PREDICTION_SOURCES,
+    verify_sequence_video_bundle,
     verify_temporal_prediction,
 )
 
@@ -63,7 +64,7 @@ def check_development() -> list[str]:
     else:
         showcase = json.loads(showcase_path.read_text(encoding="utf-8"))
         expected_ids = {method.id for method in METHODS}
-        expected_case_ids = {case.id for case in list_cases()}
+        expected_case_ids = set(CANONICAL_CASE_IDS)
         primary_case_ids = expected_case_ids - set(PRIMARY_EXCLUDED_CASE_IDS)
         expected_pairs = {
             (method.id, case_id)
@@ -241,6 +242,12 @@ def check_development() -> list[str]:
                     )
                     errors.extend(row_errors)
                     expected_showcase_paths |= row_paths
+            video_errors, video_paths = verify_sequence_video_bundle(
+                temporal_summary.get("videos", {}),
+                derived_root=ROOT / "data/derived",
+            )
+            errors.extend(video_errors)
+            expected_showcase_paths |= video_paths
         actual_showcase_paths = {
             path.relative_to(ROOT / "data/derived").as_posix()
             for path in showcase_path.parent.rglob("*")

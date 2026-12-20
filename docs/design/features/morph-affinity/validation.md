@@ -12,4 +12,3 @@
 | MA-008 | Race two burn processes, crash around the spent transition, delete access files, or attempt a second open; require exactly one capability and permanent refusal thereafter. | `research/frontier/morph_affinity/test_protocol.py::test_adversarial_concurrent_or_repeated_burn_is_refused` |
 | MA-009 | Raise after burn during decrypt, model load, CUDA, inference, or scoring; require a spent surface and one immutable negative-infrastructure/no-verdict result. | `research/frontier/morph_affinity/test_evaluator.py::test_adversarial_post_burn_failure_is_terminal_no_verdict_evidence` |
 | MA-010 | Return empty, malformed, exceptional, or non-finite predictions from each arm; require the registered empty-mask values or shared finite failure row with no dropped denominator. | `research/frontier/morph_affinity/test_selector.py::test_adversarial_empty_malformed_or_nonfinite_output_is_retained` |
-

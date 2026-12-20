@@ -1,5 +1,6 @@
 import hashlib
 import json
+import re
 from pathlib import Path
 
 from fslab.model_registry import METHODS
@@ -11,6 +12,20 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def test_ci_cannot_bypass_development_or_release_completeness_profiles():
+    workflow = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+    step = re.search(
+        r"- name: Product completeness matches the branch release boundary\n"
+        r"\s+run: \|\n(?P<body>(?:\s{10}.+\n){3})",
+        workflow,
+    )
+    assert step is not None
+    body = step.group("body")
+    assert "profile=development" in body
+    assert 'if [ "$GITHUB_REF" = "refs/heads/main" ]; then profile=release; fi' in body
+    assert 'python scripts/check_product_completeness.py --profile "$profile"' in body
 
 
 def test_unified_benchmark_covers_every_registered_method():

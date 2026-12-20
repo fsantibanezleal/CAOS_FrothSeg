@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DERIVED = ROOT / "data/derived"
 MANIFEST = DERIVED / "showcase/temporal/videos/manifest.json"
 SOURCE_MANIFEST = DERIVED / "showcase/temporal/manifest.json"
+SHOWCASE_MANIFEST = DERIVED / "showcase/manifest.json"
 SEQUENCE_IDS = ["poly-normal", "fine-froth", "glare-storm", "motion-fast", "bursting"]
 
 
@@ -63,3 +64,19 @@ def test_video_manifest_contains_only_portable_relative_paths() -> None:
         paths.extend(frame["path"] for frame in record["source_frames"])
         paths.extend(output["path"] for output in record["outputs"].values())
     assert all(not Path(path).is_absolute() and "\\" not in path and ".." not in path for path in paths)
+
+
+def test_video_bundle_is_registered_in_the_canonical_showcase_identity() -> None:
+    showcase = json.loads(SHOWCASE_MANIFEST.read_text(encoding="utf-8"))
+    summary = showcase["temporal"]["videos"]
+    assert summary == {
+        "artifact_count": 10,
+        "complete": True,
+        "containers": ["mp4", "webm"],
+        "hashed_file_count": 11,
+        "manifest_path": "showcase/temporal/videos/manifest.json",
+        "manifest_sha256": digest(MANIFEST),
+        "sequence_count": 5,
+    }
+    assert showcase["hashed_file_count"] == 1251
+    assert showcase["file_count"] == 1252
