@@ -26,4 +26,4 @@ YOLO executes offline for canonical batch inference and every temporal frame. Te
 
 Ultralytics is distributed under AGPL-3.0 unless an applicable enterprise licence is obtained. Model quality and distribution permission are separate gates. A technically valid checkpoint cannot be embedded into a differently licensed delivery without review.
 
-Implementation is in `data-pipeline/fslab/learning/train_yolo_seg.py`, with temporal loading in `data-pipeline/fslab/temporal_bake.py`. Evidence is checked by `tests/test_learned_registry.py`, `tests/test_release_evidence.py`, and the artifact contract. Applied-domain reference: Flow Measurement and Instrumentation (2026), DOI `10.1016/j.flowmeasinst.2026.103507`.
+Implementation is in `data-pipeline/fslab/learning/train_yolo_seg.py`, with temporal loading in `data-pipeline/fslab/temporal_bake.py`. Evidence is checked by `tests/test_learned_artifacts.py`, `tests/test_release_evidence.py`, and the artifact contract. Applied-domain reference: Flow Measurement and Instrumentation (2026), DOI `10.1016/j.flowmeasinst.2026.103507`.

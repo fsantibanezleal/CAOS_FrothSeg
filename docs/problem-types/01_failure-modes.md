@@ -47,4 +47,4 @@ When a result fails, inspect it in this order:
 
 The canonical cases deliberately cover fine and coarse populations, normal polydispersity, glare, defocus, low light, high loading, edge framing, fast motion, bursting, and watery froth. The empty control remains in evaluation even though it is excluded from the main showcase selector. These controls make false positives and failure handling visible.
 
-Relevant implementations and checks are `data-pipeline/fslab/science/segment.py`, `data-pipeline/fslab/temporal.py`, `tests/test_classical_research.py`, `tests/test_multitask_models.py`, and `tests/test_temporal_bake.py`.
+Relevant implementations and checks are `data-pipeline/fslab/science/segment.py`, `data-pipeline/fslab/temporal.py`, `tests/test_r3_classical_tier.py`, `tests/test_multitask_models.py`, and `tests/test_temporal_sequences.py`.

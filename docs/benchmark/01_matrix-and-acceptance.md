@@ -44,4 +44,4 @@ An acceptance review should therefore answer five questions in order:
 4. Are prompted, framewise, synthetic, and adjacent-domain results kept in their own lanes?
 5. Does the claim remain no stronger than the protected evidence permits?
 
-The executable checks are `tests/test_release_evidence.py`, `tests/test_method_registry.py`, `tests/test_temporal_bake.py`, and `scripts/check_artifacts.py`. The benchmark passes only when the matrix and its scientific interpretation pass together.
+The executable checks are `tests/test_release_evidence.py`, `tests/test_method_registry.py`, `tests/test_temporal_sequences.py`, and `scripts/check_artifacts.py`. The benchmark passes only when the matrix and its scientific interpretation pass together.

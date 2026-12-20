@@ -26,4 +26,4 @@ The general-purpose prior is not calibrated to dense fine froth. Sparse point sa
 
 The companion web replays all committed still and sequence evidence and clearly labels native prompted video. It does not download the checkpoint or run SAM 2.1 on a browser upload. Encoded sequence previews show the canonical frames; scientific measurements remain tied to frame labels and prediction artifacts.
 
-Validation is covered by `tests/test_learned_registry.py`, `tests/test_temporal_bake.py`, `tests/test_release_evidence.py`, the run manifest, and the temporal benchmark artifacts. SAM 2 is Apache-2.0. Method reference: Ravi et al. (2024), arXiv `2408.00714`.
+Validation is covered by `tests/test_learned_artifacts.py`, `tests/test_temporal_sequences.py`, `tests/test_release_evidence.py`, the run manifest, and the temporal benchmark artifacts. SAM 2 is Apache-2.0. Method reference: Ravi et al. (2024), arXiv `2408.00714`.
