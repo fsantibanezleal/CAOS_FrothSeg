@@ -29,10 +29,10 @@
   <text class="cd mono" x="34" y="202">manifests/ + data-pipeline/</text>
 
   <rect class="bx" x="232" y="76" width="190" height="142" rx="10"/>
-  <text class="it" x="246" y="100">Complete method ladder</text>
-  <text class="mu" x="246" y="122">C1-C7 classical floor</text>
-  <text class="mu" x="246" y="140">L1-L7 learned/foundation</text>
-  <text class="mu" x="246" y="158">N1 experimental LamellaStar model</text>
+  <text class="it" x="246" y="100">Complete method portfolio</text>
+  <text class="mu" x="246" y="122">Seven image-processing algorithms</text>
+  <text class="mu" x="246" y="140">Seven task-trained or pretrained models</text>
+  <text class="mu" x="246" y="158">Experimental LamellaStar model</text>
   <text class="mu" x="246" y="176">Training, resume, inference</text>
   <text class="cd mono" x="246" y="202">models/ + fslab/learning/</text>
 
@@ -69,7 +69,7 @@
   <text class="it" x="482" y="274">Bounded companion website</text>
   <text class="mu" x="482" y="298">Replays selected canonical and held-out evidence without</text>
   <text class="mu" x="482" y="316">retraining or recomputing the benchmark at deployment.</text>
-  <text class="mu" x="482" y="340">Validated live: C1, C3, C4 and legacy SlimSAM.</text>
+  <text class="mu" x="482" y="340">Live: Otsu, two watershed engines, SlimSAM.</text>
   <text class="mu" x="482" y="358">Replay: all 15 methods x 13 canonical cases.</text>
   <text class="cd mono" x="482" y="384">frontend/ + copy-data.mjs</text>
   <text class="mu" x="482" y="404">Uploads stay local; heavy work exports an offline job command.</text>

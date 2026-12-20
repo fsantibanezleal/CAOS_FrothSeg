@@ -21,17 +21,19 @@ for (const [w, h] of [[1280, 800], [1600, 900], [2560, 1440]]) {
     }
     const m = await page.evaluate(() => {
       const stage = document.querySelector('.fs-main');
-      const inst = document.querySelector('.fs-overlay-view, .fs-sequence-stage, .fs-main canvas, .fs-main img');
-      if (!stage || !inst) return { missing: true };
-      const s = stage.getBoundingClientRect(), i = inst.getBoundingClientRect();
+      const instrument = document.querySelector('.fs-instrument');
+      const subject = document.querySelector('.fs-overlay-view, .fs-sequence-stage, .fs-main canvas, .fs-main img');
+      if (!stage || !instrument || !subject) return { missing: true };
+      const s = stage.getBoundingClientRect(), i = instrument.getBoundingClientRect(), v = subject.getBoundingClientRect();
       return {
         instPct: +(100 * (i.width * i.height) / (innerWidth * innerHeight)).toFixed(1),
-        fillOfStage: +(100 * (i.width * i.height) / (s.width * s.height)).toFixed(1),
-        cropped: i.bottom > s.bottom + 2 || i.right > s.right + 2,
+        subjectPct: +(100 * (v.width * v.height) / (innerWidth * innerHeight)).toFixed(1),
+        fillOfStage: +(100 * (v.width * v.height) / (s.width * s.height)).toFixed(1),
+        cropped: i.bottom > s.bottom + 2 || i.right > s.right + 2 || v.bottom > i.bottom + 2 || v.right > i.right + 2,
         docOverflow: document.documentElement.scrollHeight > innerHeight + 2,
       };
     });
-    const bad = m.missing || m.cropped || m.docOverflow || m.fillOfStage < 30;
+    const bad = m.missing || m.cropped || m.docOverflow || m.instPct < 60 || m.fillOfStage < 30;
     if (bad) failures += 1;
     console.log(`${w}x${h} ${lane.padEnd(8)} ${bad ? 'FAIL' : 'PASS'}`, JSON.stringify(m));
   }
@@ -39,6 +41,6 @@ for (const [w, h] of [[1280, 800], [1600, 900], [2560, 1440]]) {
 }
 await browser.close();
 console.log(failures
-  ? '\nINSTRUMENT GATE FAILED: the instrument is cropped, missing or underfilling its stage.'
-  : '\nINSTRUMENT GATE PASSED: uncropped and filling its stage in both lanes at three viewports.');
+  ? '\nINSTRUMENT GATE FAILED: the governed view is below 60%, cropped, missing or underfilling its stage.'
+  : '\nINSTRUMENT GATE PASSED: governed view >=60%, uncropped, and subject fills its stage in both lanes.');
 process.exit(failures ? 1 : 0);

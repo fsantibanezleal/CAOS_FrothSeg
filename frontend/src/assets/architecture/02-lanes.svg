@@ -31,7 +31,7 @@
   <text class="cd mono" x="48" y="194">data-pipeline/fslab/</text>
   <rect class="bx" x="34" y="220" width="246" height="70" rx="7"/>
   <text class="it" x="48" y="242">All 15 methods</text>
-  <text class="mu" x="48" y="260">C1-C7, L1-L7, N1 batch inference</text>
+  <text class="mu" x="48" y="260">15 registered engines in batch inference</text>
   <text class="cd mono" x="48" y="278">models/*/run.json</text>
   <rect class="bx" x="34" y="304" width="246" height="88" rx="7"/>
   <text class="it" x="48" y="326">Full evaluation and export</text>
@@ -60,8 +60,8 @@
   <text class="ln" x="622" y="98">BROWSER: image exploration</text>
   <text class="mu" x="622" y="116">Local browser execution, no upload server</text>
   <rect class="bx" x="622" y="136" width="246" height="70" rx="7"/>
-  <text class="it" x="636" y="158">Classical implementations matched to Python</text>
-  <text class="mu" x="636" y="176">C1 Otsu, C3 H-max, C4 distance</text>
+  <text class="it" x="636" y="158">Image-processing engines matched to Python</text>
+  <text class="mu" x="636" y="176">Otsu, H-max watershed, distance watershed</text>
   <text class="cd mono" x="636" y="194">16-condition parity gate</text>
   <rect class="bx" x="622" y="220" width="246" height="70" rx="7"/>
   <text class="it" x="636" y="242">Legacy light model</text>

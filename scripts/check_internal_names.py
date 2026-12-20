@@ -21,9 +21,10 @@ inventory parse in ``check_notebook_depth.py``) are internal names too (0.15.001
 case written, never part of a longer word) on every surface above; the notebook's ``caos`` metadata, whose ``methods`` lists
 them, is not text a reader sees.
 
-In a title or a heading (a markdown heading, ``caos.title``, a LaTeX ``\\title``, ``\\section``, ``\\caption``, a manuscript
-title, a JSON value under a ``title``, ``heading``, ``label``, ``name``, ``tab`` or ``caption`` key) the bare words "classical",
-"clásico" and "tier" are tier names too. What stays: the SDD and ``docs/`` (internal design records), code identifiers, a string
+In reader-facing prose the bare word "tier" is an internal grouping name. In a title or heading (a markdown heading,
+``caos.title``, a LaTeX ``\\title``, ``\\section``, ``\\caption``, a manuscript title, or a JSON value under a ``title``,
+``heading``, ``label``, ``name``, ``tab`` or ``caption`` key), the bare words "classical" and "clásico" are internal names too.
+What stays: the SDD and ``docs/`` (internal design records), code identifiers, a string
 that is a lowercase key (``"sota"``), the ``caos`` metadata ids (``methods``, ``beyond``), ``product.json`` ``covers``, a cited
 work's title in References or the bibliography, and a line that carries the marker ``internal-name-ok`` (a reviewed use whose
 words mean something else, such as "classical mechanics").
@@ -55,9 +56,9 @@ PHRASES = re.compile(
     r"state[\s~-]+of[\s~-]+(?:the[\s~-]+)?art"
     r"|\bsota\b"
     r"|\bestado\s+del\s+arte\b"
-    r"|\bclassical\s+(?:tiers?|approach(?:es)?|methods?|models?|baselines?)\b"
+    r"|\bclassical\s+(?:tiers?|approach(?:es)?|methods?|models?|baselines?|floor|reference|algorithms?|entries|ladder|group)\b"
     r"|\b(?:enfoques?|m[ée]todos?|modelos?)\s+cl[áa]sic[oa]s?\b"
-    r"|\b(?:method|three)\s+tiers?\b|\btiers?\s+of\s+methods?\b"
+    r"|\b(?:method|three|learned|dense\s+learned)\s+tiers?\b|\btiers?\s+of\s+methods?\b|\btiers?\b"
     r"|\bBS-\d+\b",
     re.IGNORECASE,
 )
@@ -366,8 +367,14 @@ def source_findings(rel: str, text: str) -> list[str]:
     for n, line in enumerate(lines, 1):
         for m in JS_STRING.finditer(line):
             s = next(g for g in m.groups() if g is not None)
+            # Template expressions are code, not reader-facing text. Without removing them,
+            # `${method.tier}` is reported even when the rendered family name is domain-facing.
+            if m.group(3) is not None:
+                s = re.sub(r"\$\{.*?\}", "", s)
             if not KEY_LIKE.match(s) and not source_key_access(line, m, s):
-                hits.setdefault(n, []).extend(words(s))
+                before = line[:m.start()]
+                heading = re.search(r"(?:\blabel\s*[=:]|\bariaLabel\s*=|<h[1-6]\b|<th\b)", before, re.IGNORECASE) is not None
+                hits.setdefault(n, []).extend(words(s, heading=heading))
     joined = "\n".join(lines)
     for m in JSX_TEXT.finditer(joined):
         for pattern in (PHRASES, LADDER) if LADDER is not None else (PHRASES,):
@@ -390,6 +397,12 @@ def app_findings(root: Path) -> list[str]:
             out += json_findings(root, path)
         elif path.suffix in {".ts", ".tsx"}:
             out += source_findings(path.relative_to(root).as_posix(), path.read_text(encoding="utf-8", errors="replace"))
+        elif path.suffix == ".svg":
+            rel = path.relative_to(root).as_posix()
+            for n, line in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+                found = [w for m in SVG_TEXT.finditer(line) for w in words(m.group(1), heading=True)]
+                if found:
+                    out.append(finding(rel, f"figure text, line {n}", found))
     return out
 
 

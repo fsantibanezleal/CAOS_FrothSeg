@@ -1061,7 +1061,7 @@ function TransferResult({ es, benchmark, real }: { es: boolean; benchmark: Metho
    *  Sources: data/derived/real-adjacent-benchmark.json + data/derived/method-benchmark.json. */
   const tiers = useMemo(() => {
     const groups: Array<{ id: string; en: string; es: string; test: (tier: MethodBenchmarkRow['tier']) => boolean }> = [
-      { id: 'classical', en: 'classical, no learned prior', es: 'clásicos, sin prior aprendido', test: (tier) => tier === 'classical' },
+      { id: 'classical', en: 'image processing, no learned prior', es: 'procesamiento de imágenes, sin prior aprendido', test: (tier) => tier === 'classical' },
       { id: 'trained', en: 'trained in this repository', es: 'entrenados en este repositorio', test: (tier) => tier === TASK_TRAINED_TIER || tier === 'frontier' },
       { id: 'pretrained', en: 'pretrained elsewhere, lightly fine-tuned here', es: 'preentrenados fuera, afinados levemente aquí', test: (tier) => tier === 'foundation' },
     ];
@@ -1085,7 +1085,7 @@ function TransferResult({ es, benchmark, real }: { es: boolean; benchmark: Metho
   const frothLeader = [...joined].sort((a, b) => b.froth - a.froth)[0];
   const frothLeaderRank = frothLeader ? joined.findIndex((row) => row.id === frothLeader.id) + 1 : 0;
   /** The classical family is not unanimous, so the count is taken from the rows instead of asserted.
-   *  After the 2026-08-01 C3/C7 adoption two classical rows fall on the real lane, not one:
+   *  After the 2026-08-01 C3/C7 adoption two image-processing rows fall on the real lane, not one:
    *  C2 gradient immersion watershed 0.017266 to 0.0, and C3 highlight-seeded watershed 0.219578 to
    *  0.127828. C7 moves the other way, 0.232563 to 0.301313.
    *  Sources: data/derived/real-adjacent-benchmark.json methods[] and
@@ -1183,7 +1183,7 @@ function TransferReading({ es }: { es: boolean }) {
       <p className="measure">{es
         ? 'Lo que no sostiene es la conclusión de que la línea base sea mejor sobre espuma. El conjunto adyacente es microscopía celular, que es el dominio de preentrenamiento de ese modelo generalista: está jugando de local. Los especialistas de espuma se entrenaron sobre 192 imágenes de espuma y luego recibieron una modalidad de imagen distinta con sus umbrales de espuma intactos; la degradación es el resultado esperado, no un defecto revelado. La lectura justa es que esta prueba mide robustez al cambio de dominio, y en ese eje el generalista preentrenado gana y los especialistas pequeños pierden, que es lo que la literatura predeciría.'
         : 'What it does not support is the conclusion that the baseline is better on froth. The adjacent collection is cell microscopy, which is the pretraining domain of that generalist model: it is playing at home. The froth specialists were trained on 192 froth images and then handed a different imaging modality with their froth thresholds intact; degradation is the expected outcome, not a defect revealed. The fair reading is that this test measures robustness to domain shift, and on that axis the pretrained generalist wins and the small specialists lose, which is what the literature would predict.'}{' '}<Cite id="stringer2021cellpose" paren /> <Cite id="kirillov2023" paren /></p>
-      <h3>{es ? 'La mejora de los clásicos también informa' : 'The classical improvement is informative too'}</h3>
+      <h3>{es ? 'La mejora del procesamiento de imágenes también informa' : 'The image-processing improvement is informative too'}</h3>
       <p className="measure">{es
         ? 'Otsu con componentes conexas, el método más simple del banco, queda segundo aquí con 0,339 después de puntuar 0,065 sobre espuma. Eso no ocurre porque se haya vuelto mejor, sino porque los núcleos celulares son un problema de instancias más fácil que la espuma: son más dispersos, más redondos, de mayor contraste y rara vez comparten frontera como lo hacen las burbujas empacadas. Es un recordatorio útil de cuánta de la dificultad del banco de espuma es intrínseca a la espuma, y una advertencia contra leer cualquier cifra absoluta de esta pestaña como transferible a una celda de flotación. La misma advertencia aplica al líder: 0,709 sobre núcleos no predice 0,709 sobre espuma.'
         : 'Otsu with connected components, the simplest method on the bench, comes second here at 0.339 after scoring 0.065 on froth. That does not happen because it became better, but because cell nuclei are an easier instance problem than froth: they are sparser, rounder, higher contrast, and rarely share a boundary the way packed bubbles do. It is a useful reminder of how much of the froth bench difficulty is intrinsic to froth, and a warning against reading any absolute figure in this tab as transferable to a flotation cell. The same warning applies to the leader: 0.709 on nuclei does not predict 0.709 on froth.'}{' '}<Cite id="meyer1994" paren /></p>

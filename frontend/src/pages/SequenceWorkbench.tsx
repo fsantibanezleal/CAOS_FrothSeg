@@ -96,7 +96,6 @@ export function useSequenceLane(es: boolean) {
     setFrameIndex(0);
     setPredictionIndex(0);
     setPlaying(false);
-    setTab('replay');
   }, [sequenceIndex]);
 
   useEffect(() => {
@@ -409,7 +408,7 @@ export function SequenceStage({ lane, es }: { lane: SequenceLane; es: boolean })
 
   return (
     <Tabs
-      key={`${sequence.case_id}-${tabEpoch}`}
+      key={`sequence-analysis-${tabEpoch}`}
       initial={tab}
       ariaLabel={es ? 'Análisis de secuencia' : 'Sequence analysis'}
       tabs={tabs.map((item) => ({

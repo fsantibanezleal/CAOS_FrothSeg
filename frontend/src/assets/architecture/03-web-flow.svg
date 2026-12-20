@@ -84,7 +84,7 @@
   <text class="mu" x="630" y="282">Copies only committed validated artifacts</text>
   <text class="mu" x="630" y="302">Showcase bake: 15 x 13 checked pairs</text>
   <text class="mu" x="630" y="322">Benchmark and canonical replay are read-only</text>
-  <text class="mu" x="630" y="342">C1/C3/C4 + SlimSAM are bounded live tools</text>
+  <text class="mu" x="630" y="342">Otsu + two watershed engines + SlimSAM are live</text>
   <text class="cd mono" x="630" y="370">frontend/dist</text>
   <text class="mu" x="630" y="390">Deployment performs no training or bake.</text>
 

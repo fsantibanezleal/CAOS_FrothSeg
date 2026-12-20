@@ -244,7 +244,7 @@ export default function Tool() {
           device: 'cpu', model: `classical/${method}`,
           bsd: bsdFromLabels(labels), encoderMs: 0, totalMs: Math.round(performance.now() - t0),
         };
-        setDevice('cpu · classical, live');
+        setDevice('cpu · image processing, live');
       } else {
         // 4b) model
         if (!segRef.current) {
@@ -767,15 +767,15 @@ export default function Tool() {
               <span className="fs-rail-kicker">{es ? 'Método' : 'Method'}</span>
               <label className="fs-ctl">{es ? 'los 15 evaluados' : 'all 15 evaluated'}
                 <select className="fs-sel" value={showcaseMethodId} onChange={(event) => setShowcaseMethodId(event.target.value)}>
-                  <optgroup label={es ? 'Clásicos' : 'Classical'}>
+                  <optgroup label={es ? 'Procesamiento de imágenes' : 'Image processing'}>
                     {methodBenchmark?.methods.filter((c) => c.id.startsWith('C')).map((c) => (
                       <option key={c.id} value={c.id}>{c.name}</option>))}
                   </optgroup>
-                  <optgroup label={es ? 'Entrenados y fundacionales' : 'Trained and foundation'}>
+                  <optgroup label={es ? 'Modelos neuronales' : 'Neural models'}>
                     {methodBenchmark?.methods.filter((c) => c.id.startsWith('L')).map((c) => (
                       <option key={c.id} value={c.id}>{c.name}</option>))}
                   </optgroup>
-                  <optgroup label={es ? 'Investigación' : 'Research'}>
+                  <optgroup label="LamellaStar">
                     {methodBenchmark?.methods.filter((c) => c.id.startsWith('N')).map((c) => (
                       <option key={c.id} value={c.id}>{c.name}</option>))}
                   </optgroup>
