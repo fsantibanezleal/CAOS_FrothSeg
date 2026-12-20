@@ -439,7 +439,7 @@ export function SequenceStage({ lane, es }: { lane: SequenceLane; es: boolean })
   );
 }
 
-/** Compact encoded preview beside—not instead of—the frame-level analysis instrument. */
+/** Compact encoded preview beside, not instead of, the frame-level analysis instrument. */
 export function SequenceVideoPreview({
   video,
   posterPath,
