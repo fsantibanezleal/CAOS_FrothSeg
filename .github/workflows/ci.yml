@@ -40,23 +40,6 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: frontend/package-lock.json
-      - name: Determine whether this push changes the web release surface
-        id: scope
-        env:
-          BEFORE: ${{ github.event.before }}
-        run: |
-          if [ "$GITHUB_REF" = "refs/heads/main" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ] || \
-             [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
-            echo "web=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          changed="$(git diff --name-only "$BEFORE" HEAD)"
-          if grep -qE '^(frontend/|content/|data/derived/|docs/contracts/|product\.json$|VERSION$|\.github/workflows/)' <<< "$changed"; then
-            echo "web=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "web=false" >> "$GITHUB_OUTPUT"
-            echo "no web release input changed: build and browser unit checks are not repeated"
-          fi
       - name: Install the web dependencies (the SDD guard validates the executive view against the shell's installed schema)
         run: cd frontend && npm ci
       - name: Install the lightweight Python guard dependencies once
@@ -128,23 +111,19 @@ jobs:
           fi
           echo "VITE_BASE=/" >> "$GITHUB_ENV"
       - name: Build (copy the declared artifacts, type-check, bundle, materialise the routes)
-        if: steps.scope.outputs.web == 'true'
         env:
           CAOS_TEMP_ROOT: ${{ github.workspace }}/../_caos_data/_Temp/template-unit
         run: cd frontend && npm run build
       - name: Prepare the explicit external unit-test data root
-        if: steps.scope.outputs.web == 'true'
         env:
           CAOS_TEMP_ROOT: ${{ github.workspace }}/../_caos_data/_Temp/template-unit
         run: mkdir -p "$CAOS_TEMP_ROOT"
       - name: Unit tests (contract both ways, engine parity, artifact layer)
-        if: steps.scope.outputs.web == 'true'
         env:
           CAOS_TEMP_ROOT: ${{ github.workspace }}/../_caos_data/_Temp/template-unit
           VITE_BASE: /
         run: cd frontend && npm test
       - name: Web baseline (tokens, classes, numbers, images, animation loops)
-        if: steps.scope.outputs.web == 'true'
         env:
           CAOS_TEMP_ROOT: ${{ github.workspace }}/../_caos_data/_Temp/template-unit
         run: python scripts/check_web_baseline.py
