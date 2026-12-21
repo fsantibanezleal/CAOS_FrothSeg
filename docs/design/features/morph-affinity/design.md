@@ -37,3 +37,7 @@ The calibration ledger is terminal even when no configuration qualifies. Develop
 ## Admission and product boundary
 
 All arms receive identical authenticated image bytes and truth, retain every case and condition, and use the common metric implementation. Native decoders remain native and are explicitly bound. Development requires the fixed AP margin, both positive paired lower bounds, and no regression against either comparator in exact-boundary F, d32 error, BSD distance, fine merges, coarse splits, or the condition floor. Confirmation adds the registered Cellpose-SAM lower-bound threshold. Until all clauses pass, MorphAffinity remains research-only and the accepted 15-method product registry is unchanged.
+
+## Executed result
+
+The one allowed calibration completed over all 64 fixed working cases and all 432 registered configurations. The strongest configuration reached mean AP 0.594265625, exceeding N1 at 0.53078125 and Cellpose-SAM at 0.515703125, while also preserving exact-boundary F and Cellpose-SAM's zero coarse-split mean. It nevertheless failed d32-error preservation, bubble-size-distribution preservation, fine-froth merge preservation, and the N1 condition floor. The sealed calibration result is therefore a terminal null. Generation 7 development and generation 8 confirmation remain sealed-unspent and may not be opened for N7. Compact immutable evidence is retained in `research/frontier/morph_affinity/CALIBRATION_RESULT.json`.

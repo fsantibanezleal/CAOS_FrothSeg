@@ -1,0 +1,62 @@
+{
+  "schema": "frothseg.morph-affinity-calibration-summary/v1",
+  "candidate": "MorphAffinity",
+  "state": "negative-calibration",
+  "calibration_surface": "all 64 frozen working calibration cases",
+  "grid_size": 432,
+  "calibration_passed": false,
+  "development_generation": 7,
+  "development_state": "sealed-unspent",
+  "confirmation_generation": 8,
+  "confirmation_state": "sealed-unspent",
+  "mean_ap": {
+    "best_candidate": 0.594265625,
+    "n1": 0.53078125,
+    "cellpose_sam": 0.5157031249999999
+  },
+  "best_configuration": {
+    "containment_threshold": 0.9,
+    "count_ratio_threshold": 0.2,
+    "d32_ratio_threshold": 0.2,
+    "support_iou_threshold": 0.8,
+    "containment_support_threshold": 0.5
+  },
+  "best_candidate_preservation": {
+    "mean_exact_boundary_fscore": 0.7417203125,
+    "mean_d32_relative_error": 0.0736,
+    "mean_bsd_wasserstein": 0.707609375,
+    "fine_froth_mean_merges": 53.5,
+    "coarse_froth_mean_splits": 0.0
+  },
+  "failed_clauses": [
+    "d32_not_worse_than_both",
+    "bsd_not_worse_than_both",
+    "fine_merges_not_worse_than_both",
+    "condition_floor_against_n1"
+  ],
+  "passed_clauses": [
+    "ap_strictly_over_stronger_plus_0.03",
+    "exact_boundary_not_worse_than_both",
+    "coarse_splits_not_worse_than_both",
+    "condition_floor_against_cellpose_sam"
+  ],
+  "execution": {
+    "cuda_calibration_completed": true,
+    "development_read": false,
+    "confirmation_read": false,
+    "rerun_permitted": false
+  },
+  "development_artifacts": {
+    "ciphertext_sha256": "161904efe6cd6592adbf7ee05bae5860360edd5bbbbba8a4d9e1ce930f83b7fb",
+    "manifest_sha256": "7c5ddf246c286711de75673e3aea45d659bc8f8f01e40ee02ae9fb6af686ddef",
+    "seal_sha256": "315387ffa667ba492b0c7b70a9c98ccee252497cb7e2d9d487f93f8d183d9b79"
+  },
+  "confirmation_artifacts": {
+    "ciphertext_sha256": "a86e499ef69a80b56e28bceb4497115bd95e37c817f1d33db88d681365907d61",
+    "manifest_sha256": "cf71df92e98925d7cb482fa8afc384aca13c230897ef0d28166b0abea0d36ea1",
+    "seal_sha256": "3a201dfe2767a919ce4494a59d1cc8e149da8ae81c9958fa587e64f5b344b28c"
+  },
+  "external_report_sha256": "cb1042296b8ba3aad28c388c22c2e8383a90cf8b16477c73e47b5d595889560e",
+  "external_seal_sha256": "cd925fc4701e9485b3f909d07be03a9a27c75e37cfaabdfcf8ae400688972892",
+  "decision": "stop N7 permanently before development and retain both protected surfaces sealed-unspent"
+}
