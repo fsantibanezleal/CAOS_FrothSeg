@@ -1,0 +1,136 @@
+{
+  "affinity_graph": {
+    "calibration": {
+      "affinity_threshold": 0.7,
+      "foreground_threshold": 0.6,
+      "minimum_instance_size": 8
+    },
+    "seeds": [
+      20261230,
+      20261231,
+      20261232
+    ],
+    "source_identity_sha256": "c12f3d8189560509d5c619ea690ef0a9c5857bf977af14da9d9a39eebae403a1"
+  },
+  "asset_bytes": 8709180,
+  "asset_closure_sha256": "8e0b6534a051f0b37caa1e9738a4fb5a934fa954bfb17b5184b27be8aa7352ff",
+  "asset_count": 6,
+  "assets": [
+    {
+      "bytes": 2865615,
+      "path": "affinity-graph/seed-20261230.pt",
+      "sha256": "214887b0d10e646093221f54669532766dc255c595a48c2fa29e8d22ecb27997"
+    },
+    {
+      "bytes": 2865615,
+      "path": "affinity-graph/seed-20261231.pt",
+      "sha256": "4db4708a0d29ba7c5229b0c79f5590e7064e6039cc88c08b24761c9e76e5bafd"
+    },
+    {
+      "bytes": 2865615,
+      "path": "affinity-graph/seed-20261232.pt",
+      "sha256": "c8c03ab37d15b2b403e90cc5b9c958d120f0255d7e5e0207cd0fd89716a21ef8"
+    },
+    {
+      "bytes": 37445,
+      "path": "router/member-2027010901.pt",
+      "sha256": "67449d82055f4808640ff0a39d116dfe2b7aa193003757115333aa3605e15559"
+    },
+    {
+      "bytes": 37445,
+      "path": "router/member-2027010902.pt",
+      "sha256": "020e7ef366a2d1df3bafbaca97ba9088815d76a5205b3bb1531bee4358b4d23d"
+    },
+    {
+      "bytes": 37445,
+      "path": "router/member-2027010903.pt",
+      "sha256": "6ccdd5799bfc7e9e993fbae8405bfde7d54db4d7d9479cb38466c791454142f9"
+    }
+  ],
+  "method_id": "N9",
+  "router": {
+    "config": {
+      "coarse_split_training_margin": 0.0,
+      "d32_training_factor": 0.95,
+      "epochs": 300,
+      "fine_loss_weight": 0.5,
+      "fine_merge_training_margin": 1.5,
+      "fine_probability_threshold": 0.5,
+      "folds": 5,
+      "hidden_width": 64,
+      "learning_rate": 0.002,
+      "seeds": [
+        2027010901,
+        2027010902,
+        2027010903
+      ],
+      "weight_decay": 0.0001
+    },
+    "confirmed_result": "research/frontier/constraint_distill/CONFIRMATION_RESULT.json",
+    "feature_schema": [
+      "image_mean",
+      "image_std",
+      "image_q10",
+      "image_q50",
+      "image_q90",
+      "image_dark_fraction",
+      "image_glare_fraction",
+      "image_gradient_mean",
+      "image_gradient_std",
+      "image_laplacian_variance",
+      "image_entropy",
+      "n1_failure",
+      "n1_count",
+      "n1_foreground_fraction",
+      "n1_d10",
+      "n1_d50",
+      "n1_d90",
+      "n1_d32",
+      "n1_diameter_cv",
+      "n1_boundary_gradient_support",
+      "cellpose_sam_failure",
+      "cellpose_sam_count",
+      "cellpose_sam_foreground_fraction",
+      "cellpose_sam_d10",
+      "cellpose_sam_d50",
+      "cellpose_sam_d90",
+      "cellpose_sam_d32",
+      "cellpose_sam_diameter_cv",
+      "cellpose_sam_boundary_gradient_support",
+      "morph_affinity_failure",
+      "morph_affinity_count",
+      "morph_affinity_foreground_fraction",
+      "morph_affinity_d10",
+      "morph_affinity_d50",
+      "morph_affinity_d90",
+      "morph_affinity_d32",
+      "morph_affinity_diameter_cv",
+      "morph_affinity_boundary_gradient_support",
+      "n1__cellpose_sam_count_relative_difference",
+      "n1__cellpose_sam_d32_relative_difference",
+      "n1__cellpose_sam_foreground_iou",
+      "n1__cellpose_sam_boundary_iou",
+      "n1__morph_affinity_count_relative_difference",
+      "n1__morph_affinity_d32_relative_difference",
+      "n1__morph_affinity_foreground_iou",
+      "n1__morph_affinity_boundary_iou",
+      "cellpose_sam__morph_affinity_count_relative_difference",
+      "cellpose_sam__morph_affinity_d32_relative_difference",
+      "cellpose_sam__morph_affinity_foreground_iou",
+      "cellpose_sam__morph_affinity_boundary_iou"
+    ],
+    "source_identity_file_sha256": "172f6347d7fc0959f0195e22f0429e5fa3fac248ac4f34262adc2eaec85e625c",
+    "training_allocation": {
+      "cellpose_sam": 69,
+      "morph_affinity": 101,
+      "n1": 150
+    }
+  },
+  "schema": "frothseg.constraint-distill-release/v1",
+  "slug": "constraint_distill",
+  "state": "confirmed-controlled-synthetic",
+  "transitive_dependencies": [
+    "models/lamellastar-v1",
+    "models/cellpose-sam-cpsam-v2"
+  ]
+}
