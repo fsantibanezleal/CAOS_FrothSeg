@@ -104,6 +104,11 @@ METHODS: tuple[MethodSpec, ...] = (
     MethodSpec("N1", "lamellastar", "LamellaStar", "frontier", "offline+live-candidate",
                "in-repo PyTorch", "FrothSeg research model; claim requires ablation", "MIT",
                True, True, "accepted", "docs/frameworks/14_lamellastar/README.md"),
+    MethodSpec("N9", "constraint_distill", "ConstraintDistill", "frontier", "offline",
+               "in-repo PyTorch + official Cellpose-SAM",
+               "FrothSeg confirmed controlled-synthetic selector; generations 11 and 12",
+               "MIT/BSD-3-Clause", True, True, "accepted",
+               "docs/frameworks/15_constraint-distill/README.md"),
 )
 
 BY_SLUG = {method.slug: method for method in METHODS}

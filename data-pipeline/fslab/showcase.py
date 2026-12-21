@@ -43,6 +43,7 @@ METHOD_SOURCES = {
     "L6": "learned/yolo-froth-seg-v1/cases/{case}/instances.png",
     "L7": "learned/sam2-1-hiera-tiny/cases/{case}/instances.png",
     "N1": "learned/lamellastar-v1/cases/{case}/instances.png",
+    "N9": "learned/constraint-distill-v1/cases/{case}/instances.png",
 }
 
 CLASSICAL_IDS = {

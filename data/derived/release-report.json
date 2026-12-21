@@ -17,20 +17,20 @@
   },
   "method_benchmark": {
     "path": "data/derived/method-benchmark.json",
-    "sha256": "156500a69d9b833d87bfa267755729075b8db11a204ac0cd64828166d289da97",
-    "method_count": 15,
-    "implemented_count": 15,
+    "sha256": "40b0abce6e535c177b570eddcfb6b79242d1b009f1f213a0e4f8baefdbd446ab",
+    "method_count": 16,
+    "implemented_count": 16,
     "leader": {
-      "id": "N1",
-      "slug": "lamellastar",
-      "mean_ap": 0.51859375
+      "id": "N9",
+      "slug": "constraint_distill",
+      "mean_ap": 0.5963125
     },
     "beyond_sota_claim": false,
     "coverage": {
-      "expected_methods": 15,
+      "expected_methods": 16,
       "expected_test_samples": 64,
-      "expected_cells": 960,
-      "observed_cells": 960,
+      "expected_cells": 1024,
+      "observed_cells": 1024,
       "condition_count": 16,
       "complete": true,
       "errors": []
@@ -646,8 +646,8 @@
         "timing_inter_repeat_cv": 0.02607,
         "peak_memory_mib": 623.3,
         "peak_memory_metric": "cuda-peak-allocated",
-        "model_artifact_bytes": 5950820,
-        "model_artifact_sha256": "3bfe46f34e4f386dfc6711469ca0d90e973bc39f633b850549ba279221e78725",
+        "model_artifact_bytes": 5231772,
+        "model_artifact_sha256": "e61ff61a6209c3390f9bfffd0e4d61cad3ee79a91166ac8e89b4608fcf2a2618",
         "model_artifact_committed": true,
         "training_duration_seconds": 19.258,
         "run_manifest": "models/yolo-froth-seg-v1/run.json"
@@ -655,7 +655,7 @@
       "canonical_mean_ap": 0.40599999999999997,
       "run": {
         "path": "models/yolo-froth-seg-v1/run.json",
-        "sha256": "837c6081f8f7553dd43fe7cab3c6bb3f03c4890ed50deda89c49e000c4563daf"
+        "sha256": "fedbbe09a083e3c619f64469d39a1017732491884fb7d66ba2dea08feeafcaea"
       },
       "docs_path": "docs/frameworks/12_yolo-seg/README.md"
     },
@@ -758,6 +758,56 @@
         "sha256": "ea07d97c14a3517b31479b59d2265d1478efbe3ed9b94a6813614705b5f9f658"
       },
       "docs_path": "docs/frameworks/14_lamellastar/README.md"
+    },
+    {
+      "id": "N9",
+      "slug": "constraint_distill",
+      "tier": "frontier",
+      "implementation_state": "implemented",
+      "quality_status": "passes-current-bar",
+      "test_mean_ap": 0.5963125,
+      "test_mean_boundary_fscore": 0.9905125,
+      "test_mean_bsd_wasserstein": 0.429328125,
+      "test_cell_count": 64,
+      "test_micro": {
+        "association_iou": 0.5,
+        "nGt": 17846,
+        "nPred": 15774,
+        "tp": 15084,
+        "fp": 690,
+        "fn": 2762,
+        "merges": 1720,
+        "splits": 337,
+        "instance_precision": 0.9562571319893496,
+        "instance_recall": 0.8452314244088311,
+        "instance_f1": 0.8973230220107079
+      },
+      "compute": {
+        "hardware_lane": "gpu",
+        "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+        "mean_inference_ms": 283.2766453157092,
+        "p95_inference_ms": 340.3246800065972,
+        "timing_source": "per-image-single-pass",
+        "timing_is_measured_inference": true,
+        "timing_description": "one timed call per image, single pass",
+        "timing_note": null,
+        "timing_repeats": null,
+        "timing_stable": null,
+        "timing_inter_repeat_cv": null,
+        "peak_memory_mib": 1757.6,
+        "peak_memory_metric": "cuda-peak-allocated",
+        "model_artifact_bytes": 4158,
+        "model_artifact_sha256": "b3408d053f1f88d8848e27399a50575fc66d18be695945e145ed57c700d053ca",
+        "model_artifact_committed": true,
+        "training_duration_seconds": null,
+        "run_manifest": "models/constraint-distill-v1/run.json"
+      },
+      "canonical_mean_ap": 0.6415000000000001,
+      "run": {
+        "path": "models/constraint-distill-v1/run.json",
+        "sha256": "3bc1a74663b118ad6db25c016a7516868c578d25ec21664c32849fdb37c0e21e"
+      },
+      "docs_path": "docs/frameworks/15_constraint-distill/README.md"
     }
   ],
   "temporal_evidence": [
@@ -1045,11 +1095,30 @@
         "idf1": 0.9616368286445013,
         "track_fragmentations": 6
       }
+    },
+    {
+      "path": "data/derived/temporal/constraint_distill.json",
+      "sha256": "9ecaf33dc0c15390eab6afad0bc684d3580ada55dee7f1d0d5387df6cad34ae7",
+      "schema": "frothseg.temporal-benchmark/v1",
+      "method_id": "N9",
+      "prediction_kind": "framewise_segmentation_with_iou_identity_association",
+      "prediction_sequence_count": 5,
+      "prediction_frame_count": 40,
+      "mean_hota": 0.9296456840252434,
+      "mean_idf1": 0.9242112996184749,
+      "metrics": {
+        "event_precision": 0.046511627906976744,
+        "event_recall": 1.0,
+        "flow_epe_px": 0.24718450901651853,
+        "hota": 0.969460896907719,
+        "idf1": 0.967866323907455,
+        "track_fragmentations": 10
+      }
     }
   ],
   "classical_live_parity": {
     "path": "verification/classical-live-parity.json",
-    "sha256": "45a25d19b38388c913cdf369f90b0c9eae7bb76aca507379a141d506c22741a5",
+    "sha256": "d48a01a4db04caba57b662fe24528ad54e122626d78e7725a86a458b764356ca",
     "accepted_methods": [
       "otsu_cc",
       "watershed_dt",

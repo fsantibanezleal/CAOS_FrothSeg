@@ -4,8 +4,8 @@
   "route": "/",
   "canonical_case_count": 12,
   "benchmark_case_count": 13,
-  "precomputed_method_count": 15,
-  "precomputed_method_case_artifacts": 180,
+  "precomputed_method_count": 16,
+  "precomputed_method_case_artifacts": 192,
   "view_count": 10,
   "views": [
     "segmentation",
@@ -27,13 +27,16 @@
   ],
   "canonical_precomputed_methods": [
     "C1", "C2", "C3", "C4", "C5", "C6", "C7",
-    "L1", "L2", "L3", "L4", "L5", "L6", "L7", "N1"
+    "L1", "L2", "L3", "L4", "L5", "L6", "L7", "N1", "N9"
   ],
-  "temporal_prediction_methods": ["L1", "L7"],
-  "temporal_prediction_sequences": 6,
-  "temporal_prediction_frames": 48,
+  "temporal_prediction_methods": [
+    "C1", "C2", "C3", "C4", "C5", "C6", "C7",
+    "L1", "L2", "L3", "L4", "L5", "L6", "L7", "N1", "N9"
+  ],
+  "temporal_prediction_sequences": 80,
+  "temporal_prediction_frames": 640,
   "browser_checks": {
-    "all_15_methods_switch_on_precomputed_cases": "passed",
+    "all_16_methods_switch_on_precomputed_cases": "passed",
     "all_12_presentation_cases_switch": "passed",
     "all_9_still_views_use_decoded_labels": "passed",
     "canonical_ground_truth_ap": "passed",
