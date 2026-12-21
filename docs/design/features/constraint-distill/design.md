@@ -18,3 +18,7 @@ The constraint oracle can be infeasible on a training fold; this terminates the 
 
 The first authenticated execution retained all 320 cases and passed every working-mechanism clause. ConstraintDistill selected N1 for 159 cases, Cellpose-SAM for 81, and MorphAffinity for 80. Mean AP was 0.650009375, exact-boundary F was 0.7421546875, d32 relative error was 0.0279596875, BSD distance was 0.43609375, fine-froth merges were 49.35, and coarse-froth splits were 0.3. This result is exploratory because the design was selected on the same working matrix. It authorizes protected-protocol implementation only; it is not a superiority result and does not promote the method to the product registry or website.
 
+## Independent development result
+
+Generation 11 was permanently spent and opened once after the corrected CPU-only custody verification passed. ConstraintDistill reached AP 0.59634375 against N1 at 0.521578125 and Cellpose-SAM at 0.5086796875. The paired 95 percent lower bounds were 0.0692419921875 and 0.0822890625. All boundary, d32, BSD, fine-merge, coarse-split, condition-retention, and condition-floor clauses passed. Generation 12 remains sealed-unspent; the development result is not yet confirmation and does not authorize registry or web promotion by itself.
+
