@@ -32,13 +32,13 @@
   <text class="it" x="246" y="100">Complete method portfolio</text>
   <text class="mu" x="246" y="122">Seven image-processing algorithms</text>
   <text class="mu" x="246" y="140">Seven task-trained or pretrained models</text>
-  <text class="mu" x="246" y="158">Experimental LamellaStar model</text>
+  <text class="mu" x="246" y="158">LamellaStar + ConstraintDistill</text>
   <text class="mu" x="246" y="176">Training, resume, inference</text>
   <text class="cd mono" x="246" y="202">models/ + fslab/learning/</text>
 
   <rect class="bx good" x="454" y="76" width="190" height="142" rx="10"/>
   <text class="it" x="468" y="100">Auditable evaluation</text>
-  <text class="mu" x="468" y="122">15 x 64 = 960 test cells</text>
+  <text class="mu" x="468" y="122">16 x 64 = 1,024 held-out cells</text>
   <text class="mu" x="468" y="140">Macro + pooled micro metrics</text>
   <text class="mu" x="468" y="158">Runtime, memory, model size</text>
   <text class="mu" x="468" y="176">Temporal IDF1/HOTA/events</text>
@@ -48,8 +48,8 @@
   <text class="it" x="690" y="100">Versioned outputs</text>
   <text class="mu" x="690" y="122">Run manifests + hashes</text>
   <text class="mu" x="690" y="140">Portable checkpoints/ONNX</text>
-  <text class="mu" x="690" y="158">195-pair showcase + docs</text>
-  <text class="mu" x="690" y="176">Checked web artifacts</text>
+  <text class="mu" x="690" y="158">192 displayed; 208 complete still pairs</text>
+  <text class="mu" x="690" y="176">80 temporal pairs, 640 prediction frames</text>
   <text class="cd mono" x="690" y="202">data/derived/ + docs/</text>
 
   <path class="flow" d="M200,147 H230" marker-end="url(#p-arrow)"/>
@@ -70,7 +70,7 @@
   <text class="mu" x="482" y="298">Replays selected canonical and held-out evidence without</text>
   <text class="mu" x="482" y="316">retraining or recomputing the benchmark at deployment.</text>
   <text class="mu" x="482" y="340">Live: Otsu, two watershed engines, SlimSAM.</text>
-  <text class="mu" x="482" y="358">Replay: all 15 methods x 13 canonical cases.</text>
+  <text class="mu" x="482" y="358">Replay: 16 x 12 shown; 16 x 13 complete.</text>
   <text class="cd mono" x="482" y="384">frontend/ + copy-data.mjs</text>
   <text class="mu" x="482" y="404">Uploads stay local; heavy work exports an offline job command.</text>
 

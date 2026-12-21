@@ -53,7 +53,7 @@
   <text class="it" x="736" y="100">5. Untouched test</text>
   <text class="mu" x="736" y="122">Run once after lock</text>
   <text class="mu" x="736" y="140">64 samples, 16 conditions</text>
-  <text class="mu" x="736" y="158">15 methods, 960 cells</text>
+  <text class="mu" x="736" y="158">16 methods, 1,024 cells</text>
   <text class="cd mono" x="736" y="182">macro + micro evidence</text>
 
   <path class="flow" d="M170,135 H192" marker-end="url(#d-arrow)"/>
@@ -82,9 +82,9 @@
   <rect class="bx hi" x="614" y="232" width="268" height="176" rx="10"/>
   <text class="it" x="630" y="258">Companion web deployment</text>
   <text class="mu" x="630" y="282">Copies only committed validated artifacts</text>
-  <text class="mu" x="630" y="302">Showcase bake: 15 x 13 checked pairs</text>
-  <text class="mu" x="630" y="322">Benchmark and canonical replay are read-only</text>
-  <text class="mu" x="630" y="342">Otsu + two watershed engines + SlimSAM are live</text>
+  <text class="mu" x="630" y="302">Still replay: 192 shown; 208 complete pairs</text>
+  <text class="mu" x="630" y="322">Temporal replay: 80 pairs, 640 prediction frames</text>
+  <text class="mu" x="630" y="342">Four bounded browser engines execute locally</text>
   <text class="cd mono" x="630" y="370">frontend/dist</text>
   <text class="mu" x="630" y="390">Deployment performs no training or bake.</text>
 
