@@ -20,13 +20,14 @@ Metrics:
 The separate 13-case suite is a diagnostic visualization surface. Classical
 methods retain those canonical scores and are also evaluated on the same
 untouched 64-image test split as every learned/foundation method. The committed
-matrix therefore contains exactly 960 comparable held-out cells. Canonical
+matrix therefore contains exactly 1,024 comparable held-out cells. Canonical
 scores remain a separate diagnostic and are never mixed into the test ranking.
 
 ## Held-out results
 
 | ID | Method | AP | AP50 | PQ | Current bar |
 |---|---|---:|---:|---:|---|
+| N9 | ConstraintDistill | 0.5963 | 0.8668 | 0.7889 | pass |
 | N1 | LamellaStar (three-seed logit-mean ensemble) | 0.5186 | 0.8279 | 0.7359 | pass |
 | L5 | Cellpose-SAM, fine-tuned from `cpsam_v2` | 0.5099 | 0.8238 | 0.7227 | pass |
 | L1 | Boundary U-Net + watershed | 0.4153 | 0.6987 | 0.6559 | pass |
@@ -41,6 +42,12 @@ synthetic-benchmark threshold, not a claim of plant readiness.
 
 ## Temporal evidence
 
+ConstraintDistill is evaluated framewise under the common IoU identity-association
+protocol. Across five sequences it records mean HOTA 0.9296, mean IDF1 0.9242,
+and mean frame coverage 0.9348. On the nominal `poly-normal` sequence its HOTA is
+0.9695 with two identity switches. This is offline sequence evidence, not a
+native tracking model.
+
 L1 predictions are associated with Hungarian IoU matching over five exact-ID
 sequences and 40 frames. Mean ID-switch rate is 0.0084 and mean frame coverage
 is 0.9076.
@@ -53,13 +60,15 @@ automatic object discovery.
 
 ## Claim policy
 
-Implementation completeness does not imply quality success. All 15 methods are
-implemented, and five learned/research methods clear the present AP bar.
-The three-seed LamellaStar ensemble leads the controlled synthetic test at AP
-0.5186 against Cellpose-SAM at 0.5099. That margin, +0.0087, is
-SMALLER than the measured ensemble-to-ensemble spread of 0.0118
-(`verification/p1-ensemble-spread.json`), so the two are not distinguishable at that
-spread and the evidence supports no superiority claim. `beyond_sota_claim` stays false.
+Implementation completeness does not imply quality success. All 16 methods are
+implemented, and six learned/research methods clear the present AP bar.
+ConstraintDistill leads the controlled synthetic test at AP 0.5963 after its
+independent protected development and confirmation clauses passed. The earlier
+LamellaStar result remains 0.5186 against Cellpose-SAM at 0.5099. That margin,
++0.0087, is smaller than the measured ensemble-to-ensemble spread of 0.0118
+(`verification/p1-ensemble-spread.json`), so those two are not distinguishable at that
+spread. No controlled synthetic result establishes field superiority;
+`beyond_sota_claim` therefore stays false.
 
 Synthetic metrics are not real-plant accuracy. A plant claim requires a
 separately governed, representative, expert-labelled real-froth dataset and a

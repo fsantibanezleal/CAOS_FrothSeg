@@ -32,10 +32,12 @@ methods remain authoritative offline implementations.
 ## Replay
 
 The web copies `data/derived` during build and reads those artifacts without
-recomputing them. The showcase manifest covers 15 methods by 13 canonical cases,
-or 180 precomputed method-case pairs, 15 methods over the 12 scored cases; the empty control has no instances to show and is not in the showcase. The workbench exposes those results,
-held-out metrics, provenance, and honest negative findings even when no
-accelerator or model hub is available.
+recomputing them. The showcase manifest covers 16 methods by 12 selected
+non-empty canonical cases, or 192 displayed method-case pairs. The 13-case
+diagnostic benchmark also retains the empty control, which is excluded from the
+selector. The root showcase inventories 1,320 hashed files and 1,321 total
+files. The workbench exposes those results, held-out metrics, provenance, and
+negative findings even when no accelerator or model hub is available.
 
 `core/gate.py` retains the archetype's measured Pyodide classification for
 individual artifacts. FrothSeg also applies these product-level rules to

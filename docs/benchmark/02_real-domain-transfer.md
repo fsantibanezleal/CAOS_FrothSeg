@@ -2,7 +2,7 @@
 
 Every number in the main benchmark comes from the in-repo Laguerre-foam generator. That is a
 controlled harness with exact ground truth, and it is the right tool for comparing methods under
-known conditions. It leaves one large doubt untouched: **the entire 15-method ranking could be an
+known conditions. It leaves one large doubt untouched: **the entire 16-method ranking could be an
 artefact of one generator's statistics.** A method tuned, however indirectly, to synthetic
 lamella boundaries might collapse the moment it sees a real sensor.
 

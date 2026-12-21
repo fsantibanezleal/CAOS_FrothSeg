@@ -13,7 +13,7 @@ here is the number the App produces.
   classical floor on identical metrics (mask AP, BSD Wasserstein).
 - It is **not** real-plant accuracy. It scores against synthetic ground truth (labelled synthetic everywhere).
   The negative controls (`glare-storm`, `motion-fast`, `defocus`) are exactly where methods are supposed to fail.
-- It is **not** the complete 15-method held-out comparison. That is
+- It is **not** the complete 16-method held-out comparison. That is
   `data/derived/method-benchmark.json`.
 - It is **not** a CONTRACT-2 artifact. The SlimSAM run is model-dependent (weights, backend), so the baked benchmark
   is a recorded experiment result, written once and committed, not a sha256-checked regenerate-and-compare

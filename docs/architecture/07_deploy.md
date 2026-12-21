@@ -16,7 +16,7 @@ precomputed offline. See
    tune, or regenerate the canonical benchmark.
 2. Build the SPA: `cd frontend && npm ci && npm run build`. The `frontend/copy-data.mjs` prebuild overlays
    `data/derived` (the per-case `frame.png`, `masks.json`, `bsd.csv`, `benchmark.json`, `card.json`, the
-   `manifests/`, `method-benchmark.json`, the 15-by-13 showcase, and the baked
+   `manifests/`, `method-benchmark.json`, the 16-by-12 displayed showcase, and the baked
    model evidence) into
    `frontend/public/data` so the static site serves them.
    The canonical copies live in `data/`; `public/data` is a git-ignored build-time overlay.

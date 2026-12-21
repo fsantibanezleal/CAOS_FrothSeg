@@ -14,7 +14,7 @@ An offline study begins by registering the source and its licence, then importin
 
 ## Replay and local interaction
 
-The precomputed lane is intentionally broad. It displays canonical results for all 15 registered methods on the selected still cases and all methods on the five temporal sequences. Selecting a case or method changes the evidence without removing analysis tabs. The sequence workbench preserves frame, identity, event, comparison, provenance, and export views; encoded video is a continuous preview of the canonical frames, not a replacement for them.
+The precomputed lane is intentionally broad. It displays canonical results for all 16 registered methods on the 12 selected non-empty still cases and all methods on the five temporal sequences. The 13-case diagnostic benchmark also retains the empty control even though that control is excluded from the presentation selector. Selecting a case or method changes the evidence without removing analysis tabs. The sequence workbench preserves frame, identity, event, comparison, provenance, and export views; encoded video is a continuous preview of the canonical frames, not a replacement for them.
 
 The upload lane is intentionally narrow. It runs only the methods actually bundled and validated for browser execution: C1, C3, C4, and the light mask engine. Processing is local to the browser. Because an uploaded image has no reference annotation, the lane reports predicted instances and measurements but does not report accuracy. Offline-only methods remain visible through replay and command guidance rather than a false browser surrogate.
 

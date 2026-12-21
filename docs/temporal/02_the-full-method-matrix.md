@@ -7,8 +7,8 @@ under one protocol.
 
 ## Coverage
 
-15 methods, 5 sequences, 8 frames: 75 published (method, sequence) pairs and 600 prediction
-frames. The release gate fails if any registered method is missing a sequence, and the
+16 methods, 5 sequences, 8 frames: 80 published (method, sequence) pairs, 640 prediction
+frames, and 840 temporal artifacts. The release gate fails if any registered method is missing a sequence, and the
 expectation is derived from the method registry rather than a hand-written list, so a method
 cannot join the ladder and quietly skip this lane.
 
@@ -32,7 +32,7 @@ per-frame segmentation relabelled.
 This is the part that decides whether the numbers mean anything.
 
 **Framewise segmentation with IoU identity association** (`framewise_segmentation_with_iou_identity_association`).
-C1 through C7, L1 through L6, and N1. None of these owns a temporal model. Each segments every
+C1 through C7, L1 through L6, N1, and N9. None of these owns a temporal model. Each segments every
 frame independently, and identities are assigned afterwards by greedy IoU association at a 0.25
 threshold. Their identity scores measure how stable the masks are from frame to frame, not the
 quality of a tracker the method contains.
@@ -59,6 +59,7 @@ Ordered by HOTA on `poly-normal`, which balances detection against association:
 
 | id | method | HOTA | IDF1 | coverage | ID switches | fragments |
 |---|---|---|---|---|---|---|
+| **N9** | **ConstraintDistill** | **0.969** | **0.968** | **96.9%** | **2** | **10** |
 | L5 | Cellpose-SAM | 0.965 | 0.965 | 95.4% | 1 | 8 |
 | **N1** | **LamellaStar** | **0.961** | **0.962** | **96.4%** | **6** | **6** |
 | L1 | Boundary/distance U-Net | 0.923 | 0.916 | 96.1% | 10 | 16 |
@@ -74,7 +75,7 @@ Ordered by HOTA on `poly-normal`, which balances detection against association:
 | C6 | SLIC + RAG merge | 0.313 | 0.205 | 76.9% | 105 | 113 |
 | C2 | Gradient immersion watershed | 0.153 | 0.074 | 62.9% | 370 | 81 |
 
-Averaged over all five sequences: N1 0.917, L5 0.913, L1 0.879, L2 0.823, L3 0.806, L6 0.769, C3 0.761, L4 0.668, C4 0.631, C7 0.601, C5 0.451, C1 0.341, C6 0.263, C2 0.150.
+Averaged over all five sequences: N9 0.930, N1 0.917, L5 0.913, L1 0.879, L2 0.823, L3 0.806, L6 0.769, C3 0.761, L4 0.668, C4 0.631, C7 0.601, C5 0.451, C1 0.341, C6 0.263, C2 0.150.
 
 The C3 and C7 rows moved on 2026-08-01 with the adopted engine defaults, and C3's move is the
 interesting one. It moved TWICE. Flooding the negated image instead of the negated distance

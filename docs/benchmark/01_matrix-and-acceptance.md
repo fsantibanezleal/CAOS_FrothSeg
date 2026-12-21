@@ -2,7 +2,7 @@
 
 ## What the matrix measures
 
-The benchmark is a comparison contract, not a gallery of favourable examples. Every registered method, from C1 through C7, L1 through L7, and N1, must produce one result for every member of the untouched synthetic test split. The v2 test split contains 64 samples from 16 conditions. Consequently, the still-image matrix contains 960 method-sample cells. A method is incomplete if it skips a difficult condition, fails to record a deterministic empty prediction, or substitutes a showcase result for a test result.
+The benchmark is a comparison contract, not a gallery of favourable examples. Every registered method, from C1 through C7, L1 through L7, N1, and N9, must produce one result for every member of the untouched synthetic test split. The v2 test split contains 64 samples from 16 conditions. Consequently, the still-image matrix contains 1,024 method-sample cells. A method is incomplete if it skips a difficult condition, fails to record a deterministic empty prediction, or substitutes a showcase result for a test result.
 
 The primary instance score called AP in this repository is the Cellpose/StarDist matching score, not COCO mean AP. At an association threshold, matched predictions are true positives and unmatched predictions and references are false positives and false negatives:
 
@@ -22,7 +22,7 @@ Training reads only training and validation. Threshold and decoder selection rea
 
 The seven image-processing methods execute on CPU. Learned models use their declared native runtime: PyTorch and CUDA where the run manifest requires them, official StarDist on native Windows CPU because current TensorFlow does not provide that CUDA path there, and official foundation runtimes with immutable upstream identifiers. Each method row records the hardware lane, device, mean and p95 latency where a repeatable single-image lane exists, memory measurement kind, training duration where applicable, and artifact size and digest. A divided whole-run duration is labelled as such and is not presented as repeated inference timing.
 
-The browser is a separate compute boundary. Precomputed replay exposes all 15 method results. Local upload execution exposes only C1, C3, C4, and the bundled light mask engine because only those implementations have a validated browser lane. C2, C5, C6, C7, and the offline learned models are never impersonated by JavaScript substitutes. This distinction is tested by the method registry, release evidence checks, and classical browser-parity evidence in `verification/classical-live-parity.json`.
+The browser is a separate compute boundary. Precomputed replay exposes all 16 method results. Local upload execution exposes only C1, C3, C4, and the bundled light mask engine because only those implementations have a validated browser lane. C2, C5, C6, C7, and the offline learned models are never impersonated by JavaScript substitutes. This distinction is tested by the method registry, release evidence checks, and classical browser-parity evidence in `verification/classical-live-parity.json`.
 
 ## Temporal comparison
 
@@ -32,7 +32,7 @@ The encoded MP4 and WebM previews are delivery views of the same canonical PNG f
 
 ## Acceptance and interpretation
 
-The controlled synthetic result currently places the three-member LamellaStar ensemble at mean AP 0.5186 and the fine-tuned Cellpose-SAM reference at 0.5099. The difference, 0.0087, is smaller than the independently measured 0.0118 ensemble-to-ensemble spread in `verification/p1-ensemble-spread.json`. The repository therefore does not claim statistical superiority. RadialLamella and LamellaRefine are retained negative studies; their failed gates are evidence rather than promoted methods.
+The controlled synthetic matrix places the confirmed ConstraintDistill selector at mean AP 0.5963, the three-member LamellaStar ensemble at 0.5186, and the fine-tuned Cellpose-SAM reference at 0.5099. ConstraintDistill entered the offline registry only after independent generation-11 development and generation-12 confirmation passed the preregistered AP, paired-bound, boundary, morphometry, topology, and condition clauses. That result is controlled synthetic evidence, not plant accuracy or a field-SOTA claim. The 0.0087 difference between LamellaStar and Cellpose-SAM remains smaller than the independently measured 0.0118 ensemble-to-ensemble spread in `verification/p1-ensemble-spread.json`. RadialLamella and LamellaRefine are retained negative studies; their failed gates are evidence rather than promoted methods.
 
 The adjacent-domain lane uses the licensed BBBC038 nuclei set. It is valuable for testing transfer failure, but it is explicitly labelled `domain: adjacent` and cannot validate flotation froth. No openly licensed, per-bubble-annotated real froth set is included. Plant accuracy, physical size, and operational fitness remain unvalidated until a site-owned, licensed, calibrated, grouped holdout is evaluated under a predeclared protocol.
 

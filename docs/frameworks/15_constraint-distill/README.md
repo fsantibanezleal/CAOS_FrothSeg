@@ -2,8 +2,8 @@
 
 ConstraintDistill is FrothSeg's confirmed composite selector for the controlled synthetic
 contract. It is a complete offline method, not a browser approximation. The engine runs three
-frozen segmentation arms—LamellaStar, Cellpose-SAM, and the AffinityGraph-derived MorphAffinity
-repair—then applies three small classifiers to truth-free image, morphology, boundary-support,
+frozen segmentation arms: LamellaStar, Cellpose-SAM, and the AffinityGraph-derived MorphAffinity
+repair. It then applies three small classifiers to truth-free image, morphology, boundary-support,
 and arm-agreement features.
 
 ## Inference contract

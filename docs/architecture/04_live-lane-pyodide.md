@@ -39,9 +39,10 @@ available.
 Every selected canonical method-case pair populates the same ten-view
 workbench: segmentation, boundary/error, size distribution, morphometry,
 confidence/calibration, froth state, temporal, provenance, export, and method
-comparison. The precomputed selector covers all 15 methods and 13 canonical
-cases. An upload can populate only the views supported by its four exploratory
-methods and has no ground-truth score.
+comparison. The precomputed selector covers all 16 methods and 12 selected
+non-empty canonical cases; the 13-case diagnostic benchmark retains the empty
+control separately. An upload can populate only the views supported by its four
+exploratory methods and has no ground-truth score.
 
 ## Excluded from live compute
 

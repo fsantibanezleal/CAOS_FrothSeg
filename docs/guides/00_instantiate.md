@@ -21,9 +21,10 @@ frozen base was specialised into the froth product, so the mapping is legible; i
 7. **Lanes.** The mandatory offline lane owns training, official-model
    inference, evaluation, export, and release evidence. The browser provides
    four upload-only methods, C1, C3, C4, and legacy SlimSAM, plus replay of all
-   15 offline methods across the 13 canonical cases.
-8. **Showcase.** `python -m fslab.pipeline showcase` converts the 15-by-13
-   canonical result matrix into compact label/preview pairs consumed by all
+   16 offline methods across 12 selected non-empty cases. The 13-case diagnostic
+   benchmark retains the excluded empty control.
+8. **Showcase.** `python -m fslab.pipeline showcase` converts the 16-by-12
+   displayed result matrix into 192 compact label/preview pairs consumed by all
    ten workbench views.
 9. **Architecture modal.** `frontend/src/architecture.ts` supplies the modal
    config; five hand-authored themed SVGs under `frontend/src/assets/architecture/` are passed to

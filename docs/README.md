@@ -31,7 +31,7 @@ per-bubble industrial froth ground truth is not publicly available.
 - **[data-contract/](data-contract/data-contract.md)**, source, record, calibration, and grouped-split rules.
 - **[metrics/](metrics/metrics.md)**, instance, boundary, morphometry, uncertainty, and compute definitions.
 - **[temporal/](temporal/temporal.md)**, IDF1/HOTA, events, fragmentation, and flow evaluation,
-  plus [the full 15-method x 5-sequence matrix](temporal/02_the-full-method-matrix.md) and why
+  plus [the full 16-method x 5-sequence matrix](temporal/02_the-full-method-matrix.md) and why
   the framewise and prompted-video lanes are never ranked against each other.
 - **[benchmark/](benchmark/benchmark.md)**, the complete held-out matrix and acceptance boundaries,
   plus [real-domain transfer](benchmark/02_real-domain-transfer.md): the same ladder run unchanged
