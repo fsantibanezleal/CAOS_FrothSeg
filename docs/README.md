@@ -31,7 +31,7 @@ per-bubble industrial froth ground truth is not publicly available.
 - **[data-contract/](data-contract/data-contract.md)**, source, record, calibration, and grouped-split rules.
 - **[metrics/](metrics/metrics.md)**, instance, boundary, morphometry, uncertainty, and compute definitions.
 - **[temporal/](temporal/temporal.md)**, IDF1/HOTA, events, fragmentation, and flow evaluation,
-  plus [the full 15-method x 5-sequence matrix](temporal/02_the-full-method-matrix.md) and why
+  plus [the full 16-method x 5-sequence matrix](temporal/02_the-full-method-matrix.md) and why
   the framewise and prompted-video lanes are never ranked against each other.
 - **[benchmark/](benchmark/benchmark.md)**, the complete held-out matrix and acceptance boundaries,
   plus [real-domain transfer](benchmark/02_real-domain-transfer.md): the same ladder run unchanged
@@ -51,14 +51,16 @@ from the data reality of this domain (see `research-tools-and-data`, `sam-verifi
   controlled harness, clearly labelled synthetic; it is never reported as concentrator accuracy. The
   glare / motion-blur / defocus cases are deliberate negative controls where methods are supposed to fail,
   and SAM is run at its standard auto-generator defaults (it is not tuned to the synthetic set).
-- **Real froth is governed separately, and none is committed.** Searched again on
-  2026-07-28: no openly licensed, real, per-bubble-annotated froth dataset exists in public
-  repositories. The candidates are unlicensed (Kaggle reports no licence at all),
-  non-commercial, or paywalled, and Zenodo returns no froth segmentation dataset. Froth
-  imagery is operational plant data and plants do not publish it. A genuine froth accuracy
-  claim therefore needs owned, annotated frames. Whatever the source, the release lane
-  requires traceable `mm_per_px`, leakage-safe grouping, and accepted annotation review
-  before any real held-out claim; user uploads stay qualitative unless they enter that lane.
+- **Real froth is governed separately, and none is committed.** The 2026-12-20 source
+  refresh found openly licensed real froth imagery, but not an accepted held-out dataset.
+  Magotteaux publishes 2,250 CC BY 4.0 laboratory-flotation images without per-bubble masks
+  or physical calibration. Roboflow projects declare CC BY 4.0 instance data, but the one
+  versioned export requires a credential and still lacks verified provenance, grouping,
+  scale, and independent mask review; two other projects expose no version. A genuine froth
+  accuracy claim therefore remains blocked on evidence quality, not image availability.
+  Whatever the source, the release lane requires immutable licensed export, traceable
+  `mm_per_px`, leakage-safe grouping, and accepted annotation review; uploads remain
+  qualitative unless they enter that lane.
 
 **What is committed vs fetched vs kept out of git:**
 

@@ -1,0 +1,69 @@
+{
+  "schema": "frothseg.constraint-distill-compact-development/v1",
+  "candidate": "ConstraintDistill",
+  "state": "fresh-development-pass",
+  "passed": true,
+  "surface": {
+    "generation": 11,
+    "cases": 256,
+    "groups": 128,
+    "conditions": 16,
+    "permanently_spent": true,
+    "access_claimed_once": true
+  },
+  "summaries": {
+    "candidate": {
+      "mean_ap": 0.59634375,
+      "mean_exact_boundary_fscore": 0.70481640625,
+      "mean_d32_relative_error": 0.029204296875,
+      "mean_bsd_wasserstein": 0.43476953125,
+      "fine_froth_mean_merges": 42.4375,
+      "coarse_froth_mean_splits": 0.375,
+      "failure_count": 0
+    },
+    "n1": {
+      "mean_ap": 0.521578125,
+      "mean_exact_boundary_fscore": 0.620481640625,
+      "mean_d32_relative_error": 0.0329765625,
+      "mean_bsd_wasserstein": 0.81053125,
+      "fine_froth_mean_merges": 57.6875,
+      "coarse_froth_mean_splits": 5.25,
+      "failure_count": 0
+    },
+    "cellpose_sam": {
+      "mean_ap": 0.5086796875,
+      "mean_exact_boundary_fscore": 0.59278515625,
+      "mean_d32_relative_error": 0.042201953125,
+      "mean_bsd_wasserstein": 0.59338671875,
+      "fine_froth_mean_merges": 42.4375,
+      "coarse_froth_mean_splits": 0.375,
+      "failure_count": 0
+    }
+  },
+  "paired_intervals": {
+    "n1": {
+      "mean_delta": 0.074765625,
+      "lower_95": 0.0692419921875,
+      "upper_95": 0.080180078125,
+      "resamples": 10000,
+      "seed": 2027010904
+    },
+    "cellpose_sam": {
+      "mean_delta": 0.0876640625,
+      "lower_95": 0.0822890625,
+      "upper_95": 0.0929259765625,
+      "resamples": 10000,
+      "seed": 2027010904
+    }
+  },
+  "all_preservation_and_condition_clauses_passed": true,
+  "external_evidence": {
+    "result_bytes": 1280369,
+    "result_sha256": "d7559dc7cfa3300b1f80641097a0b3438bdc971023a27e807ceac1b05432e001",
+    "result_seal_sha256": "28a15f66a2d84ca5c9c271cef5fb39e074bbfe5549617af259c38b0cb50f2b7d",
+    "access_sha256": "943600b4544d4297150a42a13e898e0072a91abfb8593f52a3e85467fc46337a",
+    "surface_seal_sha256": "bd27693bea5c3264280315cacfbdfdbf23b612e925ec95f47650e5f06d5efd69"
+  },
+  "confirmation_generation": 12,
+  "confirmation_state": "sealed-unspent"
+}

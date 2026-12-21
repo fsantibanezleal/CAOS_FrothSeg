@@ -8,10 +8,10 @@ floor against that exact ground truth, and commits the artifacts + a sha256 mani
 
 - It **is** the exact synthetic ground-truth source used by the canonical
   diagnostic suite and the expanded 384-sample grouped dataset. The unified
-  benchmark measures all 15 methods on the 64-sample untouched split.
+  benchmark measures all 16 methods on the 64-sample untouched split.
 - It is one stage of the complete offline product. The companion browser has
   bounded C1/C3/C4 and legacy SlimSAM interactions, but it never substitutes
-  for offline training, official model inference, or the 960-cell benchmark.
+  for offline training, official model inference, or the 1,024-cell benchmark.
 - It is **not** real-plant data. Every case here is labelled synthetic and its
   AP is never reported as real-plant accuracy. The governed real-data lane uses
   the source registry, licensed fetch/import tooling, physical calibration,

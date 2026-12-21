@@ -789,7 +789,7 @@ html, body { overflow-x: hidden; }
    content, so ONE nowrap row silently sizes the page wider than the screen. */
 .fs-layout > * { min-width: 0; max-width: 100%; }
 
-.fs-layout { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 0.6rem; align-items: stretch; }
+.fs-layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 0.5rem; align-items: stretch; }
 @media (max-width: 900px) { .fs-layout { grid-template-columns: 1fr; } }
 .fs-side { display: flex; flex-direction: column; gap: 0.75rem; min-height: 0; overflow-y: auto; }
 .fs-main { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
@@ -967,8 +967,8 @@ html, body { overflow-x: hidden; }
 
 /* ============================================================================
    The instrument window (ADR-0071 section 8, decision delegated 2026-07-31).
-   A square frame cannot reach 50% of a 1280x800 viewport (needs 715px of height; ~555 exist
-   under the chrome), so the instrument is the INTERACTIVE pan/zoom window: it fills the whole
+   A square frame cannot reach 60% of a 1280x800 viewport without distortion, so the governed
+   primary visualization is the INTERACTIVE pan/zoom window: it fills the whole
    tab panel, the frame fits inside, and the letterbox bands carry the readouts, the same
    pattern focus mode uses. At rest (zoom 1) nothing intersects the frame; the instrument gate
    asserts that as zero rectangle overlap.
@@ -979,12 +979,12 @@ html, body { overflow-x: hidden; }
   border: 1px solid color-mix(in oklab, var(--color-accent) 30%, var(--color-border));
 }
 .fs-instrument-band {
-  position: absolute; left: 0.6rem; top: 0.6rem; bottom: 0.6rem; width: 185px;
+  position: absolute; left: 0.6rem; top: 0.6rem; bottom: 0.6rem; width: 160px;
   display: flex; flex-direction: column; gap: 0.5rem; z-index: 2;
   overflow-y: auto; color: #eafffc; pointer-events: auto;
 }
 @media (max-width: 1400px) {
-  .fs-instrument-band { width: 150px; }
+  .fs-instrument-band { width: 135px; }
 }
 .fs-instrument-band .fs-kpi {
   padding: 0.35rem 0.55rem; border-radius: 9px; border: none;
@@ -1027,6 +1027,35 @@ html, body { overflow-x: hidden; }
 
 
 .fs-replay { grid-template-rows: minmax(0, 1fr); gap: 0; }
+.fs-replay-grid {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(210px, 17rem);
+  gap: 0.8rem; min-height: 0; height: 100%;
+}
+.fs-sequence-video-card {
+  display: flex; flex-direction: column; gap: 0.65rem; min-width: 0; align-self: start;
+  padding: 0.7rem; border: 1px solid var(--color-border); border-radius: 12px;
+  background: var(--color-surface);
+}
+.fs-sequence-video-card header { display: flex; flex-direction: column; gap: 0.2rem; }
+.fs-sequence-video-card header span {
+  color: var(--color-accent); font: 700 0.62rem var(--font-mono);
+  letter-spacing: 0.07em; text-transform: uppercase;
+}
+.fs-sequence-video-card header strong { font-size: 0.8rem; }
+.fs-sequence-video-card video {
+  display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: contain;
+  border-radius: 8px; background: #051016;
+}
+.fs-sequence-video-card p {
+  margin: 0; color: var(--color-fg-subtle); font-size: 0.7rem; line-height: 1.45;
+}
+@media (max-width: 1100px) {
+  .fs-replay-grid { grid-template-columns: 1fr; overflow-y: auto; }
+  .fs-replay-grid .fs-instrument { min-height: 32rem; }
+  .fs-sequence-video-card { display: grid; grid-template-columns: minmax(160px, 14rem) 1fr; align-items: center; }
+  .fs-sequence-video-card header, .fs-sequence-video-card p { grid-column: 2; }
+  .fs-sequence-video-card video { grid-column: 1; grid-row: 1 / span 2; }
+}
 
 /* ------------------------------------------------------------------------------------------------
  * FAENA READING MEASURE

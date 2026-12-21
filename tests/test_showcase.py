@@ -31,6 +31,8 @@ TEMPORAL_ARTIFACTS = (
     + PREDICTION_PAIRS * TEMPORAL_FRAMES
     + PREDICTION_PAIRS
 )
+# Five canonical sequences, two browser containers each, plus the nested video manifest.
+SEQUENCE_VIDEO_FILES = len(TEMPORAL_CASE_IDS) * 2 + 1
 
 
 def test_showcase_manifest_covers_every_registered_method_and_case() -> None:
@@ -63,8 +65,12 @@ def test_showcase_manifest_covers_every_registered_method_and_case() -> None:
     # Derived from the contract rather than snapshotted: the still lane ships a fixed set of
     # per-case files, and the temporal lane ships whatever the full method x sequence matrix
     # comes to. Stating it this way makes a coverage regression fail with a readable diff.
-    assert document["file_count"] == STILL_SHOWCASE_FILES + TEMPORAL_ARTIFACTS + 1
-    assert document["hashed_file_count"] == STILL_SHOWCASE_FILES + TEMPORAL_ARTIFACTS
+    assert document["file_count"] == (
+        STILL_SHOWCASE_FILES + TEMPORAL_ARTIFACTS + SEQUENCE_VIDEO_FILES + 1
+    )
+    assert document["hashed_file_count"] == (
+        STILL_SHOWCASE_FILES + TEMPORAL_ARTIFACTS + SEQUENCE_VIDEO_FILES
+    )
     assert observed_pairs == expected_pairs
     assert not any(path.parts[-2] == "empty-control" for path in path.parent.rglob("*"))
 
@@ -224,6 +230,18 @@ def test_showcase_manifest_hashes_every_output_file_without_orphans() -> None:
         for sequence in temporal["sequences"]
         for prediction in sequence["predictions"]
     )
+    video_summary = showcase["temporal"]["videos"]
+    video_manifest_path = root / video_summary["manifest_path"]
+    assert hashlib.sha256(video_manifest_path.read_bytes()).hexdigest() == video_summary[
+        "manifest_sha256"
+    ]
+    videos = json.loads(video_manifest_path.read_text(encoding="utf-8"))
+    expected.add(video_summary["manifest_path"])
+    expected.update(
+        output["path"]
+        for sequence in videos["sequences"]
+        for output in sequence["outputs"].values()
+    )
     actual = {
         path.relative_to(root).as_posix()
         for path in showcase_path.parent.rglob("*")
@@ -232,10 +250,10 @@ def test_showcase_manifest_hashes_every_output_file_without_orphans() -> None:
 
     assert actual == expected
     assert len(actual) == showcase["hashed_file_count"] == (
-        STILL_SHOWCASE_FILES + TEMPORAL_ARTIFACTS
+        STILL_SHOWCASE_FILES + TEMPORAL_ARTIFACTS + SEQUENCE_VIDEO_FILES
     )
     assert len(actual) + 1 == showcase["file_count"] == (
-        STILL_SHOWCASE_FILES + TEMPORAL_ARTIFACTS + 1
+        STILL_SHOWCASE_FILES + TEMPORAL_ARTIFACTS + SEQUENCE_VIDEO_FILES + 1
     )
 
 

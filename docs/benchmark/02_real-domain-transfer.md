@@ -2,7 +2,7 @@
 
 Every number in the main benchmark comes from the in-repo Laguerre-foam generator. That is a
 controlled harness with exact ground truth, and it is the right tool for comparing methods under
-known conditions. It leaves one large doubt untouched: **the entire 15-method ranking could be an
+known conditions. It leaves one large doubt untouched: **the entire 16-method ranking could be an
 artefact of one generator's statistics.** A method tuned, however indirectly, to synthetic
 lamella boundaries might collapse the moment it sees a real sensor.
 
@@ -10,14 +10,17 @@ This page is the check on that doubt, and it is the only thing it checks.
 
 ## Why the data is not froth
 
-There is no openly licensed, real, per-bubble-annotated froth dataset in public repositories.
-Verified 2026-07-28 against primary sources: the Kaggle candidate carries no licence at all, the
-IEEE DataPort set is paywalled, the Roboflow set is CC-BY-NC-SA (dropped), and Zenodo returns no
-froth segmentation dataset. Froth imagery is operational plant data and plants do not publish it.
+Openly licensed real froth images are now public, but none satisfies this product's held-out
+instance-evaluation contract. Verified 2026-12-20 against primary sources: Magotteaux publishes
+2,250 CC BY 4.0 laboratory-flotation images in 45 groups, without per-bubble instance masks or
+traceable physical scale. Three Roboflow projects declare CC BY 4.0 instance segmentation; the
+300-image version requires a credential and lacks verified provenance, leakage-safe grouping,
+scale, and independent review, while the 27-image and 200-image projects expose zero versions.
+Earlier Kaggle, IEEE DataPort, and unlicensed sources remain rejected.
 
-So the choice was between no real evidence at all, or real evidence from an adjacent domain
-labelled precisely as such. The second is worth more than the first, provided it never gets to
-pretend it is the first.
+The accepted scored lane therefore still uses adjacent-domain evidence labelled precisely as
+such. Public froth imagery is useful for future governed annotation work, but it cannot be
+treated as held-out truth until every missing contract field is supplied and reviewed.
 
 ## The dataset
 

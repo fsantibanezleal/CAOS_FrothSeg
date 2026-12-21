@@ -8,6 +8,14 @@
   "contracts": {},
   "claims": {
     "BS-1": "sec:paper-lamellastar",
+    "BS-2": "sec:paper-radial-lamella",
+    "BS-3": "sec:paper-lamella-refine",
+    "BS-4": "sec:paper-instance-vector",
+    "BS-5": "sec:paper-affinity-graph",
+    "BS-6": "sec:paper-affinity-guard",
+    "BS-7": "sec:paper-morph-affinity",
+    "BS-8": "sec:paper-pareto-router",
+    "BS-9": "sec:paper-constraint-distill",
     "NC-1": "sec:paper-evidence-protocol"
   }
 }

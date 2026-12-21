@@ -25,11 +25,11 @@ from .science.froth_gen import CASES, generate_sequence
 from .science.segment import METHODS
 from .temporal import (
     FRAMES,
-    FRAMEWISE_MODE,
-    FRAMEWISE_PROTOCOL,
-    NATIVE_VIDEO_MODE,
-    NATIVE_VIDEO_PROTOCOL,
     SEQUENCE_IDS,
+)
+from .showcase_contract import (
+    TEMPORAL_METRIC_FIELDS,
+    TEMPORAL_PREDICTION_SOURCES,
 )
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -43,6 +43,7 @@ METHOD_SOURCES = {
     "L6": "learned/yolo-froth-seg-v1/cases/{case}/instances.png",
     "L7": "learned/sam2-1-hiera-tiny/cases/{case}/instances.png",
     "N1": "learned/lamellastar-v1/cases/{case}/instances.png",
+    "N9": "learned/constraint-distill-v1/cases/{case}/instances.png",
 }
 
 CLASSICAL_IDS = {
@@ -58,53 +59,6 @@ CLASSICAL_IDS = {
 TEMPORAL_CASE_IDS = SEQUENCE_IDS
 TEMPORAL_FRAMES = FRAMES
 PRIMARY_EXCLUDED_CASE_IDS = ("empty-control",)
-
-
-def _temporal_prediction_sources() -> dict[str, dict]:
-    """Every registered method publishes temporal evidence over every canonical sequence.
-
-    Derived from the registry rather than hand-listed, so a new method cannot be added to the
-    ladder and silently skip the sequence lane. L7 is the one method with its own mode: it owns
-    a video memory and is prompted, so it is published under `native_prompted_video_propagation`
-    and must not be ranked against the framewise rows.
-    """
-    sources: dict[str, dict] = {}
-    for method in REGISTERED_METHODS:
-        native = method.id == "L7"
-        sources[method.id] = {
-            "report_path": f"temporal/{method.slug}.json",
-            "mode": NATIVE_VIDEO_MODE if native else FRAMEWISE_MODE,
-            "protocol": NATIVE_VIDEO_PROTOCOL if native else FRAMEWISE_PROTOCOL,
-            "required_cases": TEMPORAL_CASE_IDS,
-        }
-    return sources
-
-
-TEMPORAL_PREDICTION_SOURCES = _temporal_prediction_sources()
-
-TEMPORAL_METRIC_FIELDS = (
-    "frames",
-    "matched_gt_instances",
-    "false_positive_instances",
-    "false_negative_instances",
-    "id_switches",
-    "id_switch_rate",
-    "mean_frame_coverage",
-    "id_precision",
-    "id_recall",
-    "idf1",
-    "detection_accuracy",
-    "association_accuracy",
-    "hota",
-    "track_fragmentations",
-    "event_true_positives",
-    "event_false_positives",
-    "event_false_negatives",
-    "event_precision",
-    "event_recall",
-    "event_f1",
-    "flow_epe_px",
-)
 
 
 def sha256(path: Path) -> str:
@@ -560,78 +514,6 @@ def _load_temporal_reports(derived_root: Path) -> dict[str, dict]:
             "sequences": rows,
         }
     return reports
-
-
-def verify_temporal_prediction(
-    prediction: dict,
-    *,
-    case_id: str,
-    derived_root: Path,
-) -> tuple[list[str], set[str]]:
-    """Validate one published (sequence, method) prediction row.
-
-    Three validators check this contract: the pipeline's ``--check`` drift gate,
-    ``scripts/check_artifacts.py`` and ``scripts/check_product_completeness.py``. They used to
-    carry three copies of the logic, and when the published shape changed only one of them was
-    updated. They now share this function, so the contract is stated once.
-
-    Returns the errors found and the set of derived-relative paths the row claims to publish.
-    """
-    method_id = prediction.get("method_id")
-    label = f"{method_id}/{case_id}"
-    errors: list[str] = []
-    paths: set[str] = set()
-
-    if set(TEMPORAL_METRIC_FIELDS) - set(prediction.get("metrics", {})):
-        errors.append(f"incomplete temporal metrics: {label}")
-
-    def _checked(relative: object, expected_sha256: object, kind: str) -> Path | None:
-        if not isinstance(relative, str):
-            errors.append(f"missing temporal {kind} path: {label}")
-            return None
-        path = derived_root / relative
-        if not path.is_file() or sha256(path) != expected_sha256:
-            errors.append(f"missing or stale temporal {kind}: {label}")
-            return None
-        paths.add(relative)
-        return path
-
-    events_path = _checked(
-        prediction.get("events_path"), prediction.get("events_sha256"), "event log"
-    )
-    if events_path is not None:
-        events = json.loads(events_path.read_text(encoding="utf-8"))
-        if (
-            len(events.get("truth_events", [])) != prediction.get("truth_event_count")
-            or len(events.get("predicted_events", [])) != prediction.get("predicted_event_count")
-        ):
-            errors.append(f"temporal event counts disagree with the log: {label}")
-
-    evidence_relative = prediction.get("evidence_path")
-    if isinstance(evidence_relative, str):
-        evidence_path = derived_root / evidence_relative
-        if (
-            not evidence_path.is_file()
-            or sha256(evidence_path) != prediction.get("evidence_sha256")
-        ):
-            errors.append(f"missing or stale temporal source evidence: {label}")
-    else:
-        errors.append(f"missing temporal source evidence path: {label}")
-
-    frames = prediction.get("frames", [])
-    if (
-        len(frames) != TEMPORAL_FRAMES
-        or {frame.get("frame_index") for frame in frames} != set(range(TEMPORAL_FRAMES))
-    ):
-        errors.append(f"incomplete temporal prediction frames: {label}")
-    for frame in frames:
-        path = _checked(
-            frame.get("prediction_path"), frame.get("prediction_sha256"), "prediction"
-        )
-        if path is not None and not decode_label_runs(path.read_bytes()).any():
-            errors.append(f"empty temporal prediction: {label}/{frame.get('frame_index')}")
-
-    return errors, paths
 
 
 def _publish_prediction_frame(

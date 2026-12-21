@@ -1,0 +1,3705 @@
+{
+  "association_threshold": 0.25,
+  "checkpoint_sha256": "8e0b6534a051f0b37caa1e9738a4fb5a934fa954bfb17b5184b27be8aa7352ff",
+  "device": "cuda",
+  "duration_seconds": 50.234,
+  "frames_per_sequence": 8,
+  "mean_event_precision": 0.014632509416252082,
+  "mean_event_recall": 0.6,
+  "mean_flow_epe_px": 0.6079736760362574,
+  "mean_frame_coverage": 0.9348332176802427,
+  "mean_hota": 0.9296456840252434,
+  "mean_id_switch_rate": 0.005438457124100153,
+  "mean_idf1": 0.9242112996184749,
+  "method": "constraint_distill",
+  "method_id": "N9",
+  "prediction_kind": "framewise_segmentation_with_iou_identity_association",
+  "schema": "frothseg.temporal-benchmark/v1",
+  "sequence_count": 5,
+  "sequences": [
+    {
+      "association_accuracy": 0.9768080779712495,
+      "condition_id": "poly-normal",
+      "detection_accuracy": 0.9621689785624212,
+      "event_f1": 0.08888888888888889,
+      "event_false_negatives": 0,
+      "event_false_positives": 41,
+      "event_precision": 0.046511627906976744,
+      "event_recall": 1.0,
+      "event_true_positives": 2,
+      "false_negative_instances": 49,
+      "false_positive_instances": 11,
+      "flow_epe_px": 0.24718450901651853,
+      "frame_artifacts": [
+        {
+          "frame_index": 0,
+          "prediction_path": "constraint_distill/poly-normal/000/prediction.rle",
+          "prediction_sha256": "53cbb7c40c6a6852acaff7e0170e17b8109a1e428a5353109f49dcd70163b01b"
+        },
+        {
+          "frame_index": 1,
+          "prediction_path": "constraint_distill/poly-normal/001/prediction.rle",
+          "prediction_sha256": "f794880e780f6e9d490c556cb3d29aa1e9dfa42750929e6870b589fb92c03c07"
+        },
+        {
+          "frame_index": 2,
+          "prediction_path": "constraint_distill/poly-normal/002/prediction.rle",
+          "prediction_sha256": "2f3928d4d62e83408293848d93382943c957abb51b08254f7af2e8ed308b5c06"
+        },
+        {
+          "frame_index": 3,
+          "prediction_path": "constraint_distill/poly-normal/003/prediction.rle",
+          "prediction_sha256": "de7f6c0f64d066ff084875975047b45458a63e1fe1224207f88e0274ceda8f26"
+        },
+        {
+          "frame_index": 4,
+          "prediction_path": "constraint_distill/poly-normal/004/prediction.rle",
+          "prediction_sha256": "c8328c29d001d4d81fb7eb09874c3f05c5f7b0618348dea561c3ab72306d941e"
+        },
+        {
+          "frame_index": 5,
+          "prediction_path": "constraint_distill/poly-normal/005/prediction.rle",
+          "prediction_sha256": "2b891b8abfb7503e55f806eadde4a2aa049f4a14e87bfb4d8325093e4ecf90cb"
+        },
+        {
+          "frame_index": 6,
+          "prediction_path": "constraint_distill/poly-normal/006/prediction.rle",
+          "prediction_sha256": "942d9176a797846eaa8ec3acf9d7811f64ce336ca1925083ddab917e1445d2d9"
+        },
+        {
+          "frame_index": 7,
+          "prediction_path": "constraint_distill/poly-normal/007/prediction.rle",
+          "prediction_sha256": "c6c89617d19676b3f7c19dbf5d50e53a33bd486c95de1be9b1bcf0332d2ccbce"
+        }
+      ],
+      "frames": 8,
+      "hota": 0.969460896907719,
+      "id_precision": 0.9798308392973325,
+      "id_recall": 0.9561904761904761,
+      "id_switch_rate": 0.001310615989515072,
+      "id_switches": 2,
+      "idf1": 0.967866323907455,
+      "matched_gt_instances": 1526,
+      "mean_frame_coverage": 0.9688892054283642,
+      "predicted_events": [
+        {
+          "frame_index": 1,
+          "instance_id": 191,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 192,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 193,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 194,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 113,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 195,
+          "type": "birth"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 196,
+          "type": "birth"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 53,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 193,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 194,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 197,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 198,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 199,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 13,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 28,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 87,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 196,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 200,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 201,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 202,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 203,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 204,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 195,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 205,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 206,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 207,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 1,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 161,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 198,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 199,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 202,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 204,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 208,
+          "type": "birth"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 209,
+          "type": "birth"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 210,
+          "type": "birth"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 2,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 133,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 211,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 212,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 205,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 206,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 208,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 209,
+          "type": "disappearance"
+        }
+      ],
+      "track_fragmentations": 10,
+      "truth_events": [
+        {
+          "frame_index": 2,
+          "instance_id": 164,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 164,
+          "type": "birth"
+        }
+      ]
+    },
+    {
+      "association_accuracy": 0.9470346596161751,
+      "condition_id": "fine-froth",
+      "detection_accuracy": 0.9375922411975542,
+      "event_f1": 0.009302325581395349,
+      "event_false_negatives": 0,
+      "event_false_positives": 213,
+      "event_precision": 0.004672897196261682,
+      "event_recall": 1.0,
+      "event_true_positives": 1,
+      "false_negative_instances": 296,
+      "false_positive_instances": 0,
+      "flow_epe_px": 0.2661898617114792,
+      "frame_artifacts": [
+        {
+          "frame_index": 0,
+          "prediction_path": "constraint_distill/fine-froth/000/prediction.rle",
+          "prediction_sha256": "e89dfd0efe82f43056a3b752aab9edce62a8604432420466dd25435ff50b8648"
+        },
+        {
+          "frame_index": 1,
+          "prediction_path": "constraint_distill/fine-froth/001/prediction.rle",
+          "prediction_sha256": "1432200b1bc0e4c10a5127652a4e1972eb1c8adb3be586b2f87b6a6bad9e68b7"
+        },
+        {
+          "frame_index": 2,
+          "prediction_path": "constraint_distill/fine-froth/002/prediction.rle",
+          "prediction_sha256": "1304dd20c01c019afd77c6497f6f5453f510aadedb05048dc68e45bf3d36d0cf"
+        },
+        {
+          "frame_index": 3,
+          "prediction_path": "constraint_distill/fine-froth/003/prediction.rle",
+          "prediction_sha256": "54531a51665ea638f6740be4ea6cfb56ee20d8df40ade0d619138a221a16de2d"
+        },
+        {
+          "frame_index": 4,
+          "prediction_path": "constraint_distill/fine-froth/004/prediction.rle",
+          "prediction_sha256": "50fef8e15ae57ccc4551b840dbc5e6da2f12cb7ce2d335e6e760512dfd42fba2"
+        },
+        {
+          "frame_index": 5,
+          "prediction_path": "constraint_distill/fine-froth/005/prediction.rle",
+          "prediction_sha256": "195cc68b0b4c026808cda617a1227d18a6763a3d6d7f9564fd8d2782639af699"
+        },
+        {
+          "frame_index": 6,
+          "prediction_path": "constraint_distill/fine-froth/006/prediction.rle",
+          "prediction_sha256": "be8c383e6c21e31156ee358988d32386fa946fbe9addabb5bc4198d759e8ec40"
+        },
+        {
+          "frame_index": 7,
+          "prediction_path": "constraint_distill/fine-froth/007/prediction.rle",
+          "prediction_sha256": "aedc88657d2bc2d03c884f47d32609d7fd1af08f53f473eeb429960492b81187"
+        }
+      ],
+      "frames": 8,
+      "hota": 0.9423016231553952,
+      "id_precision": 0.9685181020912975,
+      "id_recall": 0.9080750579801813,
+      "id_switch_rate": 0.00404767258826175,
+      "id_switches": 18,
+      "idf1": 0.9373231773667029,
+      "matched_gt_instances": 4447,
+      "mean_frame_coverage": 0.9375940020965315,
+      "predicted_events": [
+        {
+          "frame_index": 1,
+          "instance_id": 561,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 562,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 563,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 564,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 565,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 566,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 567,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 568,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 569,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 570,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 571,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 572,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 573,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 574,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 575,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 576,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 577,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 51,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 72,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 153,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 178,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 285,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 338,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 373,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 396,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 436,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 466,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 469,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 550,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 560,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 578,
+          "type": "birth"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 579,
+          "type": "birth"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 580,
+          "type": "birth"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 581,
+          "type": "birth"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 582,
+          "type": "birth"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 10,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 15,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 48,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 112,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 142,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 168,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 169,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 174,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 252,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 442,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 460,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 470,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 561,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 563,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 565,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 566,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 567,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 569,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 575,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 583,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 584,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 585,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 586,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 587,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 588,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 589,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 590,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 591,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 592,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 593,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 594,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 595,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 596,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 597,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 598,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 599,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 600,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 601,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 602,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 603,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 604,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 605,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 25,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 69,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 312,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 378,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 402,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 509,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 562,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 564,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 572,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 578,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 579,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 606,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 607,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 608,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 609,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 610,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 611,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 612,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 613,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 614,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 615,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 616,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 617,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 618,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 619,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 620,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 8,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 11,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 22,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 61,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 95,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 237,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 447,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 471,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 568,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 571,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 576,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 583,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 585,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 586,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 587,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 588,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 590,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 593,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 596,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 598,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 604,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 621,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 622,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 623,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 624,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 625,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 626,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 627,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 628,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 629,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 630,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 631,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 632,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 633,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 634,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 635,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 636,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 637,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 638,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 639,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 640,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 641,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 86,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 120,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 125,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 158,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 193,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 245,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 282,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 306,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 314,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 362,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 401,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 408,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 461,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 513,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 556,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 570,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 581,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 591,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 594,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 597,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 599,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 602,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 607,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 619,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 642,
+          "type": "birth"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 643,
+          "type": "birth"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 644,
+          "type": "birth"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 645,
+          "type": "birth"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 646,
+          "type": "birth"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 647,
+          "type": "birth"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 648,
+          "type": "birth"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 649,
+          "type": "birth"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 650,
+          "type": "birth"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 651,
+          "type": "birth"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 444,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 573,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 580,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 584,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 592,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 595,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 609,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 618,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 628,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 631,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 636,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 640,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 641,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 652,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 653,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 654,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 655,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 656,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 657,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 658,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 659,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 660,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 661,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 662,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 663,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 577,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 600,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 603,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 611,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 617,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 624,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 645,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 648,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 649,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 650,
+          "type": "disappearance"
+        }
+      ],
+      "track_fragmentations": 63,
+      "truth_events": [
+        {
+          "frame_index": 1,
+          "instance_id": 337,
+          "type": "birth"
+        }
+      ]
+    },
+    {
+      "association_accuracy": 0.9261943102522812,
+      "condition_id": "glare-storm",
+      "detection_accuracy": 0.8867809057527539,
+      "event_f1": 0.0,
+      "event_false_negatives": 0,
+      "event_false_positives": 178,
+      "event_precision": 0.0,
+      "event_recall": 0.0,
+      "event_true_positives": 0,
+      "false_negative_instances": 127,
+      "false_positive_instances": 58,
+      "flow_epe_px": 0.9284614848084431,
+      "frame_artifacts": [
+        {
+          "frame_index": 0,
+          "prediction_path": "constraint_distill/glare-storm/000/prediction.rle",
+          "prediction_sha256": "876e707662ebbb63fdfc6974c4fe8bc0489813161fed456a3a75d223637a091c"
+        },
+        {
+          "frame_index": 1,
+          "prediction_path": "constraint_distill/glare-storm/001/prediction.rle",
+          "prediction_sha256": "5428c0cbce67c78a1b00f6b7a3d5d7ccdb1881456d68186a10a3d9c58b90676d"
+        },
+        {
+          "frame_index": 2,
+          "prediction_path": "constraint_distill/glare-storm/002/prediction.rle",
+          "prediction_sha256": "8c6101a37818168266b59184b80fd19a3cd945df5dd44aeb00013d62a1f1ca2c"
+        },
+        {
+          "frame_index": 3,
+          "prediction_path": "constraint_distill/glare-storm/003/prediction.rle",
+          "prediction_sha256": "f607e9af66ebfb676efc9ad9feb93a66c5473f7f15c35a742bff871b7e3e2372"
+        },
+        {
+          "frame_index": 4,
+          "prediction_path": "constraint_distill/glare-storm/004/prediction.rle",
+          "prediction_sha256": "3d3762396443caaa4f2de4cc3aee628eca2e10fb0f6a639d102e0c35ce703633"
+        },
+        {
+          "frame_index": 5,
+          "prediction_path": "constraint_distill/glare-storm/005/prediction.rle",
+          "prediction_sha256": "35eca3e82700c5c9a6de765fb9d72ddaee9e655097318c98a323256de0c7e7b9"
+        },
+        {
+          "frame_index": 6,
+          "prediction_path": "constraint_distill/glare-storm/006/prediction.rle",
+          "prediction_sha256": "d0998d38868d17c617c2cb8d55ec3aca4ef97412330721a386d316a51b26cd0a"
+        },
+        {
+          "frame_index": 7,
+          "prediction_path": "constraint_distill/glare-storm/007/prediction.rle",
+          "prediction_sha256": "fd7645ef618920f432ec0fb3073f52d3973c5ed47754b50cef317aec84ecdff4"
+        }
+      ],
+      "frames": 8,
+      "hota": 0.9062733745115571,
+      "id_precision": 0.9183808891838089,
+      "id_recall": 0.8781725888324873,
+      "id_switch_rate": 0.006901311249137336,
+      "id_switches": 10,
+      "idf1": 0.8978267920856309,
+      "matched_gt_instances": 1449,
+      "mean_frame_coverage": 0.9194162436548223,
+      "predicted_events": [
+        {
+          "frame_index": 1,
+          "instance_id": 190,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 191,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 192,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 193,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 194,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 195,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 196,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 197,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 198,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 199,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 200,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 201,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 202,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 203,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 204,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 48,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 72,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 81,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 111,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 130,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 131,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 139,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 154,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 163,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 169,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 177,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 180,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 182,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 186,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 188,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 189,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 205,
+          "type": "birth"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 206,
+          "type": "birth"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 207,
+          "type": "birth"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 208,
+          "type": "birth"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 209,
+          "type": "birth"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 210,
+          "type": "birth"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 211,
+          "type": "birth"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 212,
+          "type": "birth"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 213,
+          "type": "birth"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 214,
+          "type": "birth"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 26,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 55,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 78,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 166,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 190,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 195,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 197,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 198,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 199,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 203,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 204,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 215,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 216,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 217,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 218,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 219,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 220,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 221,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 222,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 223,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 224,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 225,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 142,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 176,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 181,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 191,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 192,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 196,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 200,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 201,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 202,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 205,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 207,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 209,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 210,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 212,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 226,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 227,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 228,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 229,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 230,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 231,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 232,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 233,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 234,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 235,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 236,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 237,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 238,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 18,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 146,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 171,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 172,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 215,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 220,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 221,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 222,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 223,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 224,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 225,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 239,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 240,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 241,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 242,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 243,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 244,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 245,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 246,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 247,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 248,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 249,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 250,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 251,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 252,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 253,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 254,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 255,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 256,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 107,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 135,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 193,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 214,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 226,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 228,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 229,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 231,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 232,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 234,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 235,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 236,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 237,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 238,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 257,
+          "type": "birth"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 258,
+          "type": "birth"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 259,
+          "type": "birth"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 260,
+          "type": "birth"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 261,
+          "type": "birth"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 148,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 239,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 243,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 250,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 253,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 255,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 256,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 262,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 263,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 264,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 265,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 266,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 267,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 268,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 269,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 270,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 271,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 272,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 273,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 274,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 275,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 276,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 277,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 278,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 279,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 280,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 281,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 46,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 217,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 230,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 241,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 242,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 245,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 247,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 249,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 252,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 254,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 257,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 259,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 260,
+          "type": "disappearance"
+        }
+      ],
+      "track_fragmentations": 27,
+      "truth_events": []
+    },
+    {
+      "association_accuracy": 0.9295849619790754,
+      "condition_id": "motion-fast",
+      "detection_accuracy": 0.8530312308634416,
+      "event_f1": 0.0,
+      "event_false_negatives": 0,
+      "event_false_positives": 136,
+      "event_precision": 0.0,
+      "event_recall": 0.0,
+      "event_true_positives": 0,
+      "false_negative_instances": 183,
+      "false_positive_instances": 57,
+      "flow_epe_px": 0.9066868500751184,
+      "frame_artifacts": [
+        {
+          "frame_index": 0,
+          "prediction_path": "constraint_distill/motion-fast/000/prediction.rle",
+          "prediction_sha256": "f2e8a19a63674855fde9f84257f94d4536c8d7bbb07f5119ecac09f123001f00"
+        },
+        {
+          "frame_index": 1,
+          "prediction_path": "constraint_distill/motion-fast/001/prediction.rle",
+          "prediction_sha256": "dcafb780baeb211290884582e2ef73ea61288592c7163b704dfe058198f8a358"
+        },
+        {
+          "frame_index": 2,
+          "prediction_path": "constraint_distill/motion-fast/002/prediction.rle",
+          "prediction_sha256": "bbce713ff9b8a47afa7d8de7b506285c21301c6d7f40f0206f08e5fcc9a72ce4"
+        },
+        {
+          "frame_index": 3,
+          "prediction_path": "constraint_distill/motion-fast/003/prediction.rle",
+          "prediction_sha256": "bec17a321c6bff65ef298b917e7dc1b9b551bf6d9a44483e0c036855c45aaa99"
+        },
+        {
+          "frame_index": 4,
+          "prediction_path": "constraint_distill/motion-fast/004/prediction.rle",
+          "prediction_sha256": "f05fc825d798db4cc66d8930960cf8305baf151bc2957db5efc6d2e249e60ac0"
+        },
+        {
+          "frame_index": 5,
+          "prediction_path": "constraint_distill/motion-fast/005/prediction.rle",
+          "prediction_sha256": "58eb2d732f77ca340f741d8761edae901ea3b53a5f4e8c175e8f5777e66544d5"
+        },
+        {
+          "frame_index": 6,
+          "prediction_path": "constraint_distill/motion-fast/006/prediction.rle",
+          "prediction_sha256": "e957c0f3e5f52b39306c4f720de60cb7cbbcf69b26c4b2e531844c708a290642"
+        },
+        {
+          "frame_index": 7,
+          "prediction_path": "constraint_distill/motion-fast/007/prediction.rle",
+          "prediction_sha256": "316aaa74fced3fa6b82f900fe68ba5ac1ac558f5c426eb09d8ec8632f35b2e5a"
+        }
+      ],
+      "frames": 8,
+      "hota": 0.8904858248782831,
+      "id_precision": 0.9206896551724137,
+      "id_recall": 0.8470812182741116,
+      "id_switch_rate": 0.007896625987078248,
+      "id_switches": 11,
+      "idf1": 0.8823529411764706,
+      "matched_gt_instances": 1393,
+      "mean_frame_coverage": 0.8838832487309645,
+      "predicted_events": [
+        {
+          "frame_index": 1,
+          "instance_id": 182,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 183,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 184,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 185,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 186,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 187,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 188,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 189,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 190,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 191,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 192,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 193,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 194,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 99,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 111,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 118,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 119,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 146,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 152,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 166,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 174,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 177,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 181,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 195,
+          "type": "birth"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 196,
+          "type": "birth"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 197,
+          "type": "birth"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 198,
+          "type": "birth"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 199,
+          "type": "birth"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 57,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 112,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 167,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 168,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 175,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 182,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 183,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 185,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 187,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 191,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 200,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 201,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 202,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 203,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 204,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 205,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 109,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 172,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 178,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 189,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 192,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 193,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 196,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 206,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 207,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 208,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 209,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 210,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 211,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 212,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 213,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 214,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 215,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 216,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 217,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 218,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 219,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 220,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 165,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 176,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 180,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 188,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 197,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 199,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 200,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 201,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 205,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 221,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 222,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 223,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 224,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 225,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 226,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 227,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 228,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 229,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 171,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 179,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 194,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 198,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 203,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 204,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 207,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 208,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 214,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 216,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 217,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 218,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 219,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 230,
+          "type": "birth"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 231,
+          "type": "birth"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 232,
+          "type": "birth"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 233,
+          "type": "birth"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 234,
+          "type": "birth"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 235,
+          "type": "birth"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 236,
+          "type": "birth"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 237,
+          "type": "birth"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 238,
+          "type": "birth"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 239,
+          "type": "birth"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 163,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 209,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 215,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 220,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 221,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 225,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 228,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 240,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 241,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 242,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 243,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 244,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 245,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 246,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 247,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 248,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 249,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 154,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 169,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 190,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 222,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 223,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 227,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 229,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 231,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 232,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 233,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 238,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 239,
+          "type": "disappearance"
+        }
+      ],
+      "track_fragmentations": 25,
+      "truth_events": []
+    },
+    {
+      "association_accuracy": 0.9645967147286408,
+      "condition_id": "bursting",
+      "detection_accuracy": 0.9154589371980676,
+      "event_f1": 0.043010752688172046,
+      "event_false_negatives": 0,
+      "event_false_positives": 89,
+      "event_precision": 0.02197802197802198,
+      "event_recall": 1.0,
+      "event_true_positives": 2,
+      "false_negative_instances": 42,
+      "false_positive_instances": 63,
+      "flow_epe_px": 0.6913456745697278,
+      "frame_artifacts": [
+        {
+          "frame_index": 0,
+          "prediction_path": "constraint_distill/bursting/000/prediction.rle",
+          "prediction_sha256": "85ed76358c5668fb98558ede41e27537c6ca045e6b616ba60d62edd7f13e3f44"
+        },
+        {
+          "frame_index": 1,
+          "prediction_path": "constraint_distill/bursting/001/prediction.rle",
+          "prediction_sha256": "c200d93cc82ce8ef097a3510b67e297b68781789fbb37c4a945b255b08d5040a"
+        },
+        {
+          "frame_index": 2,
+          "prediction_path": "constraint_distill/bursting/002/prediction.rle",
+          "prediction_sha256": "82933eb44e544e11f8b2f317617acd638ebf764226794b74a645787bfe5baf67"
+        },
+        {
+          "frame_index": 3,
+          "prediction_path": "constraint_distill/bursting/003/prediction.rle",
+          "prediction_sha256": "45cd5a7bdebb0a6f1a2cd25ab225064a55bbf3807fafcc6d28e25896452d8725"
+        },
+        {
+          "frame_index": 4,
+          "prediction_path": "constraint_distill/bursting/004/prediction.rle",
+          "prediction_sha256": "d449174c87f5a22ae95d36892cb1950f0df6dd7105ee10119b26a0abf7dbf221"
+        },
+        {
+          "frame_index": 5,
+          "prediction_path": "constraint_distill/bursting/005/prediction.rle",
+          "prediction_sha256": "ce350f2352608ad09030580c7d071f25e10f871586e2e09af5b4c749a2d13d7c"
+        },
+        {
+          "frame_index": 6,
+          "prediction_path": "constraint_distill/bursting/006/prediction.rle",
+          "prediction_sha256": "0b777ff2e70b727ba4b80cab78f3050975f9833552a3981be3375bdb2aea0bd9"
+        },
+        {
+          "frame_index": 7,
+          "prediction_path": "constraint_distill/bursting/007/prediction.rle",
+          "prediction_sha256": "c3a5c59ace5df0819fb553904e1225d75eae6af9ffe46f40699d3b734d1e6c00"
+        }
+      ],
+      "frames": 8,
+      "hota": 0.9397067006732628,
+      "id_precision": 0.9275,
+      "id_recall": 0.9440203562340967,
+      "id_switch_rate": 0.007036059806508356,
+      "id_switches": 8,
+      "idf1": 0.935687263556116,
+      "matched_gt_instances": 1137,
+      "mean_frame_coverage": 0.9643833884905313,
+      "predicted_events": [
+        {
+          "frame_index": 1,
+          "instance_id": 151,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 152,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 153,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 154,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 155,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 156,
+          "type": "birth"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 52,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 58,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 61,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 142,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 148,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 149,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 1,
+          "instance_id": 150,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 157,
+          "type": "birth"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 158,
+          "type": "birth"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 159,
+          "type": "birth"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 160,
+          "type": "birth"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 161,
+          "type": "birth"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 162,
+          "type": "birth"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 163,
+          "type": "birth"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 164,
+          "type": "birth"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 165,
+          "type": "birth"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 151,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 153,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 2,
+          "instance_id": 156,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 166,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 167,
+          "type": "birth"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 144,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 152,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 157,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 158,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 161,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 162,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 3,
+          "instance_id": 165,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 168,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 169,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 170,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 171,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 172,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 173,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 174,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 175,
+          "type": "birth"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 56,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 71,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 137,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 138,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 141,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 146,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 154,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 155,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 160,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 163,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 166,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 4,
+          "instance_id": 167,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 176,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 177,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 178,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 169,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 171,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 179,
+          "type": "birth"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 180,
+          "type": "birth"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 181,
+          "type": "birth"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 182,
+          "type": "birth"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 183,
+          "type": "birth"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 184,
+          "type": "birth"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 185,
+          "type": "birth"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 186,
+          "type": "birth"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 187,
+          "type": "birth"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 140,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 173,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 174,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 176,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 177,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 6,
+          "instance_id": 178,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 188,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 189,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 190,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 191,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 192,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 193,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 194,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 195,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 196,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 197,
+          "type": "birth"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 136,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 179,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 180,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 182,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 184,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 186,
+          "type": "disappearance"
+        },
+        {
+          "frame_index": 7,
+          "instance_id": 187,
+          "type": "disappearance"
+        }
+      ],
+      "track_fragmentations": 4,
+      "truth_events": [
+        {
+          "frame_index": 2,
+          "instance_id": 148,
+          "type": "birth"
+        },
+        {
+          "frame_index": 5,
+          "instance_id": 75,
+          "type": "disappearance"
+        }
+      ]
+    }
+  ],
+  "total_track_fragmentations": 129
+}

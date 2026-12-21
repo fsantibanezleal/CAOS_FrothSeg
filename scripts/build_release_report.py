@@ -26,6 +26,7 @@ MODEL_RUNS = {
     "yolo_froth_seg": "models/yolo-froth-seg-v1/run.json",
     "sam2_1": "models/sam2-1-hiera-tiny/run.json",
     "lamellastar": "models/lamellastar-v1/run.json",
+    "constraint_distill": "models/constraint-distill-v1/run.json",
 }
 
 REQUIRED_TEST_METRICS = {
@@ -179,10 +180,11 @@ def build() -> dict:
     coverage = benchmark.get("coverage", {})
     if coverage.get("complete") is not True:
         errors.append("unified benchmark method-case coverage is incomplete")
-    if int(coverage.get("expected_cells", 0)) != 960:
-        errors.append("unified benchmark does not require all 960 held-out cells")
-    if int(coverage.get("observed_cells", 0)) != 960:
-        errors.append("unified benchmark does not contain all 960 held-out cells")
+    expected_cells = len(METHODS) * 64
+    if int(coverage.get("expected_cells", 0)) != expected_cells:
+        errors.append(f"unified benchmark does not require all {expected_cells} held-out cells")
+    if int(coverage.get("observed_cells", 0)) != expected_cells:
+        errors.append(f"unified benchmark does not contain all {expected_cells} held-out cells")
     if int(coverage.get("condition_count", 0)) != 16:
         errors.append("unified benchmark does not cover all 16 held-out conditions")
     benchmark_rows = {row["slug"]: row for row in benchmark["methods"]}

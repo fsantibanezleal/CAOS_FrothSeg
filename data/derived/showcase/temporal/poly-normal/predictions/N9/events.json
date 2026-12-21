@@ -1,0 +1,233 @@
+{
+  "case_id": "poly-normal",
+  "method_id": "N9",
+  "predicted_events": [
+    {
+      "frame_index": 1,
+      "instance_id": 191,
+      "type": "birth"
+    },
+    {
+      "frame_index": 1,
+      "instance_id": 192,
+      "type": "birth"
+    },
+    {
+      "frame_index": 1,
+      "instance_id": 193,
+      "type": "birth"
+    },
+    {
+      "frame_index": 1,
+      "instance_id": 194,
+      "type": "birth"
+    },
+    {
+      "frame_index": 1,
+      "instance_id": 113,
+      "type": "disappearance"
+    },
+    {
+      "frame_index": 2,
+      "instance_id": 195,
+      "type": "birth"
+    },
+    {
+      "frame_index": 2,
+      "instance_id": 196,
+      "type": "birth"
+    },
+    {
+      "frame_index": 2,
+      "instance_id": 53,
+      "type": "disappearance"
+    },
+    {
+      "frame_index": 2,
+      "instance_id": 193,
+      "type": "disappearance"
+    },
+    {
+      "frame_index": 2,
+      "instance_id": 194,
+      "type": "disappearance"
+    },
+    {
+      "frame_index": 3,
+      "instance_id": 197,
+      "type": "birth"
+    },
+    {
+      "frame_index": 3,
+      "instance_id": 198,
+      "type": "birth"
+    },
+    {
+      "frame_index": 3,
+      "instance_id": 199,
+      "type": "birth"
+    },
+    {
+      "frame_index": 3,
+      "instance_id": 13,
+      "type": "disappearance"
+    },
+    {
+      "frame_index": 3,
+      "instance_id": 28,
+      "type": "disappearance"
+    },
+    {
+      "frame_index": 3,
+      "instance_id": 87,
+      "type": "disappearance"
+    },
+    {
+      "frame_index": 3,
+      "instance_id": 196,
+      "type": "disappearance"
+    },
+    {
+      "frame_index": 4,
+      "instance_id": 200,
+      "type": "birth"
+    },
+    {
+      "frame_index": 4,
+      "instance_id": 201,
+      "type": "birth"
+    },
+    {
+      "frame_index": 4,
+      "instance_id": 202,
+      "type": "birth"
+    },
+    {
+      "frame_index": 4,
+      "instance_id": 203,
+      "type": "birth"
+    },
+    {
+      "frame_index": 4,
+      "instance_id": 204,
+      "type": "birth"
+    },
+    {
+      "frame_index": 4,
+      "instance_id": 195,
+      "type": "disappearance"
+    },
+    {
+      "frame_index": 5,
+      "instance_id": 205,
+      "type": "birth"
+    },
+    {
+      "frame_index": 5,
+      "instance_id": 206,
+      "type": "birth"
+    },
+    {
+      "frame_index": 5,
+      "instance_id": 207,
+      "type": "birth"
+    },
+    {
+      "frame_index": 5,
+      "instance_id": 1,
+      "type": "disappearance"
+    },
+    {
+      "frame_index": 5,
+      "instance_id": 161,
+      "type": "disappearance"
+    },
+    {
+      "frame_index": 5,
+      "instance_id": 198,
+      "type": "disappearance"
+    },
+    {
+      "frame_index": 5,
+      "instance_id": 199,
+      "type": "disappearance"
+    },
+    {
+      "frame_index": 5,
+      "instance_id": 202,
+      "type": "disappearance"
+    },
+    {
+      "frame_index": 5,
+      "instance_id": 204,
+      "type": "disappearance"
+    },
+    {
+      "frame_index": 6,
+      "instance_id": 208,
+      "type": "birth"
+    },
+    {
+      "frame_index": 6,
+      "instance_id": 209,
+      "type": "birth"
+    },
+    {
+      "frame_index": 6,
+      "instance_id": 210,
+      "type": "birth"
+    },
+    {
+      "frame_index": 6,
+      "instance_id": 2,
+      "type": "disappearance"
+    },
+    {
+      "frame_index": 6,
+      "instance_id": 133,
+      "type": "disappearance"
+    },
+    {
+      "frame_index": 7,
+      "instance_id": 211,
+      "type": "birth"
+    },
+    {
+      "frame_index": 7,
+      "instance_id": 212,
+      "type": "birth"
+    },
+    {
+      "frame_index": 7,
+      "instance_id": 205,
+      "type": "disappearance"
+    },
+    {
+      "frame_index": 7,
+      "instance_id": 206,
+      "type": "disappearance"
+    },
+    {
+      "frame_index": 7,
+      "instance_id": 208,
+      "type": "disappearance"
+    },
+    {
+      "frame_index": 7,
+      "instance_id": 209,
+      "type": "disappearance"
+    }
+  ],
+  "truth_events": [
+    {
+      "frame_index": 2,
+      "instance_id": 164,
+      "type": "disappearance"
+    },
+    {
+      "frame_index": 3,
+      "instance_id": 164,
+      "type": "birth"
+    }
+  ]
+}

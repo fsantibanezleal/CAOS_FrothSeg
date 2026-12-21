@@ -172,3 +172,13 @@ def test_adversarial_an_app_string_with_a_tier_name_fails(tmp_path):
     assert run(tree(tmp_path / "k", files=marked)).returncode == 0
     tests = {"frontend/src/pages/Benchmark.test.tsx": "it('shows no state of the art', () => {});\n"}
     assert run(tree(tmp_path / "t", files=tests)).returncode == 0
+
+
+def test_adversarial_app_labels_prose_and_svg_cannot_leak_internal_vocabulary(tmp_path):
+    planted = {
+        "frontend/src/pages/Tool.tsx": "const tab = { label: 'Classical floor' };\n",
+        "frontend/src/pages/Transfer.tsx": "export const note = 'Grouped by tier, the result changes.';\n",
+        "frontend/src/assets/architecture/lanes.svg": '<svg><text x="1">Classical implementations</text></svg>\n',
+    }
+    for i, (name, text) in enumerate(planted.items()):
+        assert fails(run(tree(tmp_path / str(i), files={name: text})), name), name

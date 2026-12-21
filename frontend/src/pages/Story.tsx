@@ -105,14 +105,14 @@ export default function Story() {
       headline: text('One region per bubble', 'Una region por burbuja'),
       summary: text('Instance masks turn a surface image into countable and measurable objects.', 'Las mascaras de instancia convierten la superficie en objetos contables y medibles.'),
       href: '/story/separation', stage: <SeparationStage es={es} />,
-      panel: <p>{es ? 'Quince metodos se comparan con el mismo contrato. Los errores de fusion y division se revisan junto con la precision promedio y la distribucion de tamanos.' : 'Fifteen methods share one comparison contract. Merge and split errors are inspected beside average precision and the size distribution.'}</p>,
+      panel: <p>{es ? 'Dieciseis metodos offline comparten un contrato: 1.024 celdas metodo/muestra en el test y 192 pares precalculados en los casos visibles. ConstraintDistill permanece como investigacion offline; las cargas usan Otsu con componentes conexas, dos variantes verificadas de watershed y SlimSAM.' : 'Sixteen offline methods share one contract: 1,024 method/sample cells on the test and 192 precomputed pairs across the visible cases. ConstraintDistill remains offline research; uploads use Otsu with connected components, two verified watershed variants, and SlimSAM.'}</p>,
     },
     {
       id: 'dynamics', number: 3, verb: text('Track', 'Rastrear'), accent: 3,
       headline: text('Identity adds the process dimension', 'La identidad agrega la dimension de proceso'),
       summary: text('Sequences reveal persistence and events that a single frame cannot show.', 'Las secuencias revelan persistencia y eventos que un solo cuadro no muestra.'),
       href: '/story/dynamics', stage: <DynamicsStage es={es} />,
-      panel: <p>{es ? 'IDF1, HOTA, cambios de identidad y eventos se reportan aparte de la segmentacion por cuadro. Una buena mascara no garantiza una trayectoria correcta.' : 'IDF1, HOTA, identity switches and events are reported apart from frame segmentation. A good mask does not guarantee a correct track.'}</p>,
+      panel: <p>{es ? 'Las cinco secuencias cubren 80 pares metodo/secuencia y 640 cuadros de prediccion. IDF1, HOTA, cambios de identidad y eventos se reportan aparte de la segmentacion por cuadro.' : 'Five sequences cover 80 method/sequence pairs and 640 prediction frames. IDF1, HOTA, identity switches, and events are reported apart from frame segmentation.'}</p>,
     },
     {
       id: 'decision', number: 4, verb: text('Decide', 'Decidir'), accent: 4,

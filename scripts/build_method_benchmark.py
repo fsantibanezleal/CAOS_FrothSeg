@@ -1,4 +1,4 @@
-"""Build the complete 15-method held-out benchmark and compute inventory."""
+"""Build the complete registered-method held-out benchmark and compute inventory."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "data-pipeline"))
 
-from fslab.model_registry import METHODS  # noqa: E402
+from fslab.model_registry import METHODS, registry_document  # noqa: E402
 
 MODEL_RUNS = {
     "unet_watershed": ROOT / "models/unet-watershed-v2/run.json",
@@ -23,6 +23,7 @@ MODEL_RUNS = {
     "yolo_froth_seg": ROOT / "models/yolo-froth-seg-v1/run.json",
     "sam2_1": ROOT / "models/sam2-1-hiera-tiny/run.json",
     "lamellastar": ROOT / "models/lamellastar-v1/run.json",
+    "constraint_distill": ROOT / "models/constraint-distill-v1/run.json",
 }
 
 CANONICAL_RUNS = {
@@ -36,6 +37,7 @@ CANONICAL_RUNS = {
         "yolo_froth_seg": "yolo-froth-seg-v1",
         "sam2_1": "sam2-1-hiera-tiny",
         "lamellastar": "lamellastar-v1",
+        "constraint_distill": "constraint-distill-v1",
     }.items()
 }
 
@@ -530,11 +532,19 @@ def main() -> None:
         type=Path,
         default=ROOT / "data/derived/method-benchmark.json",
     )
+    parser.add_argument(
+        "--registry-output",
+        type=Path,
+        default=ROOT / "data/derived/method-registry.json",
+    )
     args = parser.parse_args()
     document = build()
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("w", encoding="utf-8", newline="\n") as handle:
         handle.write(json.dumps(document, indent=2))
+    args.registry_output.parent.mkdir(parents=True, exist_ok=True)
+    with args.registry_output.open("w", encoding="utf-8", newline="\n") as handle:
+        handle.write(json.dumps(registry_document(), indent=2) + "\n")
     print(json.dumps({
         key: document[key]
         for key in (

@@ -1,0 +1,41 @@
+{
+  "schema": "frothseg.constraint-distill-compact-result/v1",
+  "candidate": "ConstraintDistill",
+  "state": "working-mechanism-pass",
+  "passed": true,
+  "interpretation": "Reproducible mechanism feasibility on consumed working data; not independent superiority evidence.",
+  "working_cases": 320,
+  "arm_allocation": {
+    "n1": 159,
+    "cellpose_sam": 81,
+    "morph_affinity": 80
+  },
+  "candidate_summary": {
+    "mean_ap": 0.650009375,
+    "mean_exact_boundary_fscore": 0.7421546875,
+    "mean_d32_relative_error": 0.027959687500000004,
+    "mean_bsd_wasserstein": 0.43609375000000006,
+    "fine_froth_mean_merges": 49.35,
+    "coarse_froth_mean_splits": 0.3,
+    "failure_count": 0
+  },
+  "clauses": {
+    "ap_strictly_over_stronger_plus_0_03": true,
+    "exact_boundary_not_worse_than_both": true,
+    "d32_not_worse_than_both": true,
+    "bsd_not_worse_than_both": true,
+    "fine_merges_not_worse_than_both": true,
+    "coarse_splits_not_worse_than_both": true,
+    "condition_floor_against_n1": true,
+    "condition_floor_against_cellpose_sam": true
+  },
+  "closure_commit": "9f3b0af7485cbb93273c0233d9c09bdb4fa76b50",
+  "external_evidence": {
+    "report_bytes": 2155886,
+    "report_sha256": "a669f11e294be8d8b275210d35c7aaaa2634285cf5dcc2119f860c0a38a7c618",
+    "seal_sha256": "5333182d56ea76e8d79703016bee33797780f2c179fc59438c0267dee014b411"
+  },
+  "protected_surface_created": false,
+  "test_or_reserve_read": false,
+  "next_gate": "Freeze full-working members and protected protocol before creating generation 9 or generation 10."
+}

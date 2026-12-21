@@ -20,23 +20,23 @@ const DENSE_WORDS = 40;
 /** Per-page floors, quoted from ADR-0017 section 2. */
 const FLOORS = {
   introduction: {
-    sections: 5, equations: 3, svgs: 1, honest: 1, refsBlocks: 5, minTabs: 0,
+    sections: 5, equations: 3, svgs: 1, honest: 1, refsBlocks: 5, minTopTabs: 2, minLeafTabs: 6,
     note: '>=5 deep sections, >=3 captioned equations, 1 honest callout, inline Refs in EVERY section',
   },
   methodology: {
-    tabs: 6, equations: 12, svgs: 6, honest: 6, refsBlocks: 6, densePerTab: 4,
+    minTopTabs: 6, maxTopTabs: 6, minLeafTabs: 11, equations: 12, svgs: 6, honest: 6, refsBlocks: 6, densePerTab: 4,
     note: '>=6 method-family tabs; each >=4 dense paragraphs, >=2 captioned equations, >=1 SVG, 1 honest callout, 1 Refs',
   },
   implementation: {
-    tabs: 8, equations: 8, svgs: 1, honest: 8, refsBlocks: 1, densePerTab: 2,
-    note: '>=8 tabs, a real architecture SVG, exact algorithm steps and constants per engine tab',
+    minTopTabs: 5, maxTopTabs: 6, minLeafTabs: 8, equations: 8, svgs: 1, honest: 8, refsBlocks: 1, densePerTab: 2,
+    note: '5 grouped top tabs, 8 deep leaf sections, a real architecture SVG, exact algorithm steps and constants',
   },
   experiments: {
-    tabs: 6, equations: 6, svgs: 1, honest: 1, refsBlocks: 1, densePerTab: 2,
-    note: '>=6 tabs, prose and tabs never info-box cards, exact metric equations with real constants',
+    minTopTabs: 5, maxTopTabs: 6, minLeafTabs: 8, equations: 6, svgs: 1, honest: 1, refsBlocks: 1, densePerTab: 2,
+    note: '5 grouped top tabs, 8 deep leaf sections, prose never reduced to info-box cards, exact metric equations',
   },
   benchmark: {
-    tabs: 0, equations: 2, svgs: 1, honest: 1, refsBlocks: 1, densePerTab: 0,
+    minTopTabs: 5, maxTopTabs: 6, minLeafTabs: 15, equations: 2, svgs: 1, honest: 1, refsBlocks: 1, densePerTab: 0,
     note: 'numbers ONLY from a committed artifact; honest degradation curve; per-row provenance',
   },
 };
@@ -61,35 +61,53 @@ for (const [route, floor] of Object.entries(FLOORS)) {
   const strip = page.locator('.tablist, .subtablist').first();
   const tabCount = await strip.locator('button').count();
   const perTab = [];
+  let leafCount = 0;
+  const measureVisibleLeaf = () => page.evaluate((minWords) => {
+    const top = document.querySelector('.tabpanel:not([hidden])');
+    const scope = top?.querySelector('.subtabpanel:not([hidden])')
+      || top
+      || document.querySelector('.subtabpanel:not([hidden])')
+      || document.querySelector('.page-body');
+    const paras = [...scope.querySelectorAll('p')]
+      .filter((p) => p.innerText.split(/\s+/).filter(Boolean).length >= minWords);
+    return {
+      dense: paras.length,
+      equations: scope.querySelectorAll('.equation, .katex-display').length,
+      captioned: [...scope.querySelectorAll('.equation')].filter((e) => e.innerText.trim().length > 40).length,
+      svgs: scope.querySelectorAll('svg').length,
+      honest: scope.querySelectorAll('.callout-honest').length,
+      refs: scope.querySelectorAll('.th-refs').length,
+      longestPara: Math.max(0, ...[...scope.querySelectorAll('p')]
+        .map((el) => el.innerText.split(/\s+/).filter(Boolean).length)),
+    };
+  }, DENSE_WORDS);
   for (let i = 0; i < Math.max(tabCount, 1); i += 1) {
     if (tabCount > 0) {
       const buttons = strip.locator('button');
       if (i >= await buttons.count()) break;
       await buttons.nth(i).click({ timeout: 8000 }).catch(() => {});
-      await page.waitForTimeout(650);
+      await page.waitForTimeout(180);
     }
-    perTab.push(await page.evaluate((minWords) => {
-      const scope = document.querySelector('.tabpanel:not([hidden])')
-        || document.querySelector('.subtabpanel:not([hidden])')
-        || document.querySelector('.page-body');
-      const paras = [...scope.querySelectorAll('p')]
-        .filter((p) => p.innerText.split(/\s+/).filter(Boolean).length >= minWords);
-      return {
-        dense: paras.length,
-        equations: scope.querySelectorAll('.equation, .katex-display').length,
-        captioned: [...scope.querySelectorAll('.equation')].filter((e) => e.innerText.trim().length > 40).length,
-        svgs: scope.querySelectorAll('svg').length,
-        honest: scope.querySelectorAll('.callout-honest').length,
-        refs: scope.querySelectorAll('.th-refs').length,
-        longestPara: Math.max(0, ...[...scope.querySelectorAll('p')]
-          .map((el) => el.innerText.split(/\s+/).filter(Boolean).length)),
-      };
-    }, DENSE_WORDS));
+    const top = page.locator('.tabpanel:not([hidden])').first();
+    const nested = top.locator('.subtablist:visible').first();
+    const nestedCount = await nested.locator('button').count();
+    if (nestedCount > 0) {
+      leafCount += nestedCount;
+      for (let j = 0; j < nestedCount; j += 1) {
+        await nested.locator('button').nth(j).click({ timeout: 8000 });
+        await page.waitForTimeout(120);
+        perTab.push(await measureVisibleLeaf());
+      }
+    } else {
+      leafCount += 1;
+      perTab.push(await measureVisibleLeaf());
+    }
   }
 
   const sum = (k) => perTab.reduce((a, t) => a + t[k], 0);
   const m = {
     tabs: tabCount,
+    leafTabs: leafCount,
     dense: sum('dense'),
     equations: sum('equations'),
     captioned: sum('captioned'),
@@ -103,7 +121,9 @@ for (const [route, floor] of Object.entries(FLOORS)) {
   totals.honest += m.honest; totals.refs += m.refs;
 
   const short = [];
-  if (floor.tabs && m.tabs < floor.tabs) short.push(`tabs ${m.tabs}/${floor.tabs}`);
+  if (floor.minTopTabs && m.tabs < floor.minTopTabs) short.push(`top tabs ${m.tabs}/${floor.minTopTabs}`);
+  if (floor.maxTopTabs && m.tabs > floor.maxTopTabs) short.push(`top tabs ${m.tabs}/${floor.maxTopTabs} maximum`);
+  if (floor.minLeafTabs && m.leafTabs < floor.minLeafTabs) short.push(`leaf sections ${m.leafTabs}/${floor.minLeafTabs}`);
   if (floor.equations && m.equations < floor.equations) short.push(`equations ${m.equations}/${floor.equations}`);
   // `captioned` was computed and never asserted, so the floor documented as ">=N CAPTIONED
   // equations" was really enforced against the raw equation count. A page could meet it with bare

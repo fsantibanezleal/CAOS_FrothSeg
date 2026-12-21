@@ -1,0 +1,327 @@
+{
+  "encoder": "ffmpeg version 7.1-essentials_build-www.gyan.dev Copyright (c) 2000-2024 the FFmpeg developers",
+  "fps": 4,
+  "frames_per_sequence": 8,
+  "generated_by": "scripts/build_sequence_videos.py",
+  "schema": "frothseg-sequence-video-manifest/1.0",
+  "sequence_count": 5,
+  "sequences": [
+    {
+      "duration_seconds": 2.0,
+      "fps": 4,
+      "frame_count": 8,
+      "label": "Poly Normal sequence",
+      "outputs": {
+        "mp4": {
+          "bytes": 148208,
+          "media_type": "video/mp4",
+          "path": "showcase/temporal/videos/poly-normal.mp4",
+          "sha256": "d0c8b856a6e25feff8370e7855d66a45c8377c7c24dd244b8308be9684fa21e1"
+        },
+        "webm": {
+          "bytes": 95400,
+          "media_type": "video/webm",
+          "path": "showcase/temporal/videos/poly-normal.webm",
+          "sha256": "e5f57046de46242b40d3800b93caf507e9f8253744a8b92f47391b3e32bcbbc6"
+        }
+      },
+      "sequence_id": "poly-normal",
+      "source_frames": [
+        {
+          "frame_index": 0,
+          "path": "showcase/temporal/poly-normal/000/source.png",
+          "sha256": "e7d7c997536141501d96995b5bc4f39cd488767207ff92a096a1115e530394b7"
+        },
+        {
+          "frame_index": 1,
+          "path": "showcase/temporal/poly-normal/001/source.png",
+          "sha256": "abeefc294815eab0e67760528fd367b8c02de9ba77ced712063e5c9f2ece56c8"
+        },
+        {
+          "frame_index": 2,
+          "path": "showcase/temporal/poly-normal/002/source.png",
+          "sha256": "65a19ce829c5ed82e143e7b4b1bb52cf4c550712936f44c808e95d465f60290c"
+        },
+        {
+          "frame_index": 3,
+          "path": "showcase/temporal/poly-normal/003/source.png",
+          "sha256": "acb9db9e917a2aaa5fde0128bf8ed27816a4519d732ba8f169cd02b60e9b79cb"
+        },
+        {
+          "frame_index": 4,
+          "path": "showcase/temporal/poly-normal/004/source.png",
+          "sha256": "214ab1254d5696f2300828bc4a4023903720640aa55c6ceb0f0270983a3295ea"
+        },
+        {
+          "frame_index": 5,
+          "path": "showcase/temporal/poly-normal/005/source.png",
+          "sha256": "8b97a28ec86260cd9b8775922ba461fded3ab6b49c1fbb0d45eb83869b2f6f10"
+        },
+        {
+          "frame_index": 6,
+          "path": "showcase/temporal/poly-normal/006/source.png",
+          "sha256": "2d99ae06b093d31c6171b858cadfd71e7acfbfb8156fad7216c838a468d66f2e"
+        },
+        {
+          "frame_index": 7,
+          "path": "showcase/temporal/poly-normal/007/source.png",
+          "sha256": "a277a05c7bffb4a1f69b26223fbd822d39a68eeb6ddeb563b5e8c118f0bc60cf"
+        }
+      ]
+    },
+    {
+      "duration_seconds": 2.0,
+      "fps": 4,
+      "frame_count": 8,
+      "label": "Fine Froth sequence",
+      "outputs": {
+        "mp4": {
+          "bytes": 171306,
+          "media_type": "video/mp4",
+          "path": "showcase/temporal/videos/fine-froth.mp4",
+          "sha256": "e55d4a5e1c36fb1a141c734725b81e6d0fa2ab5767fa6b42fb2c6d9391f9637d"
+        },
+        "webm": {
+          "bytes": 126650,
+          "media_type": "video/webm",
+          "path": "showcase/temporal/videos/fine-froth.webm",
+          "sha256": "b24cf72ffb0a315cbc090d540bf1ecd79ab87645ec5c3b594ff809193d75ae72"
+        }
+      },
+      "sequence_id": "fine-froth",
+      "source_frames": [
+        {
+          "frame_index": 0,
+          "path": "showcase/temporal/fine-froth/000/source.png",
+          "sha256": "a70e25b563fd2fd99578bc65f5cef15fe43d4144d93b9cbff44a1ef3f61b2ba2"
+        },
+        {
+          "frame_index": 1,
+          "path": "showcase/temporal/fine-froth/001/source.png",
+          "sha256": "4c771404606be79e871f9e8df80de908e27899460a024f039f35d0d45c8dfd5f"
+        },
+        {
+          "frame_index": 2,
+          "path": "showcase/temporal/fine-froth/002/source.png",
+          "sha256": "80f9c5bbc5265c0f629d14dd8f15c48ac59b37a49b33a38bf208fd636ed74f2d"
+        },
+        {
+          "frame_index": 3,
+          "path": "showcase/temporal/fine-froth/003/source.png",
+          "sha256": "f6209f8b6606c635d0b453dbdd222e6bd389b472388468ba653bcccfd67b05f1"
+        },
+        {
+          "frame_index": 4,
+          "path": "showcase/temporal/fine-froth/004/source.png",
+          "sha256": "a4382a1eea5fac357ba9a084f225e2c7270cdaf593bf8d16e8dc2aebf0d0af6c"
+        },
+        {
+          "frame_index": 5,
+          "path": "showcase/temporal/fine-froth/005/source.png",
+          "sha256": "f0f435881b837bd6043c90fe4ed0c4616cdc12b1969bcb6e53b15ea754aa03d5"
+        },
+        {
+          "frame_index": 6,
+          "path": "showcase/temporal/fine-froth/006/source.png",
+          "sha256": "637b53dcba99ae795b22919be3953034af6cf381596f4d1d00bca11c4fc7ce0e"
+        },
+        {
+          "frame_index": 7,
+          "path": "showcase/temporal/fine-froth/007/source.png",
+          "sha256": "927911511b044346358db5bb4addf1f656b4c39c835c776b5772aab25d33aad3"
+        }
+      ]
+    },
+    {
+      "duration_seconds": 2.0,
+      "fps": 4,
+      "frame_count": 8,
+      "label": "Glare Storm sequence",
+      "outputs": {
+        "mp4": {
+          "bytes": 128308,
+          "media_type": "video/mp4",
+          "path": "showcase/temporal/videos/glare-storm.mp4",
+          "sha256": "913fb7f7e30f15cf07fffa2dadcd96c9d3f54b4223ed023d04e5870b1ada240d"
+        },
+        "webm": {
+          "bytes": 79073,
+          "media_type": "video/webm",
+          "path": "showcase/temporal/videos/glare-storm.webm",
+          "sha256": "9ddbd9a50a78c7a80908cd14c7f86d21c8c2b238427c968abb38077cc1c32d72"
+        }
+      },
+      "sequence_id": "glare-storm",
+      "source_frames": [
+        {
+          "frame_index": 0,
+          "path": "showcase/temporal/glare-storm/000/source.png",
+          "sha256": "9a36468ef167d002dd522c9a8046681295ae614a1c49f245ef68e026634af13e"
+        },
+        {
+          "frame_index": 1,
+          "path": "showcase/temporal/glare-storm/001/source.png",
+          "sha256": "71d2d6f1ce44dc5385e7095b08d7bfcd3efe0358768abb643a86c3d90e5d7f64"
+        },
+        {
+          "frame_index": 2,
+          "path": "showcase/temporal/glare-storm/002/source.png",
+          "sha256": "f028316c6ce74ca1e66a519dafd9566da58d46521059404c05dbc9034aea8712"
+        },
+        {
+          "frame_index": 3,
+          "path": "showcase/temporal/glare-storm/003/source.png",
+          "sha256": "fe8570795e1634e60e437b059eaf13f46b7b0d12b73dffd3d95d4ad7020a9197"
+        },
+        {
+          "frame_index": 4,
+          "path": "showcase/temporal/glare-storm/004/source.png",
+          "sha256": "0154c73bd87bfe9d75a76c105d8399c26a0014dcb5d91fe129de80eef8f41215"
+        },
+        {
+          "frame_index": 5,
+          "path": "showcase/temporal/glare-storm/005/source.png",
+          "sha256": "7569dbbf9bed0a09518d63928b82bbc0810a7d280f7195865409157634680d58"
+        },
+        {
+          "frame_index": 6,
+          "path": "showcase/temporal/glare-storm/006/source.png",
+          "sha256": "637dbcbade5bac6f557084863e3037c0fb7ec9dc162e1d5048be16632210c0c3"
+        },
+        {
+          "frame_index": 7,
+          "path": "showcase/temporal/glare-storm/007/source.png",
+          "sha256": "de66fc5decbbe7b30c8578bf02bfd82e547241b0e7a18c3dc7607a6faaa8e1f1"
+        }
+      ]
+    },
+    {
+      "duration_seconds": 2.0,
+      "fps": 4,
+      "frame_count": 8,
+      "label": "Motion Fast sequence",
+      "outputs": {
+        "mp4": {
+          "bytes": 140009,
+          "media_type": "video/mp4",
+          "path": "showcase/temporal/videos/motion-fast.mp4",
+          "sha256": "7cea34c79f50a53fe917ee2b331b7450f79c5594a53c72521f589bcd1b570df6"
+        },
+        "webm": {
+          "bytes": 67170,
+          "media_type": "video/webm",
+          "path": "showcase/temporal/videos/motion-fast.webm",
+          "sha256": "20f1ca74aa6c6eaad0a707f87ab0793c09606a9b27f80ae3b9b90db6f9b7f9ec"
+        }
+      },
+      "sequence_id": "motion-fast",
+      "source_frames": [
+        {
+          "frame_index": 0,
+          "path": "showcase/temporal/motion-fast/000/source.png",
+          "sha256": "d13fa9d2d381d22feedbed09d90bca2a168a9a1cf8f788bba3134aca43a9c1f8"
+        },
+        {
+          "frame_index": 1,
+          "path": "showcase/temporal/motion-fast/001/source.png",
+          "sha256": "2d9f935fc7fcafa94efbbec36216f28327313df8e27dd840208e5fe29aeb7e9f"
+        },
+        {
+          "frame_index": 2,
+          "path": "showcase/temporal/motion-fast/002/source.png",
+          "sha256": "7808725478cd9b52d7effffe62f1a43484d3e1f8f8667b54ea48c413dd7c852a"
+        },
+        {
+          "frame_index": 3,
+          "path": "showcase/temporal/motion-fast/003/source.png",
+          "sha256": "3f91c93511c02d971298fbc8662002e1ac43f3c6a5f41f041befee6bd258f1c8"
+        },
+        {
+          "frame_index": 4,
+          "path": "showcase/temporal/motion-fast/004/source.png",
+          "sha256": "8f9109292393b74d8b2a206c68dd3972d99d9389e15092c431ec657cec419d28"
+        },
+        {
+          "frame_index": 5,
+          "path": "showcase/temporal/motion-fast/005/source.png",
+          "sha256": "7c9dcfc8c1c5049f65a9b705d177fc2acc079f7f68cd5e7463eccbd3287dfa24"
+        },
+        {
+          "frame_index": 6,
+          "path": "showcase/temporal/motion-fast/006/source.png",
+          "sha256": "9b1f0c2a58e7dad51ff11cd010107d425dc07e5da74952f1da0b71f427011e9c"
+        },
+        {
+          "frame_index": 7,
+          "path": "showcase/temporal/motion-fast/007/source.png",
+          "sha256": "af327ab6398546bf3e0b1dc1147018c1140536288257e587d561bdf68c005c69"
+        }
+      ]
+    },
+    {
+      "duration_seconds": 2.0,
+      "fps": 4,
+      "frame_count": 8,
+      "label": "Bursting sequence",
+      "outputs": {
+        "mp4": {
+          "bytes": 148886,
+          "media_type": "video/mp4",
+          "path": "showcase/temporal/videos/bursting.mp4",
+          "sha256": "6841f109b053f5bacd459adf948402e9afcdf639243f53758c324d9e8b566105"
+        },
+        "webm": {
+          "bytes": 89774,
+          "media_type": "video/webm",
+          "path": "showcase/temporal/videos/bursting.webm",
+          "sha256": "de6ffaf70f3c5bf1a6dd678b3c0e9c838ac8ea9489fba9b5b2b8454829f4a88b"
+        }
+      },
+      "sequence_id": "bursting",
+      "source_frames": [
+        {
+          "frame_index": 0,
+          "path": "showcase/temporal/bursting/000/source.png",
+          "sha256": "62b7107d1221a4db83cc60fc7e100f9964ebc712695a69a1be830f5fc8be6309"
+        },
+        {
+          "frame_index": 1,
+          "path": "showcase/temporal/bursting/001/source.png",
+          "sha256": "fcfad7b0e3de62d33916f92f16f8ca2f466464dcc70356962939904668606861"
+        },
+        {
+          "frame_index": 2,
+          "path": "showcase/temporal/bursting/002/source.png",
+          "sha256": "c91d0a2bbb671dde8b3aea354650ac9097e511815abff2e342679ba0e4ddb322"
+        },
+        {
+          "frame_index": 3,
+          "path": "showcase/temporal/bursting/003/source.png",
+          "sha256": "9d505e723a486f5011e69868a2118fd8d03b3c0cd02b29b2fa9b8092afbbd293"
+        },
+        {
+          "frame_index": 4,
+          "path": "showcase/temporal/bursting/004/source.png",
+          "sha256": "c3b0fc32149747812c25282af1d1e2665d92f71c636123ca70fb349bf67218af"
+        },
+        {
+          "frame_index": 5,
+          "path": "showcase/temporal/bursting/005/source.png",
+          "sha256": "5dbbb04523df5788e2285a4fce4e045294c05c3a29646c23bd56a7713f67faaf"
+        },
+        {
+          "frame_index": 6,
+          "path": "showcase/temporal/bursting/006/source.png",
+          "sha256": "6998cbb299f03882e40dbf3dcf86eb339efd6ecbc1a7960069277e255b51b9ed"
+        },
+        {
+          "frame_index": 7,
+          "path": "showcase/temporal/bursting/007/source.png",
+          "sha256": "e1fc6dc944248a6adb83292123afc5a025a15e6afee57666a19f7f14e5d293b7"
+        }
+      ]
+    }
+  ],
+  "source_manifest": "showcase/temporal/manifest.json",
+  "source_manifest_sha256": "376aec7d5a660326645e1887ad1998b3afec370441a827e7929a62eb78c51058"
+}

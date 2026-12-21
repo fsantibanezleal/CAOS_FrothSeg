@@ -111,7 +111,7 @@ SAM column and none of them moved with the 2026-08-01 adoption; the floor method
 
 This table is retained as the historical SlimSAM experiment. It does not replace
 the v2 untouched-test comparison in `data/derived/method-benchmark.json`, where
-all 15 implementations are compared under the current contracts.
+all 16 implementations are compared under the current contracts.
 
 Refs for the live SAM core and the floor: Kirillov et al. 2023 (Segment Anything, [doi:10.1109/ICCV51070.2023.00371](https://doi.org/10.1109/ICCV51070.2023.00371));
 Chen et al. 2023 (SlimSAM, arXiv 2312.05284); Meyer 1994 (watershed, [doi:10.1016/0165-1684(94](https://doi.org/10.1016/0165-1684(94))90060-4);

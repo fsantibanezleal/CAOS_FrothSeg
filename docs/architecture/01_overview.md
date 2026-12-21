@@ -34,11 +34,13 @@ checksum-pinned local cache
         |
         +--> L5, L7 official checkpoints --> test --> temporal/video
         |
+        +--> N9 confirmed selector --> offline still + temporal inference
+        |
         v
 canonical 13-case diagnostic + unified method benchmark
         |
         v
-15 x 13 showcase bake + release inventory
+16 x 12 displayed showcase bake + release inventory
         |
         v
 compact companion-web artifacts
@@ -68,17 +70,24 @@ scale, empty input, and mixed distributions.
 - N1 is the in-repository LamellaStar research model. Its ensemble records AP
   0.5186 against Cellpose-SAM at 0.5099 on the controlled synthetic test, but
   the 0.0087 margin is smaller than the measured 0.0118 ensemble spread.
+- N9 is the confirmed ConstraintDistill composite selector. It passed the
+  registered independent development and confirmation clauses before entering
+  the offline registry and records AP 0.5963 on the controlled synthetic test.
 
 Reproducibility and predictive quality are separate. A method can have a
 checkpoint, inference path, evaluation, and export without leading the
 comparison. N1 is retained as a reproducible positive ablation; the current
-evidence does not establish a reliable difference from Cellpose-SAM.
+evidence does not establish a reliable difference from Cellpose-SAM. N9's
+admission remains a controlled synthetic result and does not establish plant
+accuracy or field superiority.
 
 ## Companion workbench
 
-The workbench replays precomputed labels for all 15 methods on all 13 canonical
-cases. `data/derived/showcase/manifest.json` inventories the resulting 180
-method-case pairs. Ten linked views read the selected pair:
+The workbench replays precomputed labels for all 16 methods on 12 selected
+non-empty canonical cases. `data/derived/showcase/manifest.json` inventories
+the resulting 192 method-case pairs, 1,320 hashed files, and 1,321 total files.
+The diagnostic benchmark contains 13 cases because it also retains the empty
+control excluded from the selector. Ten linked views read the selected pair:
 
 1. segmentation;
 2. boundary and error;
@@ -93,5 +102,5 @@ method-case pairs. Ten linked views read the selected pair:
 
 For user-provided images, interaction is intentionally narrower. Only the
 parity-validated C1, C3, and C4 browser implementations plus legacy SlimSAM are
-offered. Uploads remain on the client, and the other 11 methods are available
+offered. Uploads remain on the client, and the other 12 methods are available
 through offline job export rather than browser substitution.

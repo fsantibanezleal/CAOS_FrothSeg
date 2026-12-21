@@ -3,14 +3,14 @@ import { Tabs } from '@fasl-work/caos-app-shell';
 import { PanelBoundary } from '../viz/PanelBoundary';
 import { MetricBars } from '../viz/MetricBars';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
-import { artifactUrl, loadTemporalShowcase } from '../api/artifacts';
+import { artifactUrl, loadSequenceVideos, loadTemporalShowcase } from '../api/artifacts';
 import type { TemporalSequenceMetrics } from '../lib/contract.types';
 import { decodeShowcaseLabels, type DecodedShowcaseLabels } from '../lib/showcaseLabels';
 import { displayNumber } from '../lib/numberFormat';
 import {
   availableSequenceViews, isNativeVideoMode, type SequenceView, type TemporalEvent,
   type TemporalEventLog, type TemporalPrediction, type TemporalShowcaseFrame,
-  type TemporalShowcaseManifest,
+  type SequenceVideoRecord, type TemporalShowcaseManifest,
 } from '../lib/workbench';
 
 type SequenceTab = 'replay' | 'tracking' | 'events' | 'compare' | 'provenance';
@@ -19,6 +19,7 @@ type SequenceTab = 'replay' | 'tracking' | 'events' | 'compare' | 'provenance';
  *  App's single left rail (ADR-0017 1.2) while its stage owns the main column. */
 export function useSequenceLane(es: boolean) {
   const [manifest, setManifest] = useState<TemporalShowcaseManifest | null>(null);
+  const [videoRecords, setVideoRecords] = useState<SequenceVideoRecord[]>([]);
   const [loadError, setLoadError] = useState('');
   const [sequenceIndex, setSequenceIndex] = useState(0);
   const [predictionIndex, setPredictionIndex] = useState(0);
@@ -49,7 +50,16 @@ export function useSequenceLane(es: boolean) {
     return () => { cancelled = true; };
   }, []);
 
+  useEffect(() => {
+    let cancelled = false;
+    loadSequenceVideos()
+      .then((document) => { if (!cancelled) setVideoRecords(document.sequences); })
+      .catch(() => { if (!cancelled) setVideoRecords([]); });
+    return () => { cancelled = true; };
+  }, []);
+
   const sequence = manifest?.sequences[sequenceIndex] ?? null;
+  const video = videoRecords.find((item) => item.sequence_id === sequence?.case_id) ?? null;
   const frames = sequence?.frames ?? [];
   const frame = frames[frameIndex] ?? null;
   // Framewise and native-video predictions answer different questions, so they are offered as
@@ -96,7 +106,6 @@ export function useSequenceLane(es: boolean) {
     setFrameIndex(0);
     setPredictionIndex(0);
     setPlaying(false);
-    setTab('replay');
   }, [sequenceIndex]);
 
   useEffect(() => {
@@ -142,7 +151,7 @@ export function useSequenceLane(es: boolean) {
   const displayLabel = sequence ? sequenceLabel(sequence.case_id, es) : '';
 
   return {
-    manifest, loadError, sequence, frames, frame, predictions, framewisePredictions,
+    manifest, loadError, sequence, video, frames, frame, predictions, framewisePredictions,
     nativePredictions, prediction, displayFrame, metrics, views, tabs, tab, setTab,
     tabEpoch, setTabEpoch,
     sequenceIndex, setSequenceIndex, predictionIndex, setPredictionIndex,
@@ -231,7 +240,7 @@ export function SequenceControls({ lane, es }: { lane: SequenceLane; es: boolean
 /** Stage slot: the tab row and the instrument. */
 export function SequenceStage({ lane, es }: { lane: SequenceLane; es: boolean }) {
   const {
-    manifest, loadError, sequence, frames, frame, predictions, framewisePredictions,
+    manifest, loadError, sequence, video, frames, frame, predictions, framewisePredictions,
     nativePredictions, prediction, displayFrame, metrics, views, tabs, tab, setTab,
     tabEpoch, setTabEpoch,
     setPredictionIndex, frameIndex, setFrameIndex, playing, setPlaying, speed, setSpeed,
@@ -257,7 +266,7 @@ export function SequenceStage({ lane, es }: { lane: SequenceLane; es: boolean })
   const panels: Record<SequenceTab, ReactNode> = {
     replay: (
           <div className="fs-replay">
-            
+            <div className="fs-replay-grid">
             {/* ADR-0071 section 8 (decision delegated 2026-07-31): the instrument is the
                 interactive window and it fills the whole panel. The frame letterboxes inside;
                 the readouts and the transport live in the band over the letterbox, never over
@@ -357,6 +366,15 @@ export function SequenceStage({ lane, es }: { lane: SequenceLane; es: boolean })
               </div>
             </aside>
             </div>
+            {video && (
+              <SequenceVideoPreview
+                video={video}
+                posterPath={frames[0]?.source_path}
+                label={displayLabel}
+                es={es}
+              />
+            )}
+            </div>
           </div>
         ),
     tracking: metrics ? (
@@ -409,7 +427,7 @@ export function SequenceStage({ lane, es }: { lane: SequenceLane; es: boolean })
 
   return (
     <Tabs
-      key={`${sequence.case_id}-${tabEpoch}`}
+      key={`sequence-analysis-${tabEpoch}`}
       initial={tab}
       ariaLabel={es ? 'Análisis de secuencia' : 'Sequence analysis'}
       tabs={tabs.map((item) => ({
@@ -418,6 +436,42 @@ export function SequenceStage({ lane, es }: { lane: SequenceLane; es: boolean })
         content: <PanelBoundary key={item} label={item}>{panels[item]}</PanelBoundary>,
       }))}
     />
+  );
+}
+
+/** Compact encoded preview beside, not instead of, the frame-level analysis instrument. */
+export function SequenceVideoPreview({
+  video,
+  posterPath,
+  label,
+  es,
+}: {
+  video: SequenceVideoRecord;
+  posterPath?: string;
+  label: string;
+  es: boolean;
+}) {
+  return (
+    <aside className="fs-sequence-video-card" aria-label={es ? `Video de ${label}` : `${label} video`}>
+      <header>
+        <span>{es ? 'Vista continua' : 'Continuous preview'}</span>
+        <strong>{video.frame_count} {es ? 'cuadros' : 'frames'} · {video.fps} fps</strong>
+      </header>
+      <video
+        controls
+        playsInline
+        preload="metadata"
+        poster={posterPath ? artifactUrl(posterPath) : undefined}
+        aria-label={es ? `Reproducción codificada de ${label}` : `Encoded replay of ${label}`}
+      >
+        <source src={artifactUrl(video.outputs.webm.path)} type={video.outputs.webm.media_type} />
+        <source src={artifactUrl(video.outputs.mp4.path)} type={video.outputs.mp4.media_type} />
+        {es ? 'Su navegador no puede reproducir este video.' : 'Your browser cannot play this video.'}
+      </video>
+      <p>{es
+        ? 'Vista precalculada de los mismos cuadros canónicos. Use el instrumento para inspeccionar máscaras, identidades, eventos y métricas por cuadro.'
+        : 'Precomputed view of the same canonical frames. Use the instrument for frame-level masks, identities, events, and metrics.'}</p>
+    </aside>
   );
 }
 

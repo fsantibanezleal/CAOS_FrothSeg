@@ -46,28 +46,30 @@ Every implementation emits a disjoint integer instance map with background `0` a
 - YOLO froth instance segmentation
 - SAM 2.1 image/video propagation
 - LamellaStar
+- ConstraintDistill
 
 RadialLamella is a separate preregistered research candidate. It is not included in the released ranking until its fixed training and confirmation protocol completes.
 
 ## Evidence and results
 
-The primary controlled comparison contains 64 untouched synthetic test images. Their latent geometry groups are disjoint from training, validation, and calibration. All fifteen methods have all 64 result cells, for 960 evaluated method-sample pairs.
+The primary controlled comparison contains 64 untouched synthetic test images. Their latent geometry groups are disjoint from training, validation, and calibration. All 16 methods have all 64 result cells, for 1,024 evaluated method-sample pairs. The companion still selector displays 12 non-empty canonical cases for every method, or 192 method-case pairs; the 13-case diagnostic benchmark also retains the excluded empty control. Its showcase inventory binds 1,320 hashed files and 1,321 total files.
 
 | Method | Mean AP | AP50 | PQ |
 |---|---:|---:|---:|
+| ConstraintDistill, three-member constrained selector | 0.5963 | 0.8668 | 0.7889 |
 | LamellaStar, three-seed logit-mean ensemble | 0.5186 | 0.8279 | 0.7359 |
 | Cellpose-SAM | 0.5099 | 0.8238 | 0.7227 |
 | Boundary/distance U-Net with watershed | 0.4153 | 0.6987 | 0.6559 |
 | Deep-marker watershed | 0.3247 | 0.5990 | 0.5694 |
 | GC-FSegNet | 0.3190 | 0.5958 | 0.5582 |
 
-The 0.0087 AP margin between LamellaStar and Cellpose-SAM is smaller than the measured 0.0118 ensemble-to-ensemble spread. It therefore does not support a reliable superiority conclusion. Every value above is a controlled synthetic result, not plant accuracy.
+ConstraintDistill is the confirmed offline composite selector and leads this controlled matrix. Its independent generation-12 confirmation passed the registered boundary, morphometry, topology, condition, and paired-bound clauses before integration. The earlier 0.0087 AP margin between LamellaStar and Cellpose-SAM remains smaller than the measured 0.0118 ensemble-to-ensemble spread and does not support a reliable difference between those two methods. Every value above is a controlled synthetic result, not plant accuracy or a field-superiority claim.
 
 An adjacent-domain check on 64 BBBC038 images further limits interpretation: LamellaStar falls to 0.125 AP while Cellpose-SAM reaches 0.709. This surface contains cell nuclei, not froth, so it measures transfer failure and cannot establish flotation accuracy. The complete evidence is in `data/derived/method-benchmark.json`, `data/derived/release-report.json`, and `docs/benchmark/02_real-domain-transfer.md`.
 
 ## Temporal evidence
 
-Five eight-frame sequences carry exact persistent identities. Every evaluated method has a prediction for every frame, producing 600 prediction frames. Framewise methods rediscover instances and receive identities through declared IoU association. SAM 2.1 receives an exact first-frame cohort and propagates it with native video memory. Those protocols answer different questions and are never merged into one ranking.
+Five eight-frame sequences carry exact persistent identities. The temporal contract contains 16 methods by 5 sequences, or 80 method-sequence pairs and 640 prediction frames, represented by 840 temporal artifacts. Fifteen methods, including ConstraintDistill, run framewise and receive identities through declared IoU association. SAM 2.1 alone receives an exact first-frame cohort and propagates it with native video memory. Those protocols answer different questions and are never merged into one ranking.
 
 Sequences are deterministic frame directories, not encoded video containers. This keeps exact truth, per-frame hashes, and interruption recovery explicit. The web workbench replays them as an interactive sequence with source, truth, prediction, overlay, tracking, and event views.
 

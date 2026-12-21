@@ -32,6 +32,136 @@
       "domain": "froth"
     },
     {
+      "source_id": "peng-2026-froth-boundaries",
+      "title": "Feature extraction of static foam images dataset and boundary maps",
+      "kind": "real-boundary-annotated",
+      "license": "UNKNOWN",
+      "access": "open-files-license-missing",
+      "redistribution": "forbidden",
+      "url": "https://github.com/LDG229/data",
+      "scoreable": false,
+      "calibration_required": false,
+      "license_verification": {
+        "checked_on": "2026-12-16",
+        "method": "PLOS ONE data availability statement plus GitHub repository metadata and recursive tree API",
+        "reported_license": "No repository or dataset license declared",
+        "conclusion": "The repository exposes U-Net code, froth images, boundary masks, a checkpoint, and results, but public access is not a reuse grant. The files cannot enter training, evaluation, redistribution, or a scored lane without a license from the rights holder."
+      },
+      "domain": "froth"
+    },
+    {
+      "source_id": "sungun-copper-froth-code",
+      "title": "Copper froth segmentation reproduction code",
+      "kind": "real-data-unavailable",
+      "license": "DATA-NOT-DISTRIBUTED",
+      "access": "blocked-images-not-distributed",
+      "redistribution": "forbidden",
+      "url": "https://github.com/RezaDadbin/copper-froth-segmentation",
+      "scoreable": false,
+      "calibration_required": false,
+      "license_verification": {
+        "checked_on": "2026-12-16",
+        "method": "Repository README and license reviewed separately for code and image data",
+        "reported_license": "MIT for code; Sungun copper-company images are not distributed",
+        "conclusion": "The implementation can inform method research under its code license, but it supplies no image dataset and cannot provide training or held-out froth evidence."
+      },
+      "domain": "froth"
+    },
+    {
+      "source_id": "magotteaux-flotation-images-2023",
+      "title": "Laboratory flotation froth images from the Magotteaux Cell",
+      "kind": "real-image-only",
+      "license": "CC-BY-4.0",
+      "access": "open-download-no-credential",
+      "redistribution": "attribution-required",
+      "url": "https://doi.org/10.6084/m9.figshare.21437292",
+      "scoreable": false,
+      "calibration_required": true,
+      "license_verification": {
+        "checked_on": "2026-12-20",
+        "method": "Primary MDPI data article and Figshare API record",
+        "reported_license": "CC BY 4.0",
+        "conclusion": "The source provides 2,250 real laboratory-flotation images in 45 experimental groups, but no per-bubble instance masks and no traceable positive mm_per_px calibration. It is reusable image data, not held-out scoreable evidence."
+      },
+      "blocked_on": {
+        "instance_annotations": "Independent per-bubble COCO instance masks with accepted review are absent.",
+        "physical_calibration": "A traceable positive mm_per_px value for every image is absent."
+      },
+      "domain": "froth"
+    },
+    {
+      "source_id": "roboflow-bubbles-m2ap0-q3ct1-v1",
+      "title": "Roboflow Universe froth bubbles instance-segmentation candidate v1",
+      "kind": "real-instance-candidate",
+      "license": "CC-BY-4.0",
+      "access": "credential-required-export",
+      "redistribution": "attribution-required-link-only-until-reviewed",
+      "url": "https://universe.roboflow.com/froth-tmvvu/bubbles-m2ap0-q3ct1/dataset/1",
+      "scoreable": false,
+      "calibration_required": true,
+      "license_verification": {
+        "checked_on": "2026-12-20",
+        "method": "Roboflow Universe version page and official export API documentation",
+        "reported_license": "CC BY 4.0",
+        "conclusion": "Version 1 declares 300 instance-segmentation images, but export requires a credential and the public metadata does not establish acquisition provenance, leakage-safe grouping, physical scale, or independent annotation review."
+      },
+      "blocked_on": {
+        "credential": "A user-authorized Roboflow API credential is required for export.",
+        "provenance": "Camera, site, acquisition grouping, and source-chain evidence are unverified.",
+        "physical_calibration": "A traceable positive mm_per_px value for every image is absent.",
+        "annotation_review": "Independent mask review is absent."
+      },
+      "domain": "froth"
+    },
+    {
+      "source_id": "roboflow-flotation-hbitl",
+      "title": "Roboflow Universe flotation instance-segmentation candidate",
+      "kind": "real-instance-candidate",
+      "license": "CC-BY-4.0",
+      "access": "blocked-no-export-version",
+      "redistribution": "forbidden-until-version-and-review",
+      "url": "https://universe.roboflow.com/ghv/flotation-hbitl",
+      "scoreable": false,
+      "calibration_required": true,
+      "license_verification": {
+        "checked_on": "2026-12-20",
+        "method": "Roboflow Universe project page",
+        "reported_license": "CC BY 4.0",
+        "conclusion": "The project declares 27 images but exposes zero dataset versions, so no immutable export exists for provenance, annotation, grouping, calibration, or review checks."
+      },
+      "blocked_on": {
+        "dataset_version": "No immutable public dataset version is available.",
+        "provenance": "Acquisition provenance and leakage-safe grouping are unverified.",
+        "physical_calibration": "A traceable positive mm_per_px value for every image is absent.",
+        "annotation_review": "Independent mask review is absent."
+      },
+      "domain": "froth"
+    },
+    {
+      "source_id": "roboflow-froth-ilnul",
+      "title": "Roboflow Universe froth instance-segmentation candidate",
+      "kind": "real-instance-candidate",
+      "license": "CC-BY-4.0",
+      "access": "blocked-no-export-version",
+      "redistribution": "forbidden-until-version-and-review",
+      "url": "https://universe.roboflow.com/froth-tn1ji/froth-ilnul",
+      "scoreable": false,
+      "calibration_required": true,
+      "license_verification": {
+        "checked_on": "2026-12-20",
+        "method": "Roboflow Universe project page",
+        "reported_license": "CC BY 4.0",
+        "conclusion": "The project declares 200 images but exposes zero dataset versions, so no immutable export exists for provenance, annotation, grouping, calibration, or review checks."
+      },
+      "blocked_on": {
+        "dataset_version": "No immutable public dataset version is available.",
+        "provenance": "Acquisition provenance and leakage-safe grouping are unverified.",
+        "physical_calibration": "A traceable positive mm_per_px value for every image is absent.",
+        "annotation_review": "Independent mask review is absent."
+      },
+      "domain": "froth"
+    },
+    {
       "source_id": "bbbc038-dsb2018",
       "title": "BBBC038v1 / Data Science Bowl 2018 nuclei instance segmentation",
       "kind": "real-adjacent-domain",
@@ -59,8 +189,8 @@
     }
   ],
   "froth_source_search": {
-    "checked_on": "2026-07-28",
-    "conclusion": "No openly licensed, real, per-bubble-annotated froth dataset exists in public repositories. Every froth candidate is unlicensed (Kaggle), non-commercial (Roboflow, dropped on instruction), or paywalled (IEEE DataPort). Zenodo returns no froth segmentation dataset at all. Froth imagery is operational plant data and plants do not publish it.",
-    "consequence": "A genuine froth accuracy claim requires Felipe's own annotated frames. Fifty to a hundred from one cell, with a known camera and a real scale, beats any public alternative because the provenance and the licence are owned."
+    "checked_on": "2026-12-20",
+    "conclusion": "Openly licensed real froth imagery now exists: the Magotteaux Cell source provides 2,250 CC BY 4.0 images, and three Roboflow projects declare CC BY 4.0 instance-segmentation data. None currently clears the scoreable held-out contract. Magotteaux lacks instance masks and physical calibration; the versioned 300-image Roboflow candidate requires a credential and lacks verified provenance, grouping, scale, and independent annotation review; the 27-image and 200-image projects expose no dataset versions. Unlicensed, unavailable, and paywalled candidates remain rejected.",
+    "consequence": "The release gate remains open for precise evidence reasons, not because public froth images are absent. A source becomes scoreable only after licensed immutable export, acquisition provenance, leakage-safe grouping, positive mm_per_px calibration, and independently accepted per-bubble annotations all pass. Owned site frames remain the most direct route."
   }
 }

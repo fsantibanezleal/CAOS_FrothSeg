@@ -107,6 +107,35 @@ export interface TemporalShowcaseManifest {
   method_availability?: TemporalMethodAvailability[];
 }
 
+export interface SequenceVideoOutput {
+  path: string;
+  media_type: 'video/mp4' | 'video/webm';
+  sha256: string;
+  bytes: number;
+}
+
+export interface SequenceVideoRecord {
+  sequence_id: string;
+  label: string;
+  frame_count: number;
+  fps: number;
+  duration_seconds: number;
+  outputs: {
+    mp4: SequenceVideoOutput;
+    webm: SequenceVideoOutput;
+  };
+}
+
+export interface SequenceVideoManifest {
+  schema: string;
+  source_manifest: string;
+  source_manifest_sha256: string;
+  sequence_count: number;
+  frames_per_sequence: number;
+  fps: number;
+  sequences: SequenceVideoRecord[];
+}
+
 const PRIMARY_SHOWCASE_EXCLUSIONS = new Set(['empty-control']);
 
 export function primaryShowcaseCases(cases: CaseIndexEntry[]): CaseIndexEntry[] {

@@ -1,0 +1,12 @@
+# ParetoRouter adversarial validation
+
+| Requirement | Adversarial check | Gate |
+|---|---|---|
+| PR-001 | Attempt to inject truth, labels, identity, conditions, seeds, or generator metadata into inference; require the fixed two-argument API and leakage-free schema. | `research/frontier/pareto_router/test_features.py::test_adversarial_truth_identity_and_generator_metadata_cannot_enter_feature_api` |
+| PR-002 | Remove one arm, alter a prediction, cache hash, binding, validity bit, or source array; require working-cache verification to refuse mechanism execution. | `research/frontier/pareto_router/test_features.py::test_adversarial_malformed_arm_set_is_refused` |
+| PR-003 | Repeat group assignment and cross-fitting; require byte-identical assignments, complete folds, and zero group overlap. | `research/frontier/pareto_router/test_router.py::test_adversarial_cross_fit_is_seed_deterministic_and_group_disjoint` |
+| PR-004 | Make one member disagree or supply invalid/non-finite output; require an explicit N1 fail-close decision. | `research/frontier/pareto_router/test_router.py::test_adversarial_selection_is_unanimous_and_fails_closed_to_n1` |
+| PR-005 | Inject one frozen-arm exception; require the exact shared failure row and all 320 candidate and arm rows. | `research/frontier/pareto_router/test_mechanism.py::test_adversarial_mechanism_retains_all_cases_failures_and_group_out_of_fold_evidence` |
+| PR-006 | Change the frozen router configuration or substitute a candidate row from an arm different from the retained decision; require terminal report refusal even when summaries and clauses are recomputed. | `research/frontier/pareto_router/test_mechanism.py::test_adversarial_forged_router_config_or_candidate_decision_is_refused` |
+| PR-007 | Seal a null and request protected authorization; require refusal. Seal a fully consistent pass and require authorization without creating a surface. | `research/frontier/pareto_router/test_mechanism.py::test_adversarial_result_is_authenticated_and_null_refuses_protected_evaluation`, `research/frontier/pareto_router/test_mechanism.py::test_adversarial_only_authenticated_pass_authorizes_later_protocol` |
+| PR-008 | Inspect the mechanism report and require both protected-surface and test/reserve access flags to remain false. | `research/frontier/pareto_router/test_mechanism.py::test_adversarial_mechanism_retains_all_cases_failures_and_group_out_of_fold_evidence` |

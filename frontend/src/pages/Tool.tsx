@@ -232,7 +232,7 @@ export default function Tool() {
       setFrameUrl(makePngUrl(gray, img.width, img.height));
       let r: SegResult;
       if (method !== 'sam') {
-        // 4a) validated live classical twins (C1/C3/C4), pure CPU and no model download.
+        // 4a) validated live Otsu/marker-watershed/distance-watershed twins, pure CPU.
         setStatus('running');
         setProgress(0);
         const t0 = performance.now();
@@ -244,7 +244,7 @@ export default function Tool() {
           device: 'cpu', model: `classical/${method}`,
           bsd: bsdFromLabels(labels), encoderMs: 0, totalMs: Math.round(performance.now() - t0),
         };
-        setDevice('cpu · classical, live');
+        setDevice('cpu · image processing, live');
       } else {
         // 4b) model
         if (!segRef.current) {
@@ -355,7 +355,7 @@ export default function Tool() {
             <div className="fs-panel">
               {frameUrl && showFrame && <img className="fs-frame-preview" src={frameUrl} alt={es ? 'cuadro de espuma' : 'froth frame'} />}
               <p className="fs-hint" style={{ marginTop: frameUrl && showFrame ? '0.6rem' : 0 }}>{frameUrl
-                ? (es ? 'Cuadro seleccionado. Elija uno de los cuatro métodos interactivos para segmentarlo. Los 15 métodos evaluados están disponibles en Resultados precalculados.' : 'Selected frame. Choose one of the four interactive methods to segment it. All 15 evaluated methods are available under Precomputed results.')
+                ? (es ? 'Cuadro seleccionado. Elija uno de los cuatro métodos interactivos para segmentarlo. Los 16 métodos offline, incluido N9 ConstraintDistill, están disponibles en Resultados precalculados.' : 'Selected frame. Choose one of the four interactive methods to segment it. All 16 offline methods, including N9 ConstraintDistill, are available under Precomputed results.')
                 : (es ? 'Seleccione una fuente y un método interactivo.' : 'Select a source and an interactive method.')}</p>
             </div>)}
       {busy && (
@@ -572,8 +572,8 @@ export default function Tool() {
                 </div>
 
               <div className="fs-panel fs-methods-table">
-                <div className="fs-panel-t">{es ? 'Los 15 métodos · prueba retenida de 64 casos' : 'All 15 methods · 64-case held-out test'}</div>
-                <p className="fs-hint">{es ? 'Todos los resultados fueron generados offline con el mismo protocolo.' : 'Every result was generated offline under the same protocol.'}</p>
+                <div className="fs-panel-t">{es ? 'Los 16 métodos · prueba retenida de 64 casos' : 'All 16 methods · 64-case held-out test'}</div>
+                <p className="fs-hint">{es ? 'Las 1.024 celdas método/muestra fueron generadas offline con el mismo protocolo. N9 ConstraintDistill es evidencia de investigación precalculada.' : 'All 1,024 method/sample cells were generated offline under the same protocol. N9 ConstraintDistill is precomputed research evidence.'}</p>
                 <div className="fs-scrollbox">
                   <table className="fs-table">
                     <thead><tr><th>ID</th><th>{es ? 'método' : 'method'}</th><th>{es ? 'familia' : 'family'}</th><th className="num">AP</th><th className="num">AP50</th><th className="num">PQ</th><th className="num">Boundary F</th><th className="num">ms/image</th></tr></thead>
@@ -620,7 +620,7 @@ export default function Tool() {
                     })}
                   </tbody>
                 </table>
-                <p className="fs-note">{es ? 'Los otros 11 métodos permanecen disponibles para los 12 casos precalculados y en Benchmark; no se ofrecen como ejecución sobre cargas.' : 'The other 11 methods remain available for all 12 precomputed cases and in Benchmark; they are not offered as upload execution.'}</p>
+                <p className="fs-note">{es ? 'Los otros 12 métodos permanecen disponibles en los 192 pares precalculados de los 12 casos y en Benchmark; no se ofrecen como ejecución sobre cargas.' : 'The other 12 methods remain available across the 192 precomputed pairs for all 12 cases and in Benchmark; they are not offered as upload execution.'}</p>
               </div>
             </PanelBoundary>)}
         {source === 'upload' && !result && pending(false)}
@@ -655,8 +655,8 @@ export default function Tool() {
                 })}>{es ? 'Descargar JSON de instancia' : 'Download instance JSON'}</button>
                 <pre className="fs-command">python -m fslab.pipeline infer --input &lt;image-or-frame-directory&gt; --method {source === 'sample' ? (showcaseMethod?.slug ?? 'cellpose_sam') : liveMethodRegistryId(method)} --output runs/local --px-per-mm &lt;scale&gt;</pre>
                 <p className="fs-hint">{es
-                  ? 'El archivo contiene la máscara mostrada. El comando ejecuta cualquiera de los 14 métodos sin prompt sobre una imagen propia o un directorio de cuadros; los datos no salen de su máquina.'
-                  : 'The file contains the mask shown here. The command runs any of the 14 unprompted methods over your own image, or a directory of frames; the data never leaves your machine.'}</p>
+                  ? 'El archivo contiene la máscara mostrada. El comando offline admite los 16 métodos sobre una imagen propia o un directorio de cuadros; los datos no salen de su máquina.'
+                  : 'The offline command supports all 16 methods over your own image or a directory of frames; the data never leaves your machine.'}</p>
                 <p className="fs-note">{es
                   ? 'Devuelve máscaras y descriptores de tamaño, nunca una exactitud: una imagen propia no tiene anotación contra la cual medir. Añada --associate para asignar identidades a un directorio de cuadros. No decodifica video; extraiga los cuadros primero.'
                   : 'It returns masks and size descriptors, never an accuracy: your own image has no annotation to measure against. Add --associate to assign identities across a directory of frames. It does not decode video; extract the frames first.'}</p>
@@ -765,17 +765,17 @@ export default function Tool() {
 
             {source === 'sample' && <div className="fs-rail-block">
               <span className="fs-rail-kicker">{es ? 'Método' : 'Method'}</span>
-              <label className="fs-ctl">{es ? 'los 15 evaluados' : 'all 15 evaluated'}
+              <label className="fs-ctl">{es ? 'los 16 offline' : 'all 16 offline'}
                 <select className="fs-sel" value={showcaseMethodId} onChange={(event) => setShowcaseMethodId(event.target.value)}>
-                  <optgroup label={es ? 'Clásicos' : 'Classical'}>
+                  <optgroup label={es ? 'Procesamiento de imágenes' : 'Image processing'}>
                     {methodBenchmark?.methods.filter((c) => c.id.startsWith('C')).map((c) => (
                       <option key={c.id} value={c.id}>{c.name}</option>))}
                   </optgroup>
-                  <optgroup label={es ? 'Entrenados y fundacionales' : 'Trained and foundation'}>
+                  <optgroup label={es ? 'Modelos neuronales' : 'Neural models'}>
                     {methodBenchmark?.methods.filter((c) => c.id.startsWith('L')).map((c) => (
                       <option key={c.id} value={c.id}>{c.name}</option>))}
                   </optgroup>
-                  <optgroup label={es ? 'Investigación' : 'Research'}>
+                  <optgroup label={es ? 'Métodos de investigación' : 'Research methods'}>
                     {methodBenchmark?.methods.filter((c) => c.id.startsWith('N')).map((c) => (
                       <option key={c.id} value={c.id}>{c.name}</option>))}
                   </optgroup>

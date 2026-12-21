@@ -567,16 +567,241 @@ Three independently trained seeds are combined under the declared ensemble rule.
 Adjacent-domain AP of 0.0446 exposes a large transfer failure even though a synthetic reserve remains close to its expected controlled behavior. This pairing supports domain mismatch rather than a broken checkpoint, but microscopy remains distinct from flotation froth. The result directs future work toward authorized real-source calibration, illumination and scale variation, and preregistered acceptance thresholds instead of further optimizing a synthetic headline.
 
 The common evaluation retains overlap, panoptic, boundary, count, distribution, uncertainty, timing, memory, field, and artifact evidence for every case. Checkpoints and promoted labels are generated offline and linked by digest. A web replay can compare fields and failures but cannot retrain, recalibrate, or elevate the controlled result into plant evidence. LamellaStar remains a falsifiable research implementation whose current external-validity conclusion is negative.
-A gated encoder-decoder predicts foreground, boundary, distance, centre, and offset fields before deterministic watershed decoding. The full pathway is invoked by the offline registry and emits an integer label map whose zero value denotes background. The observed margin over the strongest published reference remains below measured ensemble spread.
-\begin{equation}\hat Y_{15}=D_{15}\!\left(F_{15}(N(X);\theta_{15}),\,\tau_{15}\right),\qquad \hat Y_{15}(p)\in\mathbb{N}_0.\end{equation}
 
+The proposal sequence is evaluated as a chain of falsifiable mechanisms rather than a leaderboard label. For candidate $k$, admission depends on a vector of clauses, not a single overlap score:
+\begin{equation}
+A_k=\mathbb{1}[\Delta\mathrm{AP}_k>m]\prod_j\mathbb{1}[g_{k,j}\geq 0],
+\end{equation}
+where $m$ is fixed before evaluation and $g_{k,j}$ contains boundary, size-distribution, topology, condition, and uncertainty preservation margins. A failed clause leaves $A_k=0$ even when another metric improves. This prevents a favorable topology count from concealing degraded instance overlap or boundary placement.
 
-Three independently trained seeds are combined only under a preregistered ensemble rule.
+Independent-group uncertainty is computed after averaging appearance variants inside each latent geometry group. For condition $c$ and resampled group indices $I_c^{(b)}$, the paired bootstrap statistic is
+\begin{equation}
+\Delta^{(b)}=\frac{1}{|C|}\sum_{c\in C}\frac{1}{|I_c^{(b)}|}\sum_{i\in I_c^{(b)}}\left(\overline{\mathrm{AP}}^{\mathrm{candidate}}_{c,i}-\overline{\mathrm{AP}}^{\mathrm{reference}}_{c,i}\right).
+\end{equation}
+The grouping is essential because two rendered appearances of one geometry are not independent experimental units. Together, the clause vector and grouped statistic distinguish a complete negative implementation from an absent experiment.
 
-The multiple heads express complementary seam and basin information for touching caps.
-\begin{equation}Q_{15}=\frac{1}{10}\sum_{t\in\{0.50,0.55,\ldots,0.95\}}\frac{\mathrm{TP}_t}{\mathrm{TP}_t+\mathrm{FP}_t+\mathrm{FN}_t}.\end{equation}
+\subsection{RadialLamella negative development study}
+\label{sec:method-radial-lamella}
+RadialLamella was implemented as a three-seed GPU study with a fixed 120-epoch trajectory, radial-distance targets, frozen calibration, checkpoint hashes, and interruption-safe external evidence. Its development mean AP was 0.07490625 against the reproduced LamellaStar value of 0.524. The candidate therefore failed before any test or reserve read. The retained result is an implemented negative experiment: selected topology counts improved, but overlap and condition stability did not satisfy the registered admission rule.
 
+The radial representation was intended to make instance ownership explicit around local centres, but the measured result shows that a geometrically interpretable target is not sufficient when centre evidence is unstable under glare, defocus, scale mixtures, and dense contacts. The run retained all fixed seeds, epoch histories, chosen checkpoints, calibration traces, hashes, and failure clauses. It did not replace a failed seed, widen a threshold search, or spend another protected split. Consequently, its low AP is scientifically informative: it localizes the failure to the proposed representation and decoding trajectory on the observed development surface rather than to missing compute, an incomplete implementation, or selective case removal.
 
+Each training instance is represented by distances from its declared centre to the first boundary crossing on 32 fixed angular rays. For centre $c_i$, direction $u_k$, and instance support $Y_i$, the supervised radius is
+\begin{equation}
+r_i(k)=\inf\{r>0:c_i+r u_k\notin Y_i\},\qquad k\in\{0,\ldots,31\}.
+\end{equation}
+The network predicts centre confidence, radial distances, and support quality; a deterministic decoder constructs one polygon per retained centre and suppresses conflicting polygons by calibrated mask overlap. This representation gives a direct instance proposal without watershed flooding. It also imposes a star-convex approximation. A concave contact seam, displaced centre, or partially hidden cap can therefore corrupt several rays at once even when much of the foreground support is correct.
+
+The experiment tested this mechanism rather than a renamed LamellaStar configuration. Its target builder, loss, decoder, calibration surface, and checkpoints were distinct. All three seeds followed the same 120-epoch schedule and the preregistered first-seed continuation rule. Smoke execution preceded the full grid; resumed jobs restored optimizer, scheduler, random-number, and sampler state. Calibration selected only declared centre, overlap, and support thresholds on the development surface. Failed cases remained in denominators, and the evidence bundle retained terminal status for each scheduled member.
+
+The development outcome was decisively below the official comparator:
+\begin{equation}
+\Delta_{\mathrm{AP}}=0.07490625-0.52400000=-0.44909375<0.
+\end{equation}
+This difference is not presented as uncertainty around a close result. It is a failure of the proposed representation under the registered data and decoder. Some topology counters moved in the desired direction, but those local changes did not compensate for lost overlap, unstable centres, and condition-dependent polygon errors. Because admission was conjunctive, no favorable secondary statistic could override the AP clause.
+
+Stopping before test and reserve access preserved those surfaces for later candidates. No post hoc ray count, centre target, augmentation, or threshold sweep was allowed to reinterpret the completed study. A successor would require a new preregistration and identity, with explicit treatment of non-star-convex seams and centre uncertainty. RadialLamella is therefore retained as negative development evidence: it is fully implemented and reproducible, but it is neither admitted nor described as an improvement over the reference.
+
+Reproduction requires the scheduled seed list, split manifest, target configuration, selected checkpoint for every seed, calibration trace, and exact polygon rasterizer. The result cannot be reconstructed from final AP alone because centre filtering and overlap suppression determine which contours enter matching. Resource records bind reported runtime and memory to that same executable. A browser approximation cannot reuse the scientific label without output parity, including identical instance topology. The public product may describe the study in research evidence, but must keep the candidate out of accepted-method controls and attach the negative development conclusion wherever its score appears. This placement makes the finding accessible without confusing implementation availability with scientific admission. All subsequent summaries preserve this scope, comparator identity, and stopping boundary.
+
+\subsection{LamellaRefine negative mechanism study}
+\label{sec:method-lamella-refine}
+LamellaRefine conditioned a zero-residual detail head on the source image and frozen LamellaStar fields. Before CUDA, a truth-guided calibration oracle tested whether exact seam substitution could provide enough headroom to justify training. Mean AP increased from 0.53165625 to 0.60553125, fine-froth merges fell from 65.5 to 45.5, and coarse-froth splits fell from 6.5 to 5.0. Exact-pixel boundary F nevertheless changed from 0.62330625 to 0.62054375, failing the preregistered requirement of a gain of at least 0.05. The study stopped before CUDA, training, development, test, reserve, or confirmation access; its encrypted generation-3 surface remains sealed and unopened.
+
+The candidate was designed as a residual correction, not a replacement encoder. Its input combines normalized grayscale with four frozen LamellaStar fields. The detail head is initialized so every residual is zero; before learning, the executable therefore reproduces the pinned reference. A learned foreground residual, seam residual, centre residual, and distance residual would have been bounded and added before the unchanged deterministic decoder. This construction isolates the question of whether local detail can repair specific merge and split failures without discarding a validated global representation.
+
+The preregistered oracle was a mechanism test, not a candidate score. It replaced only the allowed calibration-time seam evidence with exact labels while retaining the frozen reference fields and decoder. The oracle asks an intentionally optimistic question: if perfect local seam information cannot satisfy every continuation clause, optimizing a residual estimator for that information has insufficient demonstrated headroom. It cannot be compared with deployable methods because it reads truth, and none of its masks are admitted as model outputs.
+
+The required exact-boundary improvement failed:
+\begin{equation}
+\Delta F_{\partial}^{\mathrm{exact}}=0.62054375-0.62330625=-0.00276250<0.05.
+\end{equation}
+The AP and topology improvements show that the seam intervention changed watershed behavior, but the boundary result rejects the intended mechanism under its own registered criterion. This combination is useful: the decoder can recover some instance separations when given privileged seams, yet those separations do not establish more accurate exact boundary placement. Reporting only AP would have hidden that contradiction.
+
+Admission was conjunctive across AP, exact and tolerant boundary measures, topology, condition stability, and uncertainty. Formally, continuation required
+\begin{equation}
+A_{\mathrm{oracle}}=\prod_{j\in J}\mathbb{1}[g_j\geq0]=1,
+\end{equation}
+and the exact-boundary clause made $A_{\mathrm{oracle}}=0$. The stop occurred before accelerator initialization, so no training budget was spent after the mechanism had failed. The development surface, untouched test, reserve, and encrypted fresh-confirmation archive were not used. The single-use confirmation entitlement remains unburned because neither a candidate nor a successful prerequisite chain existed.
+
+No checkpoint, promoted release document, or registry model row is created for this result. The retained artifacts are protocol evidence: frozen comparator identity, oracle configuration, per-case paired metrics, failure denominators, clause decisions, code hashes, and the explicit stop state. A future detail model would require a new hypothesis and preregistration rather than silently relaxing the boundary threshold. LamellaRefine is consequently a negative mechanism study, not an admitted segmentation engine and not evidence of performance beyond the current reference.
+
+The distinction between an oracle artifact and a model artifact is enforced throughout export. Oracle masks remain diagnostic evidence tied to calibration truth; they never enter the canonical prediction registry, a method leaderboard, or an upload option. The terminal record states that accelerator initialization and training were not reached, so absent checkpoints are an expected protocol outcome rather than an incomplete release. Reproduction consists of verifying the pinned comparator, oracle substitution, paired denominators, clause evaluation, and stop decision. Any later residual candidate must receive new code and configuration identities and cannot retrospectively convert this failed mechanism gate into authorization to read the protected confirmation archive. That separation remains mandatory in manuscripts, catalogs, exports, and user-facing evidence summaries.
+
+The negative result also fixes the interpretation of later work. A successor may respond to the observed boundary limitation, but it cannot inherit admission from this study or reuse its unopened surface. The report therefore retains both the favorable AP and topology movements and the failed exact-boundary clause. Keeping the complete vector prevents an attractive partial result from being quoted without the terminal stop that governs it.
+
+\subsection{InstanceVector negative mechanism study}
+\label{sec:method-instance-vector}
+InstanceVector tested whether instance ownership could be represented more directly than by a boundary residual. Its proposed network consumed grayscale and the four frozen LamellaStar fields, then predicted foreground, horizontal and vertical displacement to an instance centroid, signed distance to the closest boundary, and centre confidence. The motivation follows the useful distinction between semantic support and object membership: two touching bubbles may have nearly identical foreground evidence while their centroid-relative displacement fields point toward different anchors. A deterministic decoder was intended to transform those fields into markers and a watershed partition. Before allocating GPU training, however, the protocol asked whether exact versions of all five targets could satisfy the registered continuation clauses on 32 calibration-group representatives.
+
+For a foreground pixel $p$ belonging to instance $k$ with centroid $c_k$, the ideal normalized displacement was
+\begin{equation}
+\mathbf{v}^{*}(p)=\operatorname{clip}\!\left(\frac{c_k-p}{96},-1,1\right),
+\end{equation}
+and the signed-distance channel was positive inside the object, zero on its boundary, and negative outside. Exact centre confidence provided the most favorable possible marker source. The oracle therefore removed learning error and isolated representation plus decoder error. It was not a deployable prediction and never entered the method registry. This distinction matters because a privileged target can reject a mechanism cheaply, but it cannot establish model accuracy.
+
+The exact-target result failed every clause. Mean AP was 0.21946875, compared with 0.53165625 for the frozen LamellaStar reference, giving
+\begin{equation}
+\Delta \mathrm{AP}=0.21946875-0.53165625=-0.31218750.
+\end{equation}
+Exact-boundary F decreased from 0.62330625 to 0.542428125. Sauter-diameter relative error increased from 0.0272625 to 0.494175, while bubble-size-distribution Wasserstein distance increased from 0.75178125 to 3.1704375. Fine-froth mean merges rose from 65.5 to 108 and coarse-froth mean splits rose from 6.5 to 9. Because the continuation rule was conjunctive, no favorable visual example or isolated component could override these six failures.
+
+The failure reveals why exact fields do not guarantee exact instances. Centroid displacement is ambiguous for elongated, clipped, or non-convex visible supports; multiple local maxima can survive in one object, while adjacent objects can produce similar gradient structure near a narrow lamella. Watershed topology also depends on the interaction among marker suppression, boundary magnitude, foreground threshold, minimum-centre spacing, and component filtering. Even perfect continuous targets can lose object identity under a fixed discrete decoder. The oracle therefore diagnosed a representation-and-assignment mismatch rather than a training shortfall.
+
+The protocol stopped before CUDA initialization, checkpoint creation, validation inference, development evaluation, or confirmation access. Generation 4 had already been encrypted and sealed under the candidate's custody contract, but it remains sealed-unspent and unopened. This state is deliberate: the protected surface is not a generic reserve that another candidate may consume. Its ciphertext and seal identify an unused entitlement whose prerequisite failed. Reusing it after inspecting the mechanism result would violate candidate ownership and the registered order.
+
+Reproduction requires the exact target builder, decoder grid, reference release, 32 group representatives, common metric implementation, and finite failure-row contract. The compact result retains all headline measurements, execution states, and external evidence hashes. A future displacement method would need a new preregistration that changes either the ownership representation, the discrete assignment, or both; it cannot tune this stopped oracle after reading its failures. InstanceVector is consequently a complete negative mechanism study. It is documented because the failed representation narrows the search space, not because it is available as an accepted segmentation engine or browser option.
+
+The oracle supplied exact targets and evaluated the complete frozen decoder grid before any model existed, so optimization instability and insufficient network capacity cannot explain the result. Every registered combination used the same 32 group representatives. The remaining conclusion is specific but strong: centroid displacement, signed distance, centre confidence, and this marker-and-watershed assignment do not preserve the required instance population even under privileged truth. That evidence justifies the pre-GPU stop, the absence of checkpoints, and the continued closure of generation 4.
+
+No product surface may convert this diagnostic oracle into an ordinary prediction or performance row.
+
+\subsection{AffinityGraph negative development study}
+\label{sec:method-affinity-graph}
+AffinityGraph replaced global centroid geometry with local same-instance relations. The model predicted foreground plus right-neighbor and down-neighbor affinity logits. A graph edge was admitted only when both endpoints were foreground and the corresponding sigmoid affinity exceeded the calibrated threshold; connected components then defined instances. This design can express an arbitrary shape without estimating a centre, star-convex contour, or object count. Its exact-target oracle passed all six registered clauses, establishing that local adjacency plus the fixed graph decoder had sufficient representational headroom to justify training.
+
+For adjacent pixels $p$ and $q$, the ideal affinity target was
+\begin{equation}
+a^{*}_{pq}=\mathbb{1}[Y(p)=Y(q)\land Y(p)>0],
+\end{equation}
+and inference formed the undirected graph $G=(V,E)$ over admitted foreground pixels with $E=\{(p,q):\sigma(z_{pq})\geq\tau_a\}$. Three deterministic GPU members then trained for 100 epochs each under the frozen loss, epoch order, checkpoint rule, and decoder grid. Their selected checkpoints and environment were bound into one candidate identity. Ensemble calibration mean AP reached 0.576875 before the one allowed development comparison.
+
+On all 64 frozen validation cases, AffinityGraph obtained mean AP 0.57609375, versus 0.52403125 for LamellaStar and 0.508875 for Cellpose-SAM. The paired improvements were 0.0520625 and 0.06721875, with grouped-bootstrap lower 95-percent bounds 0.04265546875 and 0.058234375. Its exact-boundary F of 0.8259953125 substantially exceeded both comparators, and fine-froth mean merges fell to 50.0 from LamellaStar's 59.5. These are genuine positive results under the development protocol.
+
+They were not sufficient for admission. The local graph decoder fragmented coarse supports: mean coarse splits were 0.5, better than LamellaStar's 7.0 but worse than Cellpose-SAM's 0.0. More importantly, predicted population geometry was distorted. Relative Sauter-diameter error rose to 0.27648125 from 0.0325734375 and 0.03773125, and bubble-size-distribution distance rose to 1.538171875 from 0.83759375 and 0.648. The preservation decision can be written as
+\begin{equation}
+A=\mathbb{1}[\Delta \mathrm{AP}>0.03744]\prod_{j\in P}\mathbb{1}[g_j\geq0],
+\end{equation}
+where $P$ contains boundary, morphometry, topology, condition-floor, completeness, and paired-interval clauses. Positive AP and interval factors could not compensate for the failed morphometry, condition, and coarse-split factors, so $A=0$.
+
+This result explains why instance AP alone is an unsafe process-measurement objective. The graph can improve overlap and boundary placement while overpartitioning selected coarse bubbles and shifting the diameter distribution. A foreground-preserving label refinement may leave union IoU nearly unchanged yet change count, quantiles, and $d_{32}$ substantially. For flotation monitoring, those population quantities are often the intended signal, so their preservation is not a secondary preference. The candidate was correctly rejected even though it won the primary overlap score.
+
+Generation 5 remains encrypted, sealed-unspent, and unopened because development did not authorize confirmation. Test and reserve surfaces were not read. The three trained members, selected checkpoints, calibration record, failure rows, development report, and candidate identity remain reproducible research evidence. AffinityGraph is therefore a fully implemented negative development study, not missing work. Its useful local affinities motivate later mechanisms, but its masks are not promoted to the accepted method registry and cannot appear as a live upload engine under an admitted label.
+
+The retained ensemble is bound to all three selected checkpoints and to logit averaging before the discontinuous connected-component decoder. Substituting one member, averaging completed labels, or exporting a smaller runtime would alter the scientific identity unless parity were demonstrated. Every development row, including failures, remains in the common denominator. The positive paired interval is therefore genuine evidence of AP improvement, while the preservation failures are equally genuine and independently sufficient for rejection.
+
+This combination is operationally important. A graph can place local boundaries accurately while a few incorrect edges divide one large bubble or join several small bubbles. Those sparse topology errors have disproportionate effects on count, size quantiles, and Sauter diameter. The condition floors also show that one mean cannot guarantee robustness across glare, motion, defocus, loading, and bubble scale. Later work may reuse the frozen fields as research inputs, but it must control those population risks with a new registered mechanism and fresh evidence.
+
+The complete negative finding travels with every documentation reference to the positive AP improvement and its limits.
+
+\subsection{AffinityGuard negative feasibility study}
+\label{sec:method-affinity-guard}
+AffinityGuard asked whether the useful AffinityGraph corrections could be selected only on cases where they appeared morphometrically safe. The proposed deterministic gate compared frozen AffinityGraph and native LamellaStar outputs using predicted count ratio, predicted $d_{32}$ ratio, and foreground-support IoU. It would select the learned graph only when count did not decrease, both relative disagreements fell below calibrated thresholds, and foreground IoU exceeded its threshold; otherwise it would return the native reference exactly. No truth, condition identifier, generator seed, or protected metadata was permitted at inference.
+
+The truth-free disagreement features were defined as
+\begin{equation}
+r_n=\frac{|n_A-n_L|}{\max(n_L,1)},\quad
+r_{32}=\frac{|d_{32,A}-d_{32,L}|}{\max(d_{32,L},10^{-6})},\quad
+J=\frac{|F_A\cap F_L|}{|F_A\cup F_L|}.
+\end{equation}
+The frozen grid covered four count thresholds, four diameter thresholds, and three support thresholds. Before implementing the calibration or creating generation 6, the design was checked against an arithmetic feasibility condition implied by its own admission rule. This was necessary because the gate could only return one of two already observed masks; it could not alter either topology.
+
+On the four registered coarse-froth development cases, LamellaStar and AffinityGraph split counts were respectively $(9,1)$, $(8,1)$, $(5,0)$, and $(6,0)$. Even an oracle that selected the lower split count on every case would therefore obtain
+\begin{equation}
+\bar{s}_{\min}=\frac{\min(9,1)+\min(8,1)+\min(5,0)+\min(6,0)}{4}=0.5.
+\end{equation}
+The official Cellpose-SAM comparator had mean coarse splits 0.0. Because admission required the candidate to be no worse than either comparator, every possible two-arm selector violated the coarse-split clause. A truth-free gate could not outperform the oracle lower bound, so calibration, implementation, and protected evaluation could not change this conclusion.
+
+Stopping at feasibility is not an incomplete implementation. The proposed selection family was proven incapable of satisfying its fixed specification, and engineering it would only consume time or protected data after the decision was already determined. No generation-6 archive was created, no calibration was run, no model was trained, and no protected surface was read. The retained feasibility result records the four case pairs, the best possible mean, the required comparator mean, and the terminal decision.
+
+The study also clarifies a general limitation of whole-mask routers. A selector can combine the strengths of existing arms only when at least one arm satisfies every non-negotiable per-case or aggregate constraint. If all available arms share a structural failure, selection cannot repair it. Here LamellaStar oversplit coarse froth severely and AffinityGraph reduced but did not eliminate the error. Matching Cellpose-SAM required a mask-changing operation capable of joining fragments or choosing Cellpose-SAM itself, not a confidence heuristic over the original pair.
+
+AffinityGuard remains a negative design-feasibility study. Its truth-free features and frozen grid are fully specified, but there is intentionally no executable product method or checkpoint. Documentation presents the arithmetic stop because it prevents future work from repeating the same impossible selector under a new name. A successor must expand the available action set, preregister its preservation clauses, and use fresh evidence. It cannot reinterpret the uncreated generation 6 or weaken the zero-split comparator requirement after observing the bound.
+
+Randomization, a deeper router, or additional confidence features cannot evade the bound. Every whole-mask decision still returns one of the same two observed split counts, and a randomized expectation is a convex combination no smaller than their minimum. Abstention is not a zero-split prediction because the complete-case contract retains it as a failure row. The stop is therefore a property of the action set, not classifier accuracy, and running the proposed threshold grid could not change it.
+
+Reproduction needs only the frozen four case pairs and the Cellpose-SAM comparator mean. It does not require a private key, stochastic run, or hidden calibration. The absence of generation 6 is correct protocol evidence rather than missing infrastructure. This result directed the next study toward a mask-changing repair and an additional native arm, the minimum changes capable of making zero coarse splits attainable.
+
+Consequently, no runtime, latency claim, checkpoint, or web control exists for this rejected selector.
+
+\subsection{MorphAffinity negative calibration study}
+\label{sec:method-morph-affinity}
+MorphAffinity expanded the action set after the AffinityGuard feasibility stop. It retained native LamellaStar, native Cellpose-SAM, and raw AffinityGraph, while adding a foreground-preserving repair that merged AffinityGraph fragments mapped with sufficient containment to the same Cellpose-SAM instance. The repair could relabel existing AffinityGraph foreground pixels but could neither add nor remove support. A truth-free selector then used count disagreement, predicted $d_{32}$ disagreement, foreground IoU, and containment support to choose among repaired AffinityGraph, raw AffinityGraph, LamellaStar, and Cellpose-SAM in a fixed order.
+
+For an AffinityGraph component $u$ and Cellpose-SAM instance $v$, containment support was
+\begin{equation}
+c(u,v)=\frac{|u\cap v|}{|u|},\qquad v^{*}(u)=\arg\max_v |u\cap v|.
+\end{equation}
+Components with $c(u,v^{*})\geq\tau_c$ and the same $v^{*}$ were merged by relabeling. The invariant $\mathbb{1}[L_{\mathrm{repaired}}>0]=\mathbb{1}[L_{\mathrm{raw}}>0]$ was tested directly. The full selector grid contained 432 configurations formed from containment, count-ratio, diameter-ratio, support-IoU, and containment-support thresholds. Calibration was permitted exactly once on all 64 fixed working-calibration cases.
+
+The strongest configuration used containment 0.9, count ratio 0.2, diameter ratio 0.2, support IoU 0.8, and containment support 0.5. It reached mean AP 0.594265625, above LamellaStar at 0.53078125 and Cellpose-SAM at 0.515703125. Exact-boundary F was 0.7417203125 and coarse-froth mean splits were 0.0, satisfying the corresponding preservation clauses. The AP margin over the stronger comparator was
+\begin{equation}
+0.594265625-0.53078125=0.063484375>0.03.
+\end{equation}
+Nevertheless, relative $d_{32}$ error was 0.0736, BSD distance was 0.707609375, and fine-froth mean merges were 53.5. At least one condition also fell below the LamellaStar floor. No one configuration among all 432 satisfied every mandatory clause, so the sealed calibration outcome was a terminal null.
+
+This result is scientifically stronger than selecting the best AP row and silently ignoring preservation. It demonstrates that Cellpose-guided merging can eliminate the coarse-split defect and improve overlap, but the same selections can still bias population geometry, leave excessive fine-froth merges, or fail a condition-specific floor. The calibration rule deliberately required all of these properties at once because the candidate was intended to support both instance recognition and downstream morphometry. A high-scoring configuration that corrupts $d_{32}$ is not interchangeable with a process-measurement segmenter.
+
+Before calibration, independent generation-7 development and generation-8 confirmation surfaces were generated from operating-system cryptographic entropy and encrypted under distinct owner-held age recipients. Public manifests contain commitments and overlap proofs but no reconstructible plans. Both surfaces remain sealed-unspent and unopened because calibration did not authorize development. The 77 MB full calibration report remains in governed external training storage; the repository retains a compact immutable summary with report and seal digests. A rerun is prohibited.
+
+MorphAffinity is therefore a complete negative calibration study, not an accepted method. Its implementation, adversarial tests, bindings, encrypted custody, and one-shot result are preserved, while its masks and name stay out of the accepted method registry and live upload controls. The next candidate must be separately preregistered and must address the observed morphometry, distribution, fine-merge, and condition-floor failures. It may learn from the mechanism, but it cannot tune N7 against its terminal calibration or open either protected archive.
+
+The full report retains all 432 configurations, 64 rows per configuration, native comparator rows, selector decisions, and recomputed clauses. The compact repository summary binds that 77 MB external report and its seal by SHA-256. This proves that the null is not based only on the displayed best row: no registered configuration passed the conjunction. Cellpose-guided relabeling genuinely removed the coarse-split deficit and improved AP without changing foreground support, but remaining population and condition failures show that future selection must estimate morphometric risk rather than only agreement.
+
+Those observations motivate a distinct later router, not a rerun. The 64 calibration cases are now observed design evidence, and generations 7 and 8 remain candidate-owned. Any successor must freeze its own features, training record, decision rule, and fallback before creating fresh protected development and confirmation plans.
+
+The reported oracle allocation is also bounded correctly. It demonstrates that the available arms contained a clause-satisfying allocation on these 64 cases, but it does not supply an executable selector because it used truth-derived outcomes. Conversely, the grid null does not prove that every possible truth-free policy must fail. It proves that the preregistered repair, features, ordered policy, and 432 threshold configurations failed their joint contract. This distinction preserves the useful mechanism finding without converting an unattainable oracle or a selected high-AP row into scientific admission.
+
+\subsection{ParetoRouter negative working-mechanism study}
+\label{sec:method-pareto-router}
+ParetoRouter tested whether observable image quality and disagreement among frozen predictions could recover the useful per-case partition that a truth-guided feasibility calculation had shown to exist. Its arms were native LamellaStar, official Cellpose-SAM, and the fixed containment-0.9 MorphAffinity repair. The router never modified a mask. It predicted six outcome quantities for every arm: AP, exact-boundary F, relative $d_{32}$ error, BSD distance, merges, and splits. It then selected the arm with the greatest preregistered utility, provided all three deterministic members agreed; disagreement, malformed features, non-finite outputs, or required-arm failure closed to LamellaStar.
+
+The allowed feature vector contained image quantiles, mean, variance, dark and glare fractions, gradient statistics, Laplacian focus, and entropy. Per-arm features described failure state, count, foreground fraction, predicted diameter quantiles, $d_{32}$, diameter coefficient of variation, and image-gradient support at predicted boundaries. Pairwise features described count and $d_{32}$ disagreement, foreground IoU, and boundary IoU. Truth masks and truth-derived metrics were training targets only. Sample, group, condition, generation, geometry, appearance, and generator identifiers were structurally absent from inference.
+
+The fixed utility for arm $a$ was
+\begin{equation}
+u_a=\widehat{\mathrm{AP}}_a+0.20\widehat F_{\partial,a}
+-1.50\widehat e_{32,a}-0.25\widehat W_{\mathrm{BSD},a}
+-0.003\widehat m_a-0.03\widehat s_a.
+\end{equation}
+Each multi-task member used two width-64 SiLU layers and predicted the six metrics for all three arms. Three seeds trained for 300 full-batch AdamW epochs in each of five folds. Input and target standardization used only the training folds. Group identifiers assigned folds by SHA-256 but never entered the features, so every one of the 320 working decisions was produced by models trained without that case's group.
+
+The out-of-fold mechanism selected LamellaStar for 132 cases, Cellpose-SAM for 61, and MorphAffinity for 127. Candidate mean AP was 0.670121875, compared with 0.575215625 for LamellaStar, 0.5099625 for Cellpose-SAM, and 0.63519375 for MorphAffinity. Exact-boundary F reached 0.770953125 and BSD distance 0.42018125. The AP, boundary, BSD, and both condition-floor clauses passed. These values show that the truth-free router learned substantial case structure without reading protected evidence.
+
+Admission remained conjunctive,
+\begin{equation}
+A_{\mathrm{PR}}=\mathbb{1}[\mathrm{AP}>\mathrm{AP}_{\max}+0.03]
+\prod_{j\in\{\partial,d32,BSD,m,s,c\}}\mathbb{1}[g_j\geq0].
+\end{equation}
+Relative $d_{32}$ error was 0.0335796875 against the better comparator floor 0.0298221875. Fine-froth mean merges were 50.25 against 49.35, and coarse-froth mean splits were 0.5 against 0.2. Those three preservation factors failed, so the terminal mechanism result was negative despite the large AP improvement. The failure demonstrates that predicting a weighted utility does not guarantee satisfaction of every hard population constraint, especially when small risk-prediction errors change a discrete arm choice.
+
+The result retained all 320 cases and all fifteen fold-specific members. The working archive, manifest, and seal bind source bytes, frozen-arm identities, feature schema, fold assignment, standardization, model states, member predictions, arm decisions, scored rows, and clause recomputation. No test, reserve, or protected generation was read. No generation-9 or generation-10 surface was designed or created because the working mechanism did not authorize that next protocol. Rerunning the fixed study is prohibited.
+
+ParetoRouter is therefore a complete negative working-mechanism study, not an accepted segmentation method. Its AP improvement is real within cross-fitted working evidence, but that evidence is not independent confirmation and the mandatory morphometry and topology clauses failed. The compact result retains the arm allocation, measurements, failed clauses, execution state, and external report digests. A successor must change the routing mechanism under a new preregistration and must still pass a complete working gate before protected evaluation. The companion product may explain the result in methodology and evidence material, but no registry row, live engine, or superiority statement follows.
+
+The failure is informative at the decision boundary. On a case-by-case basis, the router often found an arm with better overlap and boundary behavior, yet aggregate population quantities were sensitive to a small number of discrete selections. A future constrained policy must therefore estimate uncertainty around each hard risk, not only its expected value, and must reject to an arm that is demonstrably safe for the relevant constraint. That is a new hypothesis requiring new preregistration; the observed working outcomes cannot be recycled as independent validation.
+
+The retained fold predictions make that diagnosis reproducible at case level without converting an observed working allocation into an independent test.
+
+\subsection{ConstraintDistill confirmed controlled study}
+\label{sec:method-constraint-distill}
+ConstraintDistill replaces weighted outcome regression with constrained discrete supervision. Its three frozen arms are native LamellaStar, official Cellpose-SAM, and the fixed MorphAffinity repair. A mixed-integer program first finds, on working cases only, an allocation that maximizes total AP while satisfying the preregistered aggregate boundary, relative $d_{32}$, BSD, merge, split, and condition-floor constraints. If $z_{ia}\in\{0,1\}$ assigns case $i$ to arm $a$, the training oracle is
+\begin{equation}
+\max_z \sum_{i,a}z_{ia}\mathrm{AP}_{ia}\quad
+\text{s.t. }\sum_a z_{ia}=1\ \forall i,\quad
+g_j(z)\geq0\ \forall j\in\{\partial,d32,BSD,m,s,c\}.
+\end{equation}
+The oracle uses truth-derived outcomes and is never available at inference. Its role is to produce discrete training labels that already encode the conjunction, rather than asking a scalar utility to approximate incompatible scientific constraints.
+
+Three deterministic width-64 classifiers distill those labels from the same truth-free image, predicted-morphology, boundary-support, and pairwise-agreement feature families used by the preceding router. The inference API structurally excludes truth, condition, sample identity, group identity, rendering seeds, generator parameters, generation labels, and protected-surface metadata. A separate binary head estimates fine-froth risk. If all members predict fine risk, the rule selects Cellpose-SAM; otherwise a segmentation arm is selected only when all three members agree. Any disagreement, non-finite value, malformed feature vector, or required-arm failure closes to LamellaStar:
+\begin{equation}
+\hat a_i=\begin{cases}
+\mathrm{CellposeSAM},&\bigwedge_r \hat q_i^{(r)}=1,\\
+a,&\bigwedge_r \arg\max_b p_{ib}^{(r)}=a,\\
+\mathrm{LamellaStar},&\text{otherwise}.
+\end{cases}
+\end{equation}
+This is a selector over immutable masks, not a fourth decoder. It changes neither arm pixels nor foreground support and preserves every arm failure in the scoring population.
+
+The complete working mechanism used 320 group-disjoint cases and passed all eight registered clauses. It selected LamellaStar for 159 cases, Cellpose-SAM for 81, and MorphAffinity for 80. Mean AP was 0.650009375, exact-boundary F was 0.7421546875, relative $d_{32}$ error was 0.0279596875, BSD distance was 0.43609375, fine-froth mean merges were 49.35, and coarse-froth mean splits were 0.3. Only after that terminal working pass were the three full-working members frozen with seeds 2027010901 through 2027010903. Their training-oracle allocation was 150, 69, and 101 cases respectively. Checkpoint hashes, feature schema, arm identities, normalization, decision rule, and training receipt were bound before any protected plan was generated.
+
+Two initially generated surfaces were retired unopened when a pre-access smoke test showed that dynamic binding initialized CUDA before CPU-derived LamellaStar fields had been constructed. Neither plan was decrypted, no access claim was emitted, and no outcome was observed. The protocol was repaired so binding remained CPU-only, the aborted archive digests were retained, and fresh development and confirmation identities were generated. This history matters because a protected result is admissible only if the executable binding is already safe; replacing unopened surfaces is not equivalent to rerunning an observed test.
+
+The fresh development surface was opened once and passed every clause: candidate AP 0.59634375, boundary F 0.70481640625, relative $d_{32}$ error 0.029204296875, BSD distance 0.43476953125, fine-froth mean merges 42.4375, and coarse-froth mean splits 0.375. Its paired AP lower bounds over LamellaStar and Cellpose-SAM were 0.0692419921875 and 0.0822890625. The separately generated confirmation surface was then opened once. Candidate AP was 0.604515625 against 0.5291171875 for LamellaStar and 0.51358984375 for Cellpose-SAM. Boundary F was 0.70617109375, relative $d_{32}$ error 0.026446484375, BSD distance 0.4048515625, fine merges 46.375, and coarse splits 0.3125. Paired lower bounds were 0.06958203125 and 0.08465615234375; every condition floor passed.
+
+These results confirm the preregistered selector on controlled synthetic evidence. They do not establish plant accuracy, process causality, physical calibration, or a universal ranking. ConstraintDistill depends on three expensive offline arms and is therefore an offline method for canonical replay, not a lightweight upload control. Promotion requires release checkpoints for all dependencies, deterministic parity, complete still and temporal artifacts, and the same provenance and failure accounting as every other registered engine. The authentic-froth gate remains separate: licensed representative images, immutable per-bubble review masks, latent grouping, scale calibration, and independent acceptance are still unavailable.
+
+The confirmation archive also retains every member vote and fallback decision, allowing reviewers to distinguish gains caused by the targeted fine-risk override from gains caused by ordinary unanimous arm selection. That separation is necessary for later error analysis and for detecting whether a new domain shifts the router toward fallback rather than silently degrading one constituent model.
 
 \begin{figure}[ht]
 \centering

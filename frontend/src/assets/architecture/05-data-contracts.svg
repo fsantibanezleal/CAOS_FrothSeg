@@ -50,7 +50,7 @@
   <text class="mu" x="474" y="146">source/upstream revisions</text>
   <text class="mu" x="474" y="166">config, seed, device, duration</text>
   <text class="mu" x="474" y="186">checkpoint size and SHA-256</text>
-  <text class="mu" x="474" y="206">calibration and 64 case cells</text>
+  <text class="mu" x="474" y="206">calibration and 64 held-out cells per method</text>
   <text class="mu" x="474" y="226">runtime and peak memory</text>
   <text class="cd mono" x="474" y="258">models/*/run.json</text>
   <text class="cd mono" x="474" y="278">method-benchmark/v2</text>
@@ -58,9 +58,9 @@
 
   <rect class="bx warn" x="678" y="76" width="204" height="250" rx="10"/>
   <text class="it" x="694" y="100">4. Release + web</text>
-  <text class="mu" x="694" y="126">all 15 offline method records</text>
-  <text class="mu" x="694" y="146">parity and visual QA reports</text>
-  <text class="mu" x="694" y="166">temporal evidence</text>
+  <text class="mu" x="694" y="126">all 16 offline method records</text>
+  <text class="mu" x="694" y="146">192 displayed / 208 complete still pairs</text>
+  <text class="mu" x="694" y="166">80 temporal pairs / 640 prediction frames</text>
   <text class="mu" x="694" y="186">real held-out thresholds</text>
   <text class="mu" x="694" y="206">version and tag synchronization</text>
   <text class="mu" x="694" y="226">typed frontend mirror</text>

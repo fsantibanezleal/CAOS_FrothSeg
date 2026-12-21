@@ -70,6 +70,7 @@ MODEL_DIRS = {
     "L5": Path("models/cellpose-sam-cpsam-v2"),
     "L6": Path("models/yolo-froth-seg-v1"),
     "N1": Path("models/lamellastar-v1"),
+    "N9": Path("models/constraint-distill-v1"),
 }
 
 Predictor = Callable[[np.ndarray], np.ndarray]
@@ -280,6 +281,15 @@ def _yolo_predictor(model_dir: Path) -> tuple[Predictor, str]:
     return predict, digest
 
 
+def _constraint_distill_predictor(model_dir: Path, device: str) -> tuple[Predictor, str]:
+    from .learning.constraint_distill import load_constraint_distill
+
+    manifest_path = model_dir / "asset-manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    predictor = load_constraint_distill(model_dir, device=device)
+    return predictor, str(manifest["asset_closure_sha256"])
+
+
 def frame_predictor(method_id: str, *, device: str = "cuda") -> tuple[Predictor, str | None]:
     """Return ``(predict, checkpoint_sha256)`` for one method's single-frame inference."""
     method = next(entry for entry in METHODS if entry.id == method_id)
@@ -289,6 +299,8 @@ def frame_predictor(method_id: str, *, device: str = "cuda") -> tuple[Predictor,
         return _unet_predictor(MODEL_DIRS[method_id], device)
     if method_id == "N1":
         return _ensemble_multitask_predictor(MODEL_DIRS[method_id], device)
+    if method_id == "N9":
+        return _constraint_distill_predictor(MODEL_DIRS[method_id], device)
     if method_id in {"L2", "L3"}:
         return _multitask_predictor(MODEL_DIRS[method_id], device)
     if method_id == "L4":

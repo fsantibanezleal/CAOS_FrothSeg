@@ -31,9 +31,9 @@ fix and upgrade when a non-vulnerable current release exists.
 
 - `data/raw/`, local calibration overlays, credentials, large checkpoints, and
   run logs are ignored.
-- No dataset fetcher ships with a credential path. The Roboflow fetcher was removed on
-  2026-07-28 with its source; any future fetcher must read its credential from the
-  environment only and must never persist it into provenance.
+- No dataset fetcher ships with a credential. The versioned Roboflow candidate requires an
+  API credential, but no credential is currently authorized for this repository. Any future
+  fetcher must read it from the environment only and must never persist it into provenance.
 - `scripts/import_real_coco.py` rejects missing licenses, missing grouping,
   absent physical calibration, leakage, and unreviewed annotations.
 - Release evidence contains source identifiers, hashes, metrics, and review

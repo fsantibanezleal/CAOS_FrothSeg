@@ -11,12 +11,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "data-pipeline"))
 
 from fslab.model_registry import METHODS, validate_registry  # noqa: E402
-from fslab.registry import list_cases  # noqa: E402
-from fslab.showcase import (  # noqa: E402
+from fslab.showcase_contract import (  # noqa: E402
+    CANONICAL_CASE_IDS,
     PRIMARY_EXCLUDED_CASE_IDS,
     TEMPORAL_CASE_IDS,
     TEMPORAL_FRAMES,
     TEMPORAL_PREDICTION_SOURCES,
+    verify_sequence_video_bundle,
     verify_temporal_prediction,
 )
 
@@ -63,7 +64,7 @@ def check_development() -> list[str]:
     else:
         showcase = json.loads(showcase_path.read_text(encoding="utf-8"))
         expected_ids = {method.id for method in METHODS}
-        expected_case_ids = {case.id for case in list_cases()}
+        expected_case_ids = set(CANONICAL_CASE_IDS)
         primary_case_ids = expected_case_ids - set(PRIMARY_EXCLUDED_CASE_IDS)
         expected_pairs = {
             (method.id, case_id)
@@ -78,7 +79,7 @@ def check_development() -> list[str]:
         if (
             showcase.get("schema") != "frothseg.showcase/v1"
             or showcase.get("complete") is not True
-            or showcase.get("method_count") != 15
+            or showcase.get("method_count") != len(METHODS)
             or showcase.get("case_count") != len(primary_case_ids)
             or showcase.get("benchmark_case_count") != len(expected_case_ids)
             or showcase.get("excluded_primary_cases")
@@ -92,7 +93,7 @@ def check_development() -> list[str]:
             or observed_pairs != expected_pairs
         ):
             errors.append(
-                "showcase does not cover all 15 methods x 12 primary cases "
+                f"showcase does not cover all {len(METHODS)} methods x 12 primary cases "
                 "while retaining 13 benchmark cases"
             )
         expected_showcase_paths: set[str] = set()
@@ -241,6 +242,12 @@ def check_development() -> list[str]:
                     )
                     errors.extend(row_errors)
                     expected_showcase_paths |= row_paths
+            video_errors, video_paths = verify_sequence_video_bundle(
+                temporal_summary.get("videos", {}),
+                derived_root=ROOT / "data/derived",
+            )
+            errors.extend(video_errors)
+            expected_showcase_paths |= video_paths
         actual_showcase_paths = {
             path.relative_to(ROOT / "data/derived").as_posix()
             for path in showcase_path.parent.rglob("*")
@@ -272,11 +279,13 @@ def check_development() -> list[str]:
             errors.append("unified benchmark reports missing methods")
         if (
             coverage.get("complete") is not True
-            or coverage.get("expected_cells") != 960
-            or coverage.get("observed_cells") != 960
+            or coverage.get("expected_cells") != len(METHODS) * 64
+            or coverage.get("observed_cells") != len(METHODS) * 64
             or coverage.get("condition_count") != 16
         ):
-            errors.append("unified benchmark lacks complete 15 x 64 held-out coverage")
+            errors.append(
+                f"unified benchmark lacks complete {len(METHODS)} x 64 held-out coverage"
+            )
         for row in benchmark.get("methods", []):
             test = row.get("test") or {}
             compute = row.get("compute") or {}
@@ -344,15 +353,18 @@ def check_development() -> list[str]:
         if (
             workbench.get("canonical_case_count") != 12
             or workbench.get("benchmark_case_count") != 13
-            or workbench.get("precomputed_method_count") != 15
-            or workbench.get("precomputed_method_case_artifacts") != 180
+            or workbench.get("precomputed_method_count") != len(METHODS)
+            or workbench.get("precomputed_method_case_artifacts")
+            != len(METHODS) * 12
             or workbench.get("view_count") != len(required_views)
             or set(workbench.get("views", [])) != required_views
             or set(workbench.get("canonical_precomputed_methods", []))
             != expected_ids
-            or workbench.get("temporal_prediction_methods") != ["L1", "L7"]
-            or workbench.get("temporal_prediction_sequences") != 6
-            or workbench.get("temporal_prediction_frames") != 48
+            or set(workbench.get("temporal_prediction_methods", [])) != expected_ids
+            or workbench.get("temporal_prediction_sequences")
+            != len(METHODS) * len(TEMPORAL_CASE_IDS)
+            or workbench.get("temporal_prediction_frames")
+            != len(METHODS) * len(TEMPORAL_CASE_IDS) * TEMPORAL_FRAMES
         ):
             errors.append("workbench contract has empty or stale enabled UI data")
 

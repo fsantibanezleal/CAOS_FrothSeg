@@ -1,5 +1,5 @@
 {
-  "artifact_count": 795,
+  "artifact_count": 840,
   "complete": true,
   "frames_per_sequence": 8,
   "generated_by": "python -m fslab.pipeline showcase",
@@ -229,11 +229,26 @@
       "mode": "framewise_segmentation_with_iou_identity_association",
       "reason": null,
       "status": "available"
+    },
+    {
+      "available_sequence_ids": [
+        "bursting",
+        "fine-froth",
+        "glare-storm",
+        "motion-fast",
+        "poly-normal"
+      ],
+      "identity_contract": "hungarian_iou_association",
+      "method_id": "N9",
+      "method_slug": "constraint_distill",
+      "mode": "framewise_segmentation_with_iou_identity_association",
+      "reason": null,
+      "status": "available"
     }
   ],
-  "prediction_frame_count": 600,
-  "prediction_method_count": 15,
-  "prediction_sequence_count": 75,
+  "prediction_frame_count": 640,
+  "prediction_method_count": 16,
+  "prediction_sequence_count": 80,
   "schema": "frothseg.temporal-showcase/v2",
   "sequence_count": 5,
   "sequences": [
@@ -1544,6 +1559,88 @@
             "device": "cuda"
           },
           "predicted_event_count": 63,
+          "protocol": "independent per-frame inference, followed by greedy IoU identity association",
+          "truth_event_count": 2
+        },
+        {
+          "events_path": "showcase/temporal/poly-normal/predictions/N9/events.json",
+          "events_sha256": "d37ff39ed9938f5947c3ca5c2a5b284c0713c6320558998b4d5acdd4956ae2fb",
+          "evidence_path": "temporal/constraint_distill.json",
+          "evidence_sha256": "9ecaf33dc0c15390eab6afad0bc684d3580ada55dee7f1d0d5387df6cad34ae7",
+          "frames": [
+            {
+              "frame_index": 0,
+              "prediction_path": "showcase/temporal/poly-normal/000/predictions/N9/labels.rle",
+              "prediction_sha256": "53cbb7c40c6a6852acaff7e0170e17b8109a1e428a5353109f49dcd70163b01b"
+            },
+            {
+              "frame_index": 1,
+              "prediction_path": "showcase/temporal/poly-normal/001/predictions/N9/labels.rle",
+              "prediction_sha256": "f794880e780f6e9d490c556cb3d29aa1e9dfa42750929e6870b589fb92c03c07"
+            },
+            {
+              "frame_index": 2,
+              "prediction_path": "showcase/temporal/poly-normal/002/predictions/N9/labels.rle",
+              "prediction_sha256": "2f3928d4d62e83408293848d93382943c957abb51b08254f7af2e8ed308b5c06"
+            },
+            {
+              "frame_index": 3,
+              "prediction_path": "showcase/temporal/poly-normal/003/predictions/N9/labels.rle",
+              "prediction_sha256": "de7f6c0f64d066ff084875975047b45458a63e1fe1224207f88e0274ceda8f26"
+            },
+            {
+              "frame_index": 4,
+              "prediction_path": "showcase/temporal/poly-normal/004/predictions/N9/labels.rle",
+              "prediction_sha256": "c8328c29d001d4d81fb7eb09874c3f05c5f7b0618348dea561c3ab72306d941e"
+            },
+            {
+              "frame_index": 5,
+              "prediction_path": "showcase/temporal/poly-normal/005/predictions/N9/labels.rle",
+              "prediction_sha256": "2b891b8abfb7503e55f806eadde4a2aa049f4a14e87bfb4d8325093e4ecf90cb"
+            },
+            {
+              "frame_index": 6,
+              "prediction_path": "showcase/temporal/poly-normal/006/predictions/N9/labels.rle",
+              "prediction_sha256": "942d9176a797846eaa8ec3acf9d7811f64ce336ca1925083ddab917e1445d2d9"
+            },
+            {
+              "frame_index": 7,
+              "prediction_path": "showcase/temporal/poly-normal/007/predictions/N9/labels.rle",
+              "prediction_sha256": "c6c89617d19676b3f7c19dbf5d50e53a33bd486c95de1be9b1bcf0332d2ccbce"
+            }
+          ],
+          "method_id": "N9",
+          "method_slug": "constraint_distill",
+          "metrics": {
+            "association_accuracy": 0.9768080779712495,
+            "detection_accuracy": 0.9621689785624212,
+            "event_f1": 0.08888888888888889,
+            "event_false_negatives": 0,
+            "event_false_positives": 41,
+            "event_precision": 0.046511627906976744,
+            "event_recall": 1.0,
+            "event_true_positives": 2,
+            "false_negative_instances": 49,
+            "false_positive_instances": 11,
+            "flow_epe_px": 0.24718450901651853,
+            "frames": 8,
+            "hota": 0.969460896907719,
+            "id_precision": 0.9798308392973325,
+            "id_recall": 0.9561904761904761,
+            "id_switch_rate": 0.001310615989515072,
+            "id_switches": 2,
+            "idf1": 0.967866323907455,
+            "matched_gt_instances": 1526,
+            "mean_frame_coverage": 0.9688892054283642,
+            "track_fragmentations": 10
+          },
+          "mode": "framewise_segmentation_with_iou_identity_association",
+          "model_provenance": {
+            "association_threshold": 0.25,
+            "checkpoint_sha256": "8e0b6534a051f0b37caa1e9738a4fb5a934fa954bfb17b5184b27be8aa7352ff",
+            "device": "cuda"
+          },
+          "predicted_event_count": 43,
           "protocol": "independent per-frame inference, followed by greedy IoU identity association",
           "truth_event_count": 2
         }
@@ -2858,6 +2955,88 @@
           "predicted_event_count": 244,
           "protocol": "independent per-frame inference, followed by greedy IoU identity association",
           "truth_event_count": 1
+        },
+        {
+          "events_path": "showcase/temporal/fine-froth/predictions/N9/events.json",
+          "events_sha256": "3181ea90198c58e8a87b4202a3bec8a0d7ea8eb6106e4dc62c75ee85db122ad9",
+          "evidence_path": "temporal/constraint_distill.json",
+          "evidence_sha256": "9ecaf33dc0c15390eab6afad0bc684d3580ada55dee7f1d0d5387df6cad34ae7",
+          "frames": [
+            {
+              "frame_index": 0,
+              "prediction_path": "showcase/temporal/fine-froth/000/predictions/N9/labels.rle",
+              "prediction_sha256": "e89dfd0efe82f43056a3b752aab9edce62a8604432420466dd25435ff50b8648"
+            },
+            {
+              "frame_index": 1,
+              "prediction_path": "showcase/temporal/fine-froth/001/predictions/N9/labels.rle",
+              "prediction_sha256": "1432200b1bc0e4c10a5127652a4e1972eb1c8adb3be586b2f87b6a6bad9e68b7"
+            },
+            {
+              "frame_index": 2,
+              "prediction_path": "showcase/temporal/fine-froth/002/predictions/N9/labels.rle",
+              "prediction_sha256": "1304dd20c01c019afd77c6497f6f5453f510aadedb05048dc68e45bf3d36d0cf"
+            },
+            {
+              "frame_index": 3,
+              "prediction_path": "showcase/temporal/fine-froth/003/predictions/N9/labels.rle",
+              "prediction_sha256": "54531a51665ea638f6740be4ea6cfb56ee20d8df40ade0d619138a221a16de2d"
+            },
+            {
+              "frame_index": 4,
+              "prediction_path": "showcase/temporal/fine-froth/004/predictions/N9/labels.rle",
+              "prediction_sha256": "50fef8e15ae57ccc4551b840dbc5e6da2f12cb7ce2d335e6e760512dfd42fba2"
+            },
+            {
+              "frame_index": 5,
+              "prediction_path": "showcase/temporal/fine-froth/005/predictions/N9/labels.rle",
+              "prediction_sha256": "195cc68b0b4c026808cda617a1227d18a6763a3d6d7f9564fd8d2782639af699"
+            },
+            {
+              "frame_index": 6,
+              "prediction_path": "showcase/temporal/fine-froth/006/predictions/N9/labels.rle",
+              "prediction_sha256": "be8c383e6c21e31156ee358988d32386fa946fbe9addabb5bc4198d759e8ec40"
+            },
+            {
+              "frame_index": 7,
+              "prediction_path": "showcase/temporal/fine-froth/007/predictions/N9/labels.rle",
+              "prediction_sha256": "aedc88657d2bc2d03c884f47d32609d7fd1af08f53f473eeb429960492b81187"
+            }
+          ],
+          "method_id": "N9",
+          "method_slug": "constraint_distill",
+          "metrics": {
+            "association_accuracy": 0.9470346596161751,
+            "detection_accuracy": 0.9375922411975542,
+            "event_f1": 0.009302325581395349,
+            "event_false_negatives": 0,
+            "event_false_positives": 213,
+            "event_precision": 0.004672897196261682,
+            "event_recall": 1.0,
+            "event_true_positives": 1,
+            "false_negative_instances": 296,
+            "false_positive_instances": 0,
+            "flow_epe_px": 0.2661898617114792,
+            "frames": 8,
+            "hota": 0.9423016231553952,
+            "id_precision": 0.9685181020912975,
+            "id_recall": 0.9080750579801813,
+            "id_switch_rate": 0.00404767258826175,
+            "id_switches": 18,
+            "idf1": 0.9373231773667029,
+            "matched_gt_instances": 4447,
+            "mean_frame_coverage": 0.9375940020965315,
+            "track_fragmentations": 63
+          },
+          "mode": "framewise_segmentation_with_iou_identity_association",
+          "model_provenance": {
+            "association_threshold": 0.25,
+            "checkpoint_sha256": "8e0b6534a051f0b37caa1e9738a4fb5a934fa954bfb17b5184b27be8aa7352ff",
+            "device": "cuda"
+          },
+          "predicted_event_count": 214,
+          "protocol": "independent per-frame inference, followed by greedy IoU identity association",
+          "truth_event_count": 1
         }
       ]
     },
@@ -4170,6 +4349,88 @@
           "predicted_event_count": 190,
           "protocol": "independent per-frame inference, followed by greedy IoU identity association",
           "truth_event_count": 0
+        },
+        {
+          "events_path": "showcase/temporal/glare-storm/predictions/N9/events.json",
+          "events_sha256": "e11f40aa380bde3a90f69d4c6fa151c75fa323966bab9e305648672f81f0d01e",
+          "evidence_path": "temporal/constraint_distill.json",
+          "evidence_sha256": "9ecaf33dc0c15390eab6afad0bc684d3580ada55dee7f1d0d5387df6cad34ae7",
+          "frames": [
+            {
+              "frame_index": 0,
+              "prediction_path": "showcase/temporal/glare-storm/000/predictions/N9/labels.rle",
+              "prediction_sha256": "876e707662ebbb63fdfc6974c4fe8bc0489813161fed456a3a75d223637a091c"
+            },
+            {
+              "frame_index": 1,
+              "prediction_path": "showcase/temporal/glare-storm/001/predictions/N9/labels.rle",
+              "prediction_sha256": "5428c0cbce67c78a1b00f6b7a3d5d7ccdb1881456d68186a10a3d9c58b90676d"
+            },
+            {
+              "frame_index": 2,
+              "prediction_path": "showcase/temporal/glare-storm/002/predictions/N9/labels.rle",
+              "prediction_sha256": "8c6101a37818168266b59184b80fd19a3cd945df5dd44aeb00013d62a1f1ca2c"
+            },
+            {
+              "frame_index": 3,
+              "prediction_path": "showcase/temporal/glare-storm/003/predictions/N9/labels.rle",
+              "prediction_sha256": "f607e9af66ebfb676efc9ad9feb93a66c5473f7f15c35a742bff871b7e3e2372"
+            },
+            {
+              "frame_index": 4,
+              "prediction_path": "showcase/temporal/glare-storm/004/predictions/N9/labels.rle",
+              "prediction_sha256": "3d3762396443caaa4f2de4cc3aee628eca2e10fb0f6a639d102e0c35ce703633"
+            },
+            {
+              "frame_index": 5,
+              "prediction_path": "showcase/temporal/glare-storm/005/predictions/N9/labels.rle",
+              "prediction_sha256": "35eca3e82700c5c9a6de765fb9d72ddaee9e655097318c98a323256de0c7e7b9"
+            },
+            {
+              "frame_index": 6,
+              "prediction_path": "showcase/temporal/glare-storm/006/predictions/N9/labels.rle",
+              "prediction_sha256": "d0998d38868d17c617c2cb8d55ec3aca4ef97412330721a386d316a51b26cd0a"
+            },
+            {
+              "frame_index": 7,
+              "prediction_path": "showcase/temporal/glare-storm/007/predictions/N9/labels.rle",
+              "prediction_sha256": "fd7645ef618920f432ec0fb3073f52d3973c5ed47754b50cef317aec84ecdff4"
+            }
+          ],
+          "method_id": "N9",
+          "method_slug": "constraint_distill",
+          "metrics": {
+            "association_accuracy": 0.9261943102522812,
+            "detection_accuracy": 0.8867809057527539,
+            "event_f1": 0.0,
+            "event_false_negatives": 0,
+            "event_false_positives": 178,
+            "event_precision": 0.0,
+            "event_recall": 0.0,
+            "event_true_positives": 0,
+            "false_negative_instances": 127,
+            "false_positive_instances": 58,
+            "flow_epe_px": 0.9284614848084431,
+            "frames": 8,
+            "hota": 0.9062733745115571,
+            "id_precision": 0.9183808891838089,
+            "id_recall": 0.8781725888324873,
+            "id_switch_rate": 0.006901311249137336,
+            "id_switches": 10,
+            "idf1": 0.8978267920856309,
+            "matched_gt_instances": 1449,
+            "mean_frame_coverage": 0.9194162436548223,
+            "track_fragmentations": 27
+          },
+          "mode": "framewise_segmentation_with_iou_identity_association",
+          "model_provenance": {
+            "association_threshold": 0.25,
+            "checkpoint_sha256": "8e0b6534a051f0b37caa1e9738a4fb5a934fa954bfb17b5184b27be8aa7352ff",
+            "device": "cuda"
+          },
+          "predicted_event_count": 178,
+          "protocol": "independent per-frame inference, followed by greedy IoU identity association",
+          "truth_event_count": 0
         }
       ]
     },
@@ -5477,6 +5738,88 @@
           "model_provenance": {
             "association_threshold": 0.25,
             "checkpoint_sha256": "4fcbc593ec0bcbf69718c3ae480d90d4b0319c0c9698cb97aee434118b5525a8",
+            "device": "cuda"
+          },
+          "predicted_event_count": 136,
+          "protocol": "independent per-frame inference, followed by greedy IoU identity association",
+          "truth_event_count": 0
+        },
+        {
+          "events_path": "showcase/temporal/motion-fast/predictions/N9/events.json",
+          "events_sha256": "fb4536dc47547d563190ea96e23ea5ed575e2e13723e4c541903c71f0070dd69",
+          "evidence_path": "temporal/constraint_distill.json",
+          "evidence_sha256": "9ecaf33dc0c15390eab6afad0bc684d3580ada55dee7f1d0d5387df6cad34ae7",
+          "frames": [
+            {
+              "frame_index": 0,
+              "prediction_path": "showcase/temporal/motion-fast/000/predictions/N9/labels.rle",
+              "prediction_sha256": "f2e8a19a63674855fde9f84257f94d4536c8d7bbb07f5119ecac09f123001f00"
+            },
+            {
+              "frame_index": 1,
+              "prediction_path": "showcase/temporal/motion-fast/001/predictions/N9/labels.rle",
+              "prediction_sha256": "dcafb780baeb211290884582e2ef73ea61288592c7163b704dfe058198f8a358"
+            },
+            {
+              "frame_index": 2,
+              "prediction_path": "showcase/temporal/motion-fast/002/predictions/N9/labels.rle",
+              "prediction_sha256": "bbce713ff9b8a47afa7d8de7b506285c21301c6d7f40f0206f08e5fcc9a72ce4"
+            },
+            {
+              "frame_index": 3,
+              "prediction_path": "showcase/temporal/motion-fast/003/predictions/N9/labels.rle",
+              "prediction_sha256": "bec17a321c6bff65ef298b917e7dc1b9b551bf6d9a44483e0c036855c45aaa99"
+            },
+            {
+              "frame_index": 4,
+              "prediction_path": "showcase/temporal/motion-fast/004/predictions/N9/labels.rle",
+              "prediction_sha256": "f05fc825d798db4cc66d8930960cf8305baf151bc2957db5efc6d2e249e60ac0"
+            },
+            {
+              "frame_index": 5,
+              "prediction_path": "showcase/temporal/motion-fast/005/predictions/N9/labels.rle",
+              "prediction_sha256": "58eb2d732f77ca340f741d8761edae901ea3b53a5f4e8c175e8f5777e66544d5"
+            },
+            {
+              "frame_index": 6,
+              "prediction_path": "showcase/temporal/motion-fast/006/predictions/N9/labels.rle",
+              "prediction_sha256": "e957c0f3e5f52b39306c4f720de60cb7cbbcf69b26c4b2e531844c708a290642"
+            },
+            {
+              "frame_index": 7,
+              "prediction_path": "showcase/temporal/motion-fast/007/predictions/N9/labels.rle",
+              "prediction_sha256": "316aaa74fced3fa6b82f900fe68ba5ac1ac558f5c426eb09d8ec8632f35b2e5a"
+            }
+          ],
+          "method_id": "N9",
+          "method_slug": "constraint_distill",
+          "metrics": {
+            "association_accuracy": 0.9295849619790754,
+            "detection_accuracy": 0.8530312308634416,
+            "event_f1": 0.0,
+            "event_false_negatives": 0,
+            "event_false_positives": 136,
+            "event_precision": 0.0,
+            "event_recall": 0.0,
+            "event_true_positives": 0,
+            "false_negative_instances": 183,
+            "false_positive_instances": 57,
+            "flow_epe_px": 0.9066868500751184,
+            "frames": 8,
+            "hota": 0.8904858248782831,
+            "id_precision": 0.9206896551724137,
+            "id_recall": 0.8470812182741116,
+            "id_switch_rate": 0.007896625987078248,
+            "id_switches": 11,
+            "idf1": 0.8823529411764706,
+            "matched_gt_instances": 1393,
+            "mean_frame_coverage": 0.8838832487309645,
+            "track_fragmentations": 25
+          },
+          "mode": "framewise_segmentation_with_iou_identity_association",
+          "model_provenance": {
+            "association_threshold": 0.25,
+            "checkpoint_sha256": "8e0b6534a051f0b37caa1e9738a4fb5a934fa954bfb17b5184b27be8aa7352ff",
             "device": "cuda"
           },
           "predicted_event_count": 136,
@@ -6792,6 +7135,88 @@
             "device": "cuda"
           },
           "predicted_event_count": 99,
+          "protocol": "independent per-frame inference, followed by greedy IoU identity association",
+          "truth_event_count": 2
+        },
+        {
+          "events_path": "showcase/temporal/bursting/predictions/N9/events.json",
+          "events_sha256": "0240c1f9e7839f6fb1f6b2ba31adedde82bc597e7db2a7d3967154e31a69026c",
+          "evidence_path": "temporal/constraint_distill.json",
+          "evidence_sha256": "9ecaf33dc0c15390eab6afad0bc684d3580ada55dee7f1d0d5387df6cad34ae7",
+          "frames": [
+            {
+              "frame_index": 0,
+              "prediction_path": "showcase/temporal/bursting/000/predictions/N9/labels.rle",
+              "prediction_sha256": "85ed76358c5668fb98558ede41e27537c6ca045e6b616ba60d62edd7f13e3f44"
+            },
+            {
+              "frame_index": 1,
+              "prediction_path": "showcase/temporal/bursting/001/predictions/N9/labels.rle",
+              "prediction_sha256": "c200d93cc82ce8ef097a3510b67e297b68781789fbb37c4a945b255b08d5040a"
+            },
+            {
+              "frame_index": 2,
+              "prediction_path": "showcase/temporal/bursting/002/predictions/N9/labels.rle",
+              "prediction_sha256": "82933eb44e544e11f8b2f317617acd638ebf764226794b74a645787bfe5baf67"
+            },
+            {
+              "frame_index": 3,
+              "prediction_path": "showcase/temporal/bursting/003/predictions/N9/labels.rle",
+              "prediction_sha256": "45cd5a7bdebb0a6f1a2cd25ab225064a55bbf3807fafcc6d28e25896452d8725"
+            },
+            {
+              "frame_index": 4,
+              "prediction_path": "showcase/temporal/bursting/004/predictions/N9/labels.rle",
+              "prediction_sha256": "d449174c87f5a22ae95d36892cb1950f0df6dd7105ee10119b26a0abf7dbf221"
+            },
+            {
+              "frame_index": 5,
+              "prediction_path": "showcase/temporal/bursting/005/predictions/N9/labels.rle",
+              "prediction_sha256": "ce350f2352608ad09030580c7d071f25e10f871586e2e09af5b4c749a2d13d7c"
+            },
+            {
+              "frame_index": 6,
+              "prediction_path": "showcase/temporal/bursting/006/predictions/N9/labels.rle",
+              "prediction_sha256": "0b777ff2e70b727ba4b80cab78f3050975f9833552a3981be3375bdb2aea0bd9"
+            },
+            {
+              "frame_index": 7,
+              "prediction_path": "showcase/temporal/bursting/007/predictions/N9/labels.rle",
+              "prediction_sha256": "c3a5c59ace5df0819fb553904e1225d75eae6af9ffe46f40699d3b734d1e6c00"
+            }
+          ],
+          "method_id": "N9",
+          "method_slug": "constraint_distill",
+          "metrics": {
+            "association_accuracy": 0.9645967147286408,
+            "detection_accuracy": 0.9154589371980676,
+            "event_f1": 0.043010752688172046,
+            "event_false_negatives": 0,
+            "event_false_positives": 89,
+            "event_precision": 0.02197802197802198,
+            "event_recall": 1.0,
+            "event_true_positives": 2,
+            "false_negative_instances": 42,
+            "false_positive_instances": 63,
+            "flow_epe_px": 0.6913456745697278,
+            "frames": 8,
+            "hota": 0.9397067006732628,
+            "id_precision": 0.9275,
+            "id_recall": 0.9440203562340967,
+            "id_switch_rate": 0.007036059806508356,
+            "id_switches": 8,
+            "idf1": 0.935687263556116,
+            "matched_gt_instances": 1137,
+            "mean_frame_coverage": 0.9643833884905313,
+            "track_fragmentations": 4
+          },
+          "mode": "framewise_segmentation_with_iou_identity_association",
+          "model_provenance": {
+            "association_threshold": 0.25,
+            "checkpoint_sha256": "8e0b6534a051f0b37caa1e9738a4fb5a934fa954bfb17b5184b27be8aa7352ff",
+            "device": "cuda"
+          },
+          "predicted_event_count": 91,
           "protocol": "independent per-frame inference, followed by greedy IoU identity association",
           "truth_event_count": 2
         }

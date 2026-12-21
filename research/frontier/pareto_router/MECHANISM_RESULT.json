@@ -1,0 +1,59 @@
+{
+  "schema": "frothseg.pareto-router-mechanism-summary/v1",
+  "candidate": "ParetoRouter",
+  "state": "negative-working-mechanism",
+  "surface": "all 320 working cases with deterministic group-out-of-fold routing",
+  "mechanism_passed": false,
+  "arm_allocation": {
+    "n1": 132,
+    "cellpose_sam": 61,
+    "morph_affinity": 127
+  },
+  "mean_ap": {
+    "candidate": 0.6701218750000001,
+    "n1": 0.575215625,
+    "cellpose_sam": 0.5099625,
+    "morph_affinity": 0.63519375
+  },
+  "candidate_preservation": {
+    "mean_exact_boundary_fscore": 0.770953125,
+    "mean_d32_relative_error": 0.0335796875,
+    "mean_bsd_wasserstein": 0.4201812499999999,
+    "fine_froth_mean_merges": 50.25,
+    "coarse_froth_mean_splits": 0.5
+  },
+  "comparator_floors": {
+    "best_mean_d32_relative_error": 0.029822187499999996,
+    "best_fine_froth_mean_merges": 49.35,
+    "best_coarse_froth_mean_splits": 0.3
+  },
+  "passed_clauses": [
+    "ap_strictly_over_stronger_plus_0.03",
+    "exact_boundary_not_worse_than_both",
+    "bsd_not_worse_than_both",
+    "condition_floor_against_n1",
+    "condition_floor_against_cellpose_sam"
+  ],
+  "failed_clauses": [
+    "d32_not_worse_than_both",
+    "fine_merges_not_worse_than_both",
+    "coarse_splits_not_worse_than_both"
+  ],
+  "execution": {
+    "working_cases": 320,
+    "folds": 5,
+    "members_per_fold": 3,
+    "cuda_completed": true,
+    "protected_surface_created": false,
+    "test_or_reserve_read": false,
+    "rerun_permitted": false
+  },
+  "working_artifacts": {
+    "archive_sha256": "643ed43c48a9e403a783e2341d42bc9def09e572816df7b34bfee8a501a2bdf5",
+    "manifest_sha256": "23f8d5022ea7304a77e559ae7fe71526954dd1607b17448c4711ea5bb01c446d",
+    "seal_sha256": "9e90da11a314349d07d2d3356bcd97daa502c5a290249d109fef7520adaac8d5"
+  },
+  "external_report_sha256": "1f7e77b2531ac6787e06b7af8bd36e2f53d31da698a807bfa4cb29cf324a6e8d",
+  "external_seal_sha256": "e95c04d050d8614456480c54288c3c282b2f2f536524105e23e650f2857aee31",
+  "decision": "stop N8 permanently before protected-surface design or creation"
+}
