@@ -10,7 +10,9 @@ on:
 # Every step runs under `bash -eo pipefail`, so a failing command inside a pipe fails the step (T9).
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # Develop receives frequent logical-unit pushes, so only its superseded run
+  # is cancelled. A main run owns a release artifact and must finish once.
+  cancel-in-progress: ${{ github.ref == 'refs/heads/develop' }}
 
 env:
   # The release builds a browser-only application. Transformers.js includes the
@@ -38,15 +40,31 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: frontend/package-lock.json
+      - name: Determine whether this push changes the web release surface
+        id: scope
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$GITHUB_REF" = "refs/heads/main" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ] || \
+             [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            echo "web=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          changed="$(git diff --name-only "$BEFORE" HEAD)"
+          if grep -qE '^(frontend/|content/|data/derived/|docs/contracts/|product\.json$|VERSION$|\.github/workflows/)' <<< "$changed"; then
+            echo "web=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "web=false" >> "$GITHUB_OUTPUT"
+            echo "no web release input changed: build and browser unit checks are not repeated"
+          fi
       - name: Install the web dependencies (the SDD guard validates the executive view against the shell's installed schema)
         run: cd frontend && npm ci
-      - name: Install the schema validator (the SDD guard and the planted-defect suite)
-        run: pip install jsonschema==4.26.0
+      - name: Install the lightweight Python guard dependencies once
+        run: pip install jsonschema==4.26.0 ruff==0.15.18 pyyaml==6.0.2
       - name: Lint
-        run: pip install ruff==0.15.18 && ruff check data-pipeline tests scripts app
+        run: ruff check data-pipeline tests scripts app
       - name: The workflows parse
         run: |
-          pip install pyyaml==6.0.2
           python -c "import sys, yaml, pathlib; [yaml.safe_load(p.read_text()) for p in pathlib.Path('.github/workflows').glob('*.yml')]; print('workflows: OK')"
       - name: CONTRACT 2, manifests and artifacts consistent
         run: python scripts/check_artifacts.py
@@ -110,19 +128,23 @@ jobs:
           fi
           echo "VITE_BASE=/" >> "$GITHUB_ENV"
       - name: Build (copy the declared artifacts, type-check, bundle, materialise the routes)
+        if: steps.scope.outputs.web == 'true'
         env:
           CAOS_TEMP_ROOT: ${{ github.workspace }}/../_caos_data/_Temp/template-unit
         run: cd frontend && npm run build
       - name: Prepare the explicit external unit-test data root
+        if: steps.scope.outputs.web == 'true'
         env:
           CAOS_TEMP_ROOT: ${{ github.workspace }}/../_caos_data/_Temp/template-unit
         run: mkdir -p "$CAOS_TEMP_ROOT"
       - name: Unit tests (contract both ways, engine parity, artifact layer)
+        if: steps.scope.outputs.web == 'true'
         env:
           CAOS_TEMP_ROOT: ${{ github.workspace }}/../_caos_data/_Temp/template-unit
           VITE_BASE: /
         run: cd frontend && npm test
       - name: Web baseline (tokens, classes, numbers, images, animation loops)
+        if: steps.scope.outputs.web == 'true'
         env:
           CAOS_TEMP_ROOT: ${{ github.workspace }}/../_caos_data/_Temp/template-unit
         run: python scripts/check_web_baseline.py
@@ -153,7 +175,7 @@ jobs:
             echo "guards=true" >> "$GITHUB_OUTPUT"; exit 0
           fi
           changed="$(git diff --name-only "$BEFORE" HEAD)"
-          if grep -qE '^(scripts/|tests/adversarial/|\.template-version$|\.github/workflows/|frontend/scripts/)' <<< "$changed"; then
+          if grep -qE '^(scripts/check_[^/]+\.py$|scripts/local/|scripts/svg_animation\.mjs$|scripts/\.(content_standards_allow|template_residue_allow)$|tests/adversarial/|tests/contracts/contract_schemas\.py$|frontend/scripts/|docs/contracts/|docs/design/|templates/manuscripts/|\.template-version$|\.github/workflows/)' <<< "$changed"; then
             echo "guards=true" >> "$GITHUB_OUTPUT"
           else
             echo "guards=false" >> "$GITHUB_OUTPUT"; echo "no guard changed: the planted-defect suite is not run"
@@ -171,12 +193,12 @@ jobs:
       - name: Install the existing guard prerequisites
         if: steps.changed.outputs.guards == 'true'
         run: cd frontend && npm ci
-      - name: Install the existing schema validator
+      - name: Install the planted-defect Python dependencies once
         if: steps.changed.outputs.guards == 'true'
-        run: pip install jsonschema==4.26.0
+        run: pip install jsonschema==4.26.0 pytest==9.1.1
       - name: Every product guard rejects a planted defect
         if: steps.changed.outputs.guards == 'true'
-        run: pip install pytest==9.1.1 && python -m pytest tests/adversarial -q
+        run: python -m pytest tests/adversarial -q
 
 
   guards:
