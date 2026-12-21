@@ -18,7 +18,7 @@ This catalog governs the two persisted artifact boundaries owned by FrothSeg. De
 | AffinityGraph BS-5 | model-release 1.0.0 plus `research/frontier/affinity_graph/PREREGISTRATION.md` | `$CAOS_TRAINING_ROOT/n5-affinity-graph` | failed morphometry, condition, and topology preservation prohibits confirmation access and a registry row | retained negative development result |
 | AffinityGuard BS-6 | derived-artifact 1.0.0 plus `research/frontier/affinity_guard/PREREGISTRATION.md` | compact feasibility evidence only | arithmetic infeasibility prohibits implementation, surface generation, and a registry row | retained negative design-feasibility result |
 | MorphAffinity BS-7 | model-release 1.0.0 and derived-artifact 1.0.0 plus `docs/design/features/morph-affinity/design.md` | `$CAOS_TRAINING_ROOT/n7-morph-affinity` | the terminal calibration null prohibits development, confirmation, and a registry row; generations 7 and 8 remain sealed-unspent | retained negative calibration result |
-| ParetoRouter BS-8 | model-release 1.0.0 and derived-artifact 1.0.0 plus `docs/design/features/pareto-router/design.md` | `$CAOS_TRAINING_ROOT/n8-pareto-router` | protected evaluation is prohibited unless the authenticated 320-case group-cross-fitted mechanism gate passes | reviewed, implementation ready, mechanism not executed |
+| ParetoRouter BS-8 | model-release 1.0.0 and derived-artifact 1.0.0 plus `docs/design/features/pareto-router/design.md` | `$CAOS_TRAINING_ROOT/n8-pareto-router` | the terminal working-mechanism null prohibits protected-surface design, protected access, and a registry row | retained negative mechanism result |
 
 ## History
 

@@ -19,3 +19,7 @@ This is not independent evidence. A pass permits design of a separately reviewed
 ## Protected boundary
 
 A later N8 evidence protocol must freeze the final router and its training receipt before creating fresh generation-9 and generation-10 surfaces. Those surfaces require independent cryptographic plans, distinct owner-held identities, authenticated one-use access, and the same comparator, morphometry, topology, condition, and paired-interval clauses used by the prior frontier programme. Even a complete synthetic confirmation would not establish plant accuracy without accepted real froth evidence.
+
+## Executed result
+
+The terminal group-cross-fitted mechanism gate retained all 320 working cases and trained fifteen out-of-fold members. ParetoRouter selected N1 for 132 cases, Cellpose-SAM for 61, and MorphAffinity for 127. It reached mean AP 0.670121875 versus N1 at 0.575215625 and Cellpose-SAM at 0.5099625, with exact-boundary F 0.770953125 and BSD distance 0.42018125. It failed three mandatory preservation clauses: d32 error was 0.0335796875 against the better comparator's 0.0298221875, fine-froth merges were 50.25 against 49.35, and coarse-froth splits were 0.5 against 0.2. The mechanism result is a terminal null. No protected surface was created, and no test or reserve data was read. Compact evidence is retained in `research/frontier/pareto_router/MECHANISM_RESULT.json`.
