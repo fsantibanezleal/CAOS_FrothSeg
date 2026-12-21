@@ -25,7 +25,7 @@
   "comparator_floors": {
     "best_mean_d32_relative_error": 0.029822187499999996,
     "best_fine_froth_mean_merges": 49.35,
-    "best_coarse_froth_mean_splits": 0.2
+    "best_coarse_froth_mean_splits": 0.3
   },
   "passed_clauses": [
     "ap_strictly_over_stronger_plus_0.03",
