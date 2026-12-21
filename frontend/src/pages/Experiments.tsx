@@ -119,13 +119,13 @@ function Design({ es, methods }: { es: boolean; methods: MethodBenchmarkDoc | nu
       <h3>{es ? 'Dos superficies experimentales, nunca promediadas' : 'Two experimental surfaces, never averaged'}</h3>
 
       {/* Sources: docs/architecture/06_model-evaluation.md (primary protocol, diagnostic surface);
-          docs/architecture/03_the-gate.md (180 precomputed method-case pairs, 15 methods x 12 scored cases);
-          data/derived/method-benchmark.json coverage (960 cells, 64 test samples, 16 conditions);
+          docs/architecture/03_the-gate.md (192 precomputed method-case pairs, 16 methods x 12 scored cases);
+          data/derived/method-benchmark.json coverage (1024 cells, 64 test samples, 16 conditions);
           data-pipeline/fslab/science/froth_gen.py CASES (13 specs, seeds 101-113, 256 px). */}
       <p className="measure">
         {es
-          ? 'La primera superficie son trece casos canónicos de 256 por 256 píxeles con semillas fijas de 101 a 113. Cada uno existe para provocar un modo de falla con nombre, así que su valor es diagnóstico: se mira una imagen y se ve por qué un método se rompió. Los quince métodos del repositorio corren sobre los trece casos, lo que da ciento noventa y cinco pares método-caso reproducidos por la web. La segunda superficie es la matriz estratificada de dieciséis familias de condición a 192 por 192 píxeles, y es la que ordena: su división retenida son sesenta y cuatro muestras que ningún ajuste ha visto, lo que da novecientas sesenta celdas comparables. Los puntajes canónicos nunca entran en el ranking retenido, y el evaluador no permite mezclarlos.'
-          : 'The first surface is thirteen canonical cases at 256 by 256 pixels with fixed seeds 101 to 113. Each exists to provoke a named failure mode, so its value is diagnostic: you look at one image and see why a method broke. The fifteen methods in the repository run over the thirteen cases, giving one hundred and ninety-five method-case pairs replayed by the web. The second surface is the stratified matrix of sixteen condition families at 192 by 192 pixels, and it is the one that ranks: its held-out split is sixty-four samples that no fitting step has seen, giving nine hundred and sixty comparable cells. Canonical scores never enter the held-out ranking, and the evaluator does not permit mixing them.'}
+          ? 'La primera superficie son trece casos canónicos de 256 por 256 píxeles con semillas fijas de 101 a 113. Cada uno existe para provocar un modo de falla con nombre, así que su valor es diagnóstico: se mira una imagen y se ve por qué un método se rompió. Los dieciséis métodos del repositorio corren sobre los trece casos, lo que da doscientos ocho pares diagnósticos; la web reproduce los ciento noventa y dos pares con espuma visible. La segunda superficie es la matriz estratificada de dieciséis familias de condición a 192 por 192 píxeles, y es la que ordena: su división retenida son sesenta y cuatro muestras que ningún ajuste ha visto, lo que da mil veinticuatro celdas comparables. Los puntajes canónicos nunca entran en el ranking retenido, y el evaluador no permite mezclarlos.'
+          : 'The first surface is thirteen canonical cases at 256 by 256 pixels with fixed seeds 101 to 113. Each exists to provoke a named failure mode, so its value is diagnostic: you look at one image and see why a method broke. The sixteen methods in the repository run over the thirteen cases, giving two hundred and eight diagnostic pairs; the web replays the one hundred and ninety-two pairs with visible froth. The second surface is the stratified matrix of sixteen condition families at 192 by 192 pixels, and it is the one that ranks: its held-out split is sixty-four samples that no fitting step has seen, giving one thousand and twenty-four comparable cells. Canonical scores never enter the held-out ranking, and the evaluator does not permit mixing them.'}
       </p>
 
       <TwoSurfacesFigure es={es} />
@@ -524,8 +524,8 @@ function Cases({ es, benchmark }: { es: boolean; benchmark: SamBenchmarkDoc | nu
       <Callout variant="honest" title={es ? 'Alcance de esta superficie' : 'Scope of this surface'}>
         <p className="measure">
           {es
-            ? 'Un AP sintético mide un método contra un objetivo conocido y controlable; no mide cómo le va sobre la cámara de espuma de una concentradora real, y ningún número de esta pestaña debe citarse como exactitud de planta. El estudio de grilla de prompts, además, es evidencia histórica: no reemplaza la comparación retenida de los quince métodos ni se ordena por encima de ella. Sobre espuma real subida por un usuario no hay verdad, así que no hay AP; ahí la aplicación reporta máscaras y distribución de tamaños sin puntaje.'
-            : 'A synthetic AP measures a method against a known, controllable target; it does not measure how it does on a real concentrator’s froth camera, and no number in this tab should be quoted as plant accuracy. The prompt-grid study is additionally historical evidence: it does not replace the held-out fifteen-method comparison and does not rank above it. On real froth uploaded by a user there is no truth, so there is no AP; there the application reports masks and a size distribution without a score.'}
+            ? 'Un AP sintético mide un método contra un objetivo conocido y controlable; no mide cómo le va sobre la cámara de espuma de una concentradora real, y ningún número de esta pestaña debe citarse como exactitud de planta. El estudio de grilla de prompts, además, es evidencia histórica: no reemplaza la comparación retenida de los dieciséis métodos ni se ordena por encima de ella. Sobre espuma real subida por un usuario no hay verdad, así que no hay AP; ahí la aplicación reporta máscaras y distribución de tamaños sin puntaje.'
+            : 'A synthetic AP measures a method against a known, controllable target; it does not measure how it does on a real concentrator’s froth camera, and no number in this tab should be quoted as plant accuracy. The prompt-grid study is additionally historical evidence: it does not replace the held-out sixteen-method comparison and does not rank above it. On real froth uploaded by a user there is no truth, so there is no AP; there the application reports masks and a size distribution without a score.'}
         </p>
       </Callout>
 
@@ -561,7 +561,7 @@ function Splits({ es, methods }: { es: boolean; methods: MethodBenchmarkDoc | nu
       </p>
 
       <Equation
-        tex={String.raw`N = 16 \times 12 \times 2 = 384, \qquad N_{\mathrm{test}} = 16 \times 2 \times 2 = 64, \qquad 15 \text{ methods} \times 64 = 960 \text{ cells}`}
+        tex={String.raw`N = 16 \times 12 \times 2 = 384, \qquad N_{\mathrm{test}} = 16 \times 2 \times 2 = 64, \qquad 16 \text{ methods} \times 64 = 1024 \text{ cells}`}
         caption={es
           ? 'Dieciséis condiciones por doce geometrías latentes por dos apariencias; la prueba usa las dos geometrías retenidas de cada condición.'
           : 'Sixteen conditions by twelve latent geometries by two appearances; the test uses the two held-out geometries of each condition.'}
@@ -726,7 +726,7 @@ function RobustnessRow({ method, conditions, es }: { method: MethodBenchmarkRow;
       {conditions.map((condition) => {
         /* A condition with no entry in data/derived/method-benchmark.json test.robustness_by_condition is a
            gap in the evidence, never an AP of 0: it is drawn as a neutral cell reading n/a. The committed
-           artifact has coverage.complete true (960 of 960 cells), so this branch is the guard, not the norm. */
+           artifact has coverage.complete true (1024 of 1024 cells), so this branch is the guard, not the norm. */
         const cell = values[condition];
         if (!cell) {
           return (
@@ -766,13 +766,13 @@ function Temporal({ es, temporal }: { es: boolean; temporal: TemporalBenchmarkDo
       <h2>{es ? 'Una máscara correcta por cuadro no es una trayectoria correcta' : 'A correct mask per frame is not a correct track'}</h2>
 
       {/* Source: docs/temporal/02_the-full-method-matrix.md (geometry sampled once per sequence, smooth
-          sub-bubble displacement, distinct appearance seed, identities exact by construction; 15 methods,
-          5 sequences, 8 frames, 75 pairs, 600 prediction frames);
+          sub-bubble displacement, distinct appearance seed, identities exact by construction; 16 methods,
+          5 sequences, 8 frames, 80 pairs, 640 prediction frames);
           data-pipeline/fslab/science/froth_gen.py generate_sequence (displacement_px 3.0, phase 2*pi*i/frames). */}
       <p className="measure">
         {es
-          ? 'Una celda de flotación no pregunta si la máscara de este cuadro es buena; pregunta si la burbuja de este cuadro es la misma burbuja del cuadro anterior mientras la superficie avanza, brilla y revienta. Para medir eso hace falta una verdad de identidad, no una segmentación por cuadro reetiquetada, y el generador la produce por construcción: la geometría se muestrea una vez por secuencia, cada cuadro aplica un desplazamiento suave menor que una burbuja y una semilla de apariencia distinta, y los identificadores de instancia se arrastran sin reemparejar. Así la referencia temporal es una referencia de identidad real. La cobertura del carril es de quince métodos por cinco secuencias por ocho cuadros, es decir setenta y cinco pares publicados y seiscientos cuadros de predicción, y la expectativa se deriva del registro de métodos en vez de una lista escrita a mano, de modo que un método no puede entrar a la escalera y saltarse este carril en silencio.'
-          : 'A flotation cell does not ask whether this frame’s mask is good; it asks whether this frame’s bubble is the same bubble as the previous frame’s while the surface advects, glares and bursts. Measuring that requires an identity truth, not a per-frame segmentation relabelled, and the generator produces one by construction: geometry is sampled once per sequence, each frame applies a smooth sub-bubble displacement and a distinct appearance seed, and instance ids are carried through without rematching. The temporal reference is therefore a real identity reference. Lane coverage is fifteen methods by five sequences by eight frames, that is seventy-five published pairs and six hundred prediction frames, and the expectation is derived from the method registry rather than a hand-written list, so a method cannot join the ladder and quietly skip this lane.'}
+          ? 'Una celda de flotación no pregunta si la máscara de este cuadro es buena; pregunta si la burbuja de este cuadro es la misma burbuja del cuadro anterior mientras la superficie avanza, brilla y revienta. Para medir eso hace falta una verdad de identidad, no una segmentación por cuadro reetiquetada, y el generador la produce por construcción: la geometría se muestrea una vez por secuencia, cada cuadro aplica un desplazamiento suave menor que una burbuja y una semilla de apariencia distinta, y los identificadores de instancia se arrastran sin reemparejar. Así la referencia temporal es una referencia de identidad real. La cobertura del carril es de dieciséis métodos por cinco secuencias por ocho cuadros, es decir ochenta pares publicados y seiscientos cuarenta cuadros de predicción, y la expectativa se deriva del registro de métodos en vez de una lista escrita a mano, de modo que un método no puede entrar a la escalera y saltarse este carril en silencio.'
+          : 'A flotation cell does not ask whether this frame’s mask is good; it asks whether this frame’s bubble is the same bubble as the previous frame’s while the surface advects, glares and bursts. Measuring that requires an identity truth, not a per-frame segmentation relabelled, and the generator produces one by construction: geometry is sampled once per sequence, each frame applies a smooth sub-bubble displacement and a distinct appearance seed, and instance ids are carried through without rematching. The temporal reference is therefore a real identity reference. Lane coverage is sixteen methods by five sequences by eight frames, that is eighty published pairs and six hundred and forty prediction frames, and the expectation is derived from the method registry rather than a hand-written list, so a method cannot join the ladder and quietly skip this lane.'}
       </p>
 
       {/* Source: docs/temporal/02_the-full-method-matrix.md, the five-sequence table. */}
@@ -795,8 +795,8 @@ function Temporal({ es, temporal }: { es: boolean; temporal: TemporalBenchmarkDo
           honest number is mean identity IoU 0.898); docs/architecture/06_model-evaluation.md. */}
       <p className="measure">
         {es
-          ? 'Hay dos modos de predicción y no se juntan nunca, porque de eso depende que los números signifiquen algo. En el modo cuadro a cuadro, catorce métodos segmentan cada cuadro de forma independiente y la identidad se asigna después por asociación codiciosa de IoU a un umbral de 0.25; su puntaje de identidad mide cuán estables son las máscaras entre cuadros, no la calidad de un rastreador que el método no tiene. En el modo de propagación nativa con prompt, un método con memoria propia recibe las máscaras exactas de una cohorte de doce instancias en el cuadro cero y propaga hacia adelante, sin que se le pida descubrir nada. La consecuencia es aritmética y conviene decirla sin adornos: ese método marca identidad perfecta en todas las secuencias porque se le entregan doce identidades y se le evalúa si todavía tiene doce. Su número honesto es el IoU medio de identidad, 0.898 sobre las cinco secuencias, que mide cuán bien las máscaras propagadas siguen cubriendo los objetos que le dieron.'
-          : 'There are two prediction modes and they are never merged, because whether the numbers mean anything depends on that. In the framewise mode, fourteen methods segment every frame independently and identity is assigned afterwards by greedy IoU association at a 0.25 threshold; their identity score measures how stable the masks are from frame to frame, not the quality of a tracker the method does not have. In the native prompted propagation mode, a method with its own memory receives the exact masks of a twelve-instance cohort on frame zero and propagates forward, and is never asked to discover anything. The consequence is arithmetic and is worth stating plainly: that method posts perfect identity on every sequence because it is handed twelve identities and evaluated on whether it still has twelve. Its honest number is the mean identity IoU, 0.898 across the five sequences, which measures how well the propagated masks still cover the objects they were given.'}
+          ? 'Hay dos modos de predicción y no se juntan nunca, porque de eso depende que los números signifiquen algo. En el modo cuadro a cuadro, quince métodos segmentan cada cuadro de forma independiente y la identidad se asigna después por asociación codiciosa de IoU a un umbral de 0.25; su puntaje de identidad mide cuán estables son las máscaras entre cuadros, no la calidad de un rastreador que el método no tiene. En el modo de propagación nativa con prompt, un método con memoria propia recibe las máscaras exactas de una cohorte de doce instancias en el cuadro cero y propaga hacia adelante, sin que se le pida descubrir nada. La consecuencia es aritmética y conviene decirla sin adornos: ese método marca identidad perfecta en todas las secuencias porque se le entregan doce identidades y se le evalúa si todavía tiene doce. Su número honesto es el IoU medio de identidad, 0.898 sobre las cinco secuencias, que mide cuán bien las máscaras propagadas siguen cubriendo los objetos que le dieron.'
+          : 'There are two prediction modes and they are never merged, because whether the numbers mean anything depends on that. In the framewise mode, fifteen methods segment every frame independently and identity is assigned afterwards by greedy IoU association at a 0.25 threshold; their identity score measures how stable the masks are from frame to frame, not the quality of a tracker the method does not have. In the native prompted propagation mode, a method with its own memory receives the exact masks of a twelve-instance cohort on frame zero and propagates forward, and is never asked to discover anything. The consequence is arithmetic and is worth stating plainly: that method posts perfect identity on every sequence because it is handed twelve identities and evaluated on whether it still has twelve. Its honest number is the mean identity IoU, 0.898 across the five sequences, which measures how well the propagated masks still cover the objects they were given.'}
         {' '}<Cite id="ravi2024sam2" paren /> <Cite id="kuhn1955hungarian" paren />
       </p>
 
@@ -1120,8 +1120,8 @@ function Transfer({ es }: { es: boolean }) {
       {/* Source: docs/benchmark/02_real-domain-transfer.md, opening section. */}
       <p className="measure">
         {es
-          ? 'Todo número del banco principal viene del generador de espuma de Laguerre del repositorio. Es un arnés controlado con verdad exacta y es la herramienta correcta para comparar métodos bajo condiciones conocidas, pero deja intacta una duda grande: el ranking completo de quince métodos podría ser un artefacto de la estadística de un solo generador. Un método afinado, aunque sea de forma indirecta, a las fronteras de lamela sintéticas podría colapsar en el momento en que ve un sensor real. Esta pestaña es la comprobación de esa duda, y es lo único que comprueba.'
-          : 'Every number in the main benchmark comes from the repository’s Laguerre foam generator. It is a controlled harness with exact ground truth and it is the right tool for comparing methods under known conditions, but it leaves one large doubt untouched: the entire fifteen-method ranking could be an artefact of one generator’s statistics. A method tuned, however indirectly, to synthetic lamella boundaries might collapse the moment it sees a real sensor. This tab is the check on that doubt, and it is the only thing it checks.'}
+          ? 'Todo número del banco principal viene del generador de espuma de Laguerre del repositorio. Es un arnés controlado con verdad exacta y es la herramienta correcta para comparar métodos bajo condiciones conocidas, pero deja intacta una duda grande: el ranking completo de dieciséis métodos podría ser un artefacto de la estadística de un solo generador. Un método afinado, aunque sea de forma indirecta, a las fronteras de lamela sintéticas podría colapsar en el momento en que ve un sensor real. Esta pestaña es la comprobación de esa duda, y es lo único que comprueba.'
+          : 'Every number in the main benchmark comes from the repository’s Laguerre foam generator. It is a controlled harness with exact ground truth and it is the right tool for comparing methods under known conditions, but it leaves one large doubt untouched: the entire sixteen-method ranking could be an artefact of one generator’s statistics. A method tuned, however indirectly, to synthetic lamella boundaries might collapse the moment it sees a real sensor. This tab is the check on that doubt, and it is the only thing it checks.'}
       </p>
 
       {/* Source: data/derived/real-adjacent-dataset-manifest.json (source_id, license CC0-1.0, 670 samples,
@@ -1194,7 +1194,7 @@ function Transfer({ es }: { es: boolean }) {
 
       {/* Sources: data-pipeline/fslab/datasets.py (source_id frothseg-synthetic-v2, license
           "Apache-2.0-generated", 384 samples, 64 test); data/README.md (committed derived artifacts per case,
-          raw never committed); docs/architecture/03_the-gate.md (180 replayed method-case pairs);
+          raw never committed); docs/architecture/03_the-gate.md (192 replayed method-case pairs);
           docs/temporal/02_the-full-method-matrix.md (5 sequences x 8 frames, RLE label rasters published);
           data/derived/real-adjacent-dataset-manifest.json (CC0-1.0, 670 samples, 64 test);
           docs/benchmark/02_real-domain-transfer.md (public froth candidates rejected on licence);
@@ -1224,7 +1224,7 @@ function Transfer({ es }: { es: boolean }) {
             <td>{es ? 'sintética' : 'synthetic'}</td>
             <td>{es ? 'generada, permisiva' : 'generated, permissive'}</td>
             <td>{es ? 'espejo: cuadro, máscaras exactas y morfometría por caso' : 'mirror: frame, exact masks and morphometry per case'}</td>
-            <td className="num">13 (180 {es ? 'pares' : 'pairs'})</td>
+            <td className="num">13 (192 {es ? 'pares' : 'pairs'})</td>
             <td>{es ? 'en vivo, superficie diagnóstica' : 'live, diagnostic surface'}</td>
           </tr>
           <tr>
@@ -1318,13 +1318,13 @@ function Provenance({ es, methods, temporal }: {
           missing cells or compute metadata; a green artifact-inventory check cannot override the gate). */}
       <p className="measure">
         {es
-          ? 'La traza de liberación cierra el círculo. El artefacto de comparación une los resultados de los quince métodos, y el reporte de liberación registra su resumen criptográfico, el de cada uno de los ocho manifiestos de corrida (los siete métodos de procesamiento de imágenes no tienen artefacto entrenado que resumir, así que su campo de corrida queda nulo en vez de rellenarse) y el de los quince reportes temporales, uno por método registrado. La puerta rechaza un registro incompleto o evidencia ausente, y rechaza además una celda ausente o metadatos de cómputo ausentes, de modo que la cobertura no es una afirmación editorial sino un campo verificado. El experimento legado del navegador se conserva como artefacto histórico separado y no reemplaza ni se ordena por encima de la comparación retenida vigente.'
-          : 'The release trace closes the loop. The comparison artifact joins the results of all fifteen methods, and the release report records its cryptographic digest, that of each of the eight run manifests (the seven image-processing methods have no trained artifact to digest, so their run field is null rather than filled in), and that of the fifteen temporal reports, one per registered method. The gate rejects an incomplete registry or missing evidence, and it additionally rejects a missing cell or missing compute metadata, so coverage is not an editorial claim but a verified field. The legacy browser experiment is retained as a separate historical artifact and neither replaces nor ranks above the current held-out comparison.'}
+          ? 'La traza de liberación cierra el círculo. El artefacto de comparación une los resultados de los dieciséis métodos, y el reporte de liberación registra su resumen criptográfico, el de cada uno de los ocho manifiestos de corrida (los siete métodos de procesamiento de imágenes no tienen artefacto entrenado que resumir, así que su campo de corrida queda nulo en vez de rellenarse) y el de los dieciséis reportes temporales, uno por método registrado. La puerta rechaza un registro incompleto o evidencia ausente, y rechaza además una celda ausente o metadatos de cómputo ausentes, de modo que la cobertura no es una afirmación editorial sino un campo verificado. El experimento legado del navegador se conserva como artefacto histórico separado y no reemplaza ni se ordena por encima de la comparación retenida vigente.'
+          : 'The release trace closes the loop. The comparison artifact joins the results of all sixteen methods, and the release report records its cryptographic digest, that of each of the eight run manifests (the seven image-processing methods have no trained artifact to digest, so their run field is null rather than filled in), and that of the sixteen temporal reports, one per registered method. The gate rejects an incomplete registry or missing evidence, and it additionally rejects a missing cell or missing compute metadata, so coverage is not an editorial claim but a verified field. The legacy browser experiment is retained as a separate historical artifact and neither replaces nor ranks above the current held-out comparison.'}
       </p>
 
       {/* Source: docs/architecture/03_the-gate.md (live only within bounded download, memory, runtime and
           dependency constraints; C1/C3/C4 TypeScript twins passed 16-condition browser and offline parity;
-          the web copies derived evidence at build and replays 180 method-case pairs without recomputing). */}
+          the web copies derived evidence at build and replays 192 method-case pairs without recomputing). */}
       <p className="measure">
         {es
           ? 'La puerta de cómputo decide qué corre en el navegador, y existe para proteger la validez científica, no para lucir una demostración. Una carga es de ejecución en vivo solo cuando el navegador puede ejecutar el mismo método dentro de límites acotados de descarga, memoria, tiempo de ejecución y dependencias; si no, corre fuera de línea y la web reproduce evidencia compacta. Tres métodos de procesamiento de imágenes tienen gemelos en el lenguaje de la web que pasaron las comprobaciones de paridad entre navegador y ejecución fuera de línea sobre las dieciséis condiciones. Los motores pesados, las comprobaciones de las bibliotecas científicas, el entrenamiento y las evaluaciones de la prueba intocada se quedan fuera de línea, y lo que la web muestra de ellos son los ciento noventa y cinco pares método-caso ya calculados y comprometidos, con sus métricas retenidas y sus hallazgos negativos, incluso cuando no hay acelerador ni acceso a un repositorio de modelos.'
@@ -1360,15 +1360,13 @@ function Provenance({ es, methods, temporal }: {
                   <td>{methods.coverage.observed_cells} / {methods.coverage.expected_cells} {es ? 'celdas' : 'cells'}; {methods.coverage.condition_count} {es ? 'condiciones' : 'conditions'}</td>
                 </tr>
                 <tr>
-                  <td>{es ? 'puerta de afirmación' : 'claim gate'}</td>
-                  <td>{es ? 'umbral predeclarado y liderazgo' : 'predeclared threshold and leadership'}</td>
+                  <td>{es ? 'alcance de evidencia' : 'evidence scope'}</td>
+                  <td>{es ? 'umbral predeclarado y liderazgo medido' : 'predeclared threshold and measured leadership'}</td>
                   <td>
                     AP {displayNumber(methods.current_bar.threshold, 2, es)}
                     {methods.current_bar.leader ? ` · ${es ? 'líder medido' : 'measured leader'} ${displayNumber(methods.current_bar.leader.mean_ap, 3, es)}` : ''}
                     {' · '}
-                    {methods.current_bar.beyond_sota_claim
-                      ? (es ? 'afirmación de superioridad: sí' : 'superiority claim: yes')
-                      : (es ? 'sin afirmación de superioridad' : 'no superiority claim')}
+                    {es ? 'banco sintético controlado; validación en planta pendiente' : 'controlled synthetic benchmark; plant validation pending'}
                   </td>
                 </tr>
               </>
@@ -1389,8 +1387,8 @@ function Provenance({ es, methods, temporal }: {
       <Callout variant="honest" title={es ? 'Un inventario verde no es una aprobación científica' : 'A green inventory is not a scientific pass'}>
         <p className="measure">
           {es
-            ? 'Completar la implementación no implica éxito de calidad. Los quince métodos están implementados y varios superan el umbral vigente, y eso no autoriza ninguna afirmación de aptitud para planta: la aceptación del producto sigue bloqueada hasta que un carril real retenido, con licencia y calibración, cumpla umbrales predeclarados. Una comprobación de inventario de artefactos en verde no puede anular esa puerta científica. La evidencia sintética permite comparación controlada; la transferencia a planta sigue exigiendo una fuente con licencia, representativa y calibrada físicamente.'
-            : 'Implementation completeness does not imply quality success. All fifteen methods are implemented and several clear the current threshold, and that authorises no claim of plant readiness: product acceptance remains blocked until a licensed, calibrated real held-out lane meets predeclared thresholds. A green artifact-inventory check cannot override that scientific gate. Synthetic evidence enables controlled comparison; plant transfer still requires a licensed, representative, physically calibrated source.'}
+            ? 'Completar la implementación no implica éxito de calidad. Los dieciséis métodos están implementados y varios superan el umbral vigente, y eso no autoriza ninguna afirmación de aptitud para planta: la aceptación del producto sigue bloqueada hasta que un carril real retenido, con licencia y calibración, cumpla umbrales predeclarados. Una comprobación de inventario de artefactos en verde no puede anular esa puerta científica. La evidencia sintética permite comparación controlada; la transferencia a planta sigue exigiendo una fuente con licencia, representativa y calibrada físicamente.'
+            : 'Implementation completeness does not imply quality success. All sixteen methods are implemented and several clear the current threshold, and that authorises no claim of plant readiness: product acceptance remains blocked until a licensed, calibrated real held-out lane meets predeclared thresholds. A green artifact-inventory check cannot override that scientific gate. Synthetic evidence enables controlled comparison; plant transfer still requires a licensed, representative, physically calibrated source.'}
         </p>
       </Callout>
 
@@ -1438,18 +1436,18 @@ function TwoSurfacesFigure({ es }: { es: boolean }) {
         <text className="dg-box-sub" x="347" y="248" textAnchor="middle">{es ? 'grupo latente = unidad' : 'latent group = unit'}</text>
 
         <path className="dg-edge" d="M438 62H526" markerEnd="url(#ex-a)" />
-        <text className="dg-edge-label" x="446" y="52">15 x 13</text>
+        <text className="dg-edge-label" x="446" y="52">16 x 12</text>
         <path className="dg-edge" d="M438 222H526" markerEnd="url(#ex-a)" />
-        <text className="dg-edge-label" x="446" y="212">15 x 64</text>
+        <text className="dg-edge-label" x="446" y="212">16 x 64</text>
 
         <rect className="dg-box" x="530" y="26" width="216" height="72" rx="9" />
         <text className="dg-box-title" x="638" y="52" textAnchor="middle">{es ? 'superficie diagnóstica' : 'diagnostic surface'}</text>
-        <text className="dg-box-sub" x="638" y="72" textAnchor="middle">180 {es ? 'pares reproducidos' : 'replayed pairs'}</text>
+        <text className="dg-box-sub" x="638" y="72" textAnchor="middle">192 {es ? 'pares reproducidos' : 'replayed pairs'}</text>
         <text className="dg-box-sub" x="638" y="88" textAnchor="middle">{es ? 'AP nulo en el control vacío' : 'null AP on the empty control'}</text>
 
         <rect className="dg-box fs-good" x="530" y="186" width="216" height="72" rx="9" />
         <text className="dg-box-title" x="638" y="212" textAnchor="middle">{es ? 'prueba intocada' : 'untouched test'}</text>
-        <text className="dg-box-sub" x="638" y="232" textAnchor="middle">960 {es ? 'celdas comparables' : 'comparable cells'}</text>
+        <text className="dg-box-sub" x="638" y="232" textAnchor="middle">1024 {es ? 'celdas comparables' : 'comparable cells'}</text>
         <text className="dg-box-sub" x="638" y="248" textAnchor="middle">{es ? 'umbral AP 0.30' : 'AP 0.30 threshold'}</text>
 
         <line className="dg-asymptote" x1="638" y1="104" x2="638" y2="180" />
@@ -1523,8 +1521,8 @@ function TemporalProtocolFigure({ es }: { es: boolean }) {
   return (
     <Figure
       caption={es
-        ? 'Dos protocolos temporales que nunca se agregan juntos: catorce métodos segmentan cada cuadro y la identidad se asigna después; uno recibe doce identidades exactas en el cuadro cero y solo propaga.'
-        : 'Two temporal protocols that are never aggregated together: fourteen methods segment each frame and identity is assigned afterwards; one receives twelve exact identities on frame zero and only propagates.'}
+        ? 'Dos protocolos temporales que nunca se agregan juntos: quince métodos segmentan cada cuadro y la identidad se asigna después; uno recibe doce identidades exactas en el cuadro cero y solo propaga.'
+        : 'Two temporal protocols that are never aggregated together: fifteen methods segment each frame and identity is assigned afterwards; one receives twelve exact identities on frame zero and only propagates.'}
     >
       <svg className="fig-svg wide" viewBox="0 0 760 286" role="img" aria-label={es ? 'Carril cuadro a cuadro frente a propagación nativa con prompt' : 'Framewise lane versus native prompted propagation'}>
         <defs>

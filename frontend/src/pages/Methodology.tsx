@@ -12,8 +12,8 @@ export default function Methodology() {
   const contractTab = (
     <div className="prose">
       <p className="measure">{es
-        ? 'Quince métodos no producen la misma cosa. Un umbral global entrega una máscara binaria etiquetada por componentes conexas. Una inundación de watershed entrega cuencas sin puntuación. Un agrupamiento de superpíxeles entrega una partición de textura. Una red densa entrega tres o cuatro campos de probabilidad por píxel. StarDist entrega un polígono estrellado por objeto candidato. Un detector entrega una caja con una máscara y una confianza. Un generador automático de máscaras entrega una lista de máscaras solapadas con su IoU predicho. Un propagador de video entrega la misma cohorte de identidades cuadro tras cuadro. Ninguna de esas salidas es comparable con otra en su forma nativa, y cualquier ranking construido sobre ellas mide el formato tanto como el método.'
-        : 'Fifteen methods do not produce the same thing. A global threshold yields a binary mask labelled by connected components. A watershed flood yields unscored basins. A superpixel grouping yields a texture partition. A dense network yields three or four per-pixel probability fields. StarDist yields one star-convex polygon per candidate object. A detector yields a box with a mask and a confidence. An automatic mask generator yields a list of overlapping masks with their predicted IoU. A video propagator yields the same cohort of identities frame after frame. None of those outputs is comparable with another in its native form, and any ranking built over them measures the format as much as it measures the method.'}</p>
+        ? 'Dieciséis métodos no producen la misma cosa. Un umbral global entrega una máscara binaria etiquetada por componentes conexas. Una inundación de watershed entrega cuencas sin puntuación. Un agrupamiento de superpíxeles entrega una partición de textura. Una red densa entrega tres o cuatro campos de probabilidad por píxel. StarDist entrega un polígono estrellado por objeto candidato. Un detector entrega una caja con una máscara y una confianza. Un generador automático de máscaras entrega una lista de máscaras solapadas con su IoU predicho. Un propagador de video entrega la misma cohorte de identidades cuadro tras cuadro. Ninguna de esas salidas es comparable con otra en su forma nativa, y cualquier ranking construido sobre ellas mide el formato tanto como el método.'
+        : 'Sixteen methods do not produce the same thing. A global threshold yields a binary mask labelled by connected components. A watershed flood yields unscored basins. A superpixel grouping yields a texture partition. A dense network yields three or four per-pixel probability fields. StarDist yields one star-convex polygon per candidate object. A detector yields a box with a mask and a confidence. An automatic mask generator yields a list of overlapping masks with their predicted IoU. A video propagator yields the same cohort of identities frame after frame. None of those outputs is comparable with another in its native form, and any ranking built over them measures the format as much as it measures the method.'}</p>
 
       <p className="measure">{es
         ? 'La respuesta de este repositorio es un contrato de salida único y estrecho. Todo método emite un mapa entero de la misma forma que el cuadro de entrada: 0 es fondo y 1 hasta N son identidades de instancia, sin solapamiento y sin huecos dentro de una instancia. El adaptador de cada método hace la conversión y nada se fuerza a pasar por un watershed que ya produce máscaras o polígonos: las máscaras del generador automático se pintan en un mapa disjunto en orden de IoU predicho ascendente, con el área como desempate, de modo que la de mayor IoU predicho se pinta al final y se queda con el píxel disputado, y los polígonos de StarDist y las máscaras del detector se rasterizan directamente. Las puntuaciones por instancia se conservan cuando existen, porque son lo único que permite calibrar una probabilidad; los métodos que no puntúan sus regiones quedan registrados con la razón, nunca con un valor inventado.'
@@ -45,13 +45,13 @@ export default function Methodology() {
       {/* render terms + highlight jitter/drop: data-pipeline/fslab/science/froth_gen.py lines 99-135 */}
 
       <Figure caption={es
-        ? 'Entrada común, salidas nativas distintas, un solo mapa entero: el adaptador de cada familia y el evaluador único que consume 960 celdas método-muestra.'
-        : 'One common input, different native outputs, a single integer map: each family adapter and the one evaluator that consumes 960 method-sample cells.'}>
+        ? 'Entrada común, salidas nativas distintas, un solo mapa entero: el adaptador de cada familia y el evaluador único que consume 1024 celdas método-muestra.'
+        : 'One common input, different native outputs, a single integer map: each family adapter and the one evaluator that consumes 1024 method-sample cells.'}>
         <svg viewBox="0 0 760 300" className="fig-svg wide" role="img" aria-labelledby="ctrTitle ctrDesc">
           <title id="ctrTitle">{es ? 'Diagrama de fan-in del contrato de instancias' : 'Instance-contract fan-in diagram'}</title>
           <desc id="ctrDesc">{es
-            ? 'Cuatro tipos de salida nativa (cuencas y componentes, campos densos por píxel, polígonos y cajas, máscaras puntuadas) convergen mediante adaptadores en un mapa entero de instancias, que un evaluador único consume para producir 960 celdas.'
-            : 'Four native output kinds (basins and components, dense per-pixel fields, polygons and boxes, scored masks) converge through adapters into one integer instance map, which a single evaluator consumes to produce 960 cells.'}</desc>
+            ? 'Cuatro tipos de salida nativa (cuencas y componentes, campos densos por píxel, polígonos y cajas, máscaras puntuadas) convergen mediante adaptadores en un mapa entero de instancias, que un evaluador único consume para producir 1024 celdas.'
+            : 'Four native output kinds (basins and components, dense per-pixel fields, polygons and boxes, scored masks) converge through adapters into one integer instance map, which a single evaluator consumes to produce 1024 cells.'}</desc>
           <defs>
             <marker id="ctrArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
               <path d="M0 0L10 5L0 10z" className="dg-arrowhead" />
@@ -85,15 +85,15 @@ export default function Methodology() {
           <text x="574" y="112" className="dg-box-title">{es ? 'un evaluador' : 'one evaluator'}</text>
           <text x="574" y="132" className="dg-box-sub">AP, PQ, SQ, RQ</text>
           <text x="574" y="149" className="dg-box-sub">{es ? 'frontera F, W1' : 'boundary F, W1'}</text>
-          <text x="574" y="166" className="dg-box-sub">{es ? '15 x 64 = 960 celdas' : '15 x 64 = 960 cells'}</text>
-          <text x="574" y="183" className="dg-box-sub">{es ? '960 observadas' : '960 observed'}</text>
+          <text x="574" y="166" className="dg-box-sub">{es ? '16 x 64 = 1024 celdas' : '16 x 64 = 1024 cells'}</text>
+          <text x="574" y="183" className="dg-box-sub">{es ? '1024 observadas' : '1024 observed'}</text>
 
           <text x="8" y="290" className="dg-note">{es
             ? 'ningún adaptador reescribe la decisión del método; solo traduce su formato de salida'
             : 'no adapter rewrites the decision of a method; it only translates its output format'}</text>
         </svg>
       </Figure>
-      {/* 960 expected and observed cells, complete: frontend/public/data/method-benchmark.json coverage block */}
+      {/* 1024 expected and observed cells, complete: frontend/public/data/method-benchmark.json coverage block */}
 
       <p className="measure">{es
         ? 'Sobre esa base, la partición es por grupo y nunca por imagen. El conjunto tiene 384 muestras y 192 grupos geométricos latentes: 192 muestras y 96 grupos en entrenamiento, 64 y 32 en validación, 64 y 32 en calibración, y 64 y 32 en la prueba retenida, con 16 condiciones cruzadas en todo el diseño. Todas las apariencias de una geometría comparten destino, así que dos vistas de la misma espuma no pueden quedar una en entrenamiento y otra en prueba. Los pesos se eligen por AP de validación; los umbrales de postproceso se eligen en calibración, sobre una sola realización de apariencia por grupo para que vistas duplicadas no dominen la selección; y la prueba se lee una vez, por evaluación. La unidad de partición generaliza a datos reales: la clave más fuerte disponible (fuente, video, sitio, campaña o grupo geométrico), no el archivo.'
@@ -169,8 +169,8 @@ export default function Methodology() {
 
       <Callout variant="honest" title={es ? 'Qué compra el contrato y qué no' : 'What the contract buys and what it does not'}>
         <p>{es
-          ? 'El contrato compra comparabilidad y reproducibilidad dentro de un banco controlado: las 960 celdas de prueba existen, ninguna se descarta en silencio, y la comparación no depende de que dos métodos usen la misma regla de decisión. No compra exactitud industrial. Todas las cifras del banco publicado provienen del generador sintético; ninguna fuente real de espuma con licencia ha sido aceptada en el carril puntuado, y el informe de liberación lleva esa ausencia como un error bloqueante, no como una nota al pie. Un inventario de artefactos en verde no puede anular esa compuerta.'
-          : 'The contract buys comparability and reproducibility inside a controlled benchmark: all 960 test cells exist, none is silently dropped, and the comparison does not depend on two methods sharing a decision rule. It does not buy industrial accuracy. Every number in the published benchmark comes from the synthetic generator; no licensed real froth source has been accepted into the scored lane, and the release report carries that absence as a blocking error rather than a footnote. A green artifact inventory cannot override that gate.'}</p>
+          ? 'El contrato compra comparabilidad y reproducibilidad dentro de un banco controlado: las 1024 celdas de prueba existen, ninguna se descarta en silencio, y la comparación no depende de que dos métodos usen la misma regla de decisión. No compra exactitud industrial. Todas las cifras del banco publicado provienen del generador sintético; ninguna fuente real de espuma con licencia ha sido aceptada en el carril puntuado, y el informe de liberación lleva esa ausencia como un error bloqueante, no como una nota al pie. Un inventario de artefactos en verde no puede anular esa compuerta.'
+          : 'The contract buys comparability and reproducibility inside a controlled benchmark: all 1024 test cells exist, none is silently dropped, and the comparison does not depend on two methods sharing a decision rule. It does not buy industrial accuracy. Every number in the published benchmark comes from the synthetic generator; no licensed real froth source has been accepted into the scored lane, and the release report carries that absence as a blocking error rather than a footnote. A green artifact inventory cannot override that gate.'}</p>
       </Callout>
 
       <Refs ids={['lin2014coco', 'weaire1999foams', 'aurenhammer1987', 'aldrich2010', 'zhang2026leakage']} label={refsLabel} />
@@ -298,8 +298,8 @@ export default function Methodology() {
 
       <Callout variant="honest" title={es ? 'La compuerta AP 0.30 y lo que no significa' : 'The AP 0.30 gate and what it does not mean'}>
         <p>{es
-          ? 'El umbral de comparación predeclarado es AP 0.30 en la prueba retenida sintética. Cinco métodos lo superan (LamellaStar 0.5186, Cellpose-SAM 0.5099, la U-Net de frontera 0.4153, el watershed de marcador profundo 0.3247 y el segmentador de contexto global 0.3190) y el detector queda justo debajo en 0.2930. Es una compuerta interna de un banco controlado, no una norma industrial: no implica preparación para planta ni superioridad fuera de este dominio. La aceptación de producto sigue bloqueada hasta que un carril real de espuma, con licencia y calibrado, cumpla umbrales predeclarados.'
-          : 'The predeclared comparison threshold is AP 0.30 on the synthetic held-out test. Five methods clear it (LamellaStar 0.5186, Cellpose-SAM 0.5099, the boundary U-Net 0.4153, the deep-marker watershed 0.3247 and the global-context segmenter 0.3190) and the detector sits just below at 0.2930. It is an internal gate of a controlled benchmark, not an industrial standard: it implies neither plant readiness nor superiority outside this domain. Product acceptance stays blocked until a licensed, calibrated real froth lane meets predeclared thresholds.'}</p>
+          ? 'El umbral de comparación predeclarado es AP 0.30 en la prueba retenida sintética. Seis métodos lo superan (ConstraintDistill 0.5963, LamellaStar 0.5186, Cellpose-SAM 0.5099, la U-Net de frontera 0.4153, el watershed de marcador profundo 0.3247 y el segmentador de contexto global 0.3190) y el detector queda justo debajo en 0.2930. Es una compuerta interna de un banco controlado, no una norma industrial: no implica preparación para planta ni superioridad fuera de este dominio. La aceptación de producto sigue bloqueada hasta que un carril real de espuma, con licencia y calibrado, cumpla umbrales predeclarados.'
+          : 'The predeclared comparison threshold is AP 0.30 on the synthetic held-out test. Six methods clear it (ConstraintDistill 0.5963, LamellaStar 0.5186, Cellpose-SAM 0.5099, the boundary U-Net 0.4153, the deep-marker watershed 0.3247 and the global-context segmenter 0.3190) and the detector sits just below at 0.2930. It is an internal gate of a controlled benchmark, not an industrial standard: it implies neither plant readiness nor superiority outside this domain. Product acceptance stays blocked until a licensed, calibrated real froth lane meets predeclared thresholds.'}</p>
       </Callout>
       {/* current_bar threshold 0.3 and per-method mean_ap: frontend/public/data/method-benchmark.json */}
 
@@ -1015,8 +1015,8 @@ export default function Methodology() {
       </Figure>
 
       <p className="measure">{es
-        ? 'En el carril de secuencias el mismo modelo queda segundo en estabilidad entre los métodos por cuadro: HOTA media 0.913 sobre las cinco secuencias, detrás de LamellaStar con 0.917, y en la de transporte nominal HOTA 0.965 con un único cambio de identidad, 8 fragmentos de trayectoria y cobertura media 0.954, con un error de punto final de flujo de 0.232 píxeles en esa secuencia; 0.435 es la media de las cinco y no una cifra por secuencia. Esa estabilidad no proviene de ningún modelo temporal, porque no tiene ninguno: proviene de que sus máscaras por cuadro son consistentes, que es exactamente lo que el protocolo por cuadros mide. Y es también el único método aprendido cuya cifra MEJORA al pasar a fotografías reales de objetos densos en contacto, de 0.510 a 0.709, con los mismos ajustes de espuma.'
-        : 'In the sequence lane the same model comes second in stability among the framewise methods: mean HOTA 0.913 over the five sequences, behind LamellaStar at 0.917, and on nominal transport HOTA 0.965 with a single identity switch, 8 track fragments and a mean coverage of 0.954, with a flow endpoint error of 0.232 pixels on that sequence; 0.435 is the five-sequence mean and not a per-sequence figure. That stability comes from no temporal model, because it has none: it comes from its per-frame masks being consistent, which is exactly what the framewise protocol measures. It is also the only learned method whose figure IMPROVES on real photographs of dense touching objects, from 0.510 to 0.709, with the same froth settings.'}</p>
+        ? 'En el carril de secuencias el mismo modelo queda tercero en estabilidad entre los métodos por cuadro: HOTA media 0.913 sobre las cinco secuencias, detrás de ConstraintDistill con 0.9296 y LamellaStar con 0.917, y en la de transporte nominal HOTA 0.965 con un único cambio de identidad, 8 fragmentos de trayectoria y cobertura media 0.954, con un error de punto final de flujo de 0.232 píxeles en esa secuencia; 0.435 es la media de las cinco y no una cifra por secuencia. Esa estabilidad no proviene de ningún modelo temporal, porque no tiene ninguno: proviene de que sus máscaras por cuadro son consistentes, que es exactamente lo que el protocolo por cuadros mide. Y es también el único método aprendido cuya cifra MEJORA al pasar a fotografías reales de objetos densos en contacto, de 0.510 a 0.709, con los mismos ajustes de espuma.'
+        : 'In the sequence lane the same model comes third in stability among the framewise methods: mean HOTA 0.913 over the five sequences, behind ConstraintDistill at 0.9296 and LamellaStar at 0.917, and on nominal transport HOTA 0.965 with a single identity switch, 8 track fragments and a mean coverage of 0.954, with a flow endpoint error of 0.232 pixels on that sequence; 0.435 is the five-sequence mean and not a per-sequence figure. That stability comes from no temporal model, because it has none: it comes from its per-frame masks being consistent, which is exactly what the framewise protocol measures. It is also the only learned method whose figure IMPROVES on real photographs of dense touching objects, from 0.510 to 0.709, with the same froth settings.'}</p>
       {/* mean HOTA 0.913 and mean_flow_epe_px 0.4348: frontend/public/data/temporal/cellpose_sam.json top level */}
       {/* poly-normal hota 0.9649, id_switches 1, track_fragmentations 8, mean_frame_coverage 0.9537, flow_epe_px 0.23245: same file, sequences[0] */}
       {/* real adjacent 0.709 from froth 0.510: docs/benchmark/02_real-domain-transfer.md line 82 */}
@@ -1249,9 +1249,71 @@ export default function Methodology() {
           ? 'No es una afirmación de enfoques publicados actuales, y la bandera correspondiente permanece en falso en el artefacto de banco publicado. Es un resultado de tabla de posiciones sobre datos sintéticos frente a una línea base preentrenada de forma genérica y ajustada en dos pasadas, con un margen menor que el ruido entre semillas y un solo sorteo de ensamble evaluado. No queda ningún grupo de reserva sin tocar tras los tres estudios, de modo que una fusión entre el generalista de flujo y este modelo NO puede seleccionarse ahora sin reutilizar evidencia ya observada, y queda registrada como pendiente de protocolo futuro en lugar de intentarse. Y ninguna cifra de aquí es exactitud de planta.'
           : 'It is not a current published approach claim, and the corresponding flag stays false in the published benchmark artifact. It is a leaderboard result on synthetic data against a generically pretrained baseline fine-tuned in two passes, with a margin smaller than the seed noise and a single evaluated ensemble draw. No untouched reserve groups remain after the three studies, so a fusion between the flow generalist and this model CANNOT be selected now without reusing already-observed evidence, and it is recorded as pending a future protocol rather than attempted. And no figure here is plant accuracy.'}</p>
       </Callout>
-      {/* beyond_sota_claim false and deferred candidates: frontend/public/data/method-benchmark.json current_bar; verification/n1-preregistered-ablation.json deferred_candidates */}
+      {/* controlled benchmark scope and deferred candidates: frontend/public/data/method-benchmark.json current_bar; verification/n1-preregistered-ablation.json deferred_candidates */}
 
       <Refs ids={['ronneberger2015unet', 'wang2003froth', 'stringer2021cellpose', 'lin2014coco']} label={refsLabel} />
+    </div>
+  );
+
+  const constraintDistillTab = (
+    <div className="prose">
+      <p className="measure">{es
+        ? 'ConstraintDistill parte de una observación precisa: LamellaStar, Cellpose-SAM y MorphAffinity fallan en casos distintos, pero elegir la máscara con una suma ponderada de métricas no preserva simultáneamente el tamaño, la distribución y la topología. El método convierte esa conjunción en etiquetas de entrenamiento. Un programa entero mixto asigna, solo en los datos de desarrollo, un brazo a cada caso para maximizar AP sujeto a pisos de frontera, error relativo de d32, distancia de distribución de tamaños, uniones en espuma fina, divisiones en espuma gruesa y retención por condición. Esa asignación usa verdad únicamente para crear objetivos de entrenamiento; nunca existe en inferencia.'
+        : 'ConstraintDistill starts from one precise observation: LamellaStar, Cellpose-SAM and MorphAffinity fail on different cases, but choosing a mask with a weighted sum of metrics does not preserve size, distribution and topology together. The method moves that conjunction into the training labels. A mixed-integer programme assigns one arm to each development case to maximise AP subject to boundary, relative d32 error, bubble-size-distribution distance, fine-froth merge, coarse-froth split and per-condition retention constraints. That allocation uses truth only to create training targets; it never exists at inference.'}</p>
+
+      <Equation
+        tex={String.raw`\max_z\sum_{i,a}z_{ia}\,\mathrm{AP}_{ia}\quad\text{s.t.}\quad \sum_a z_{ia}=1,\qquad g_j(z)\ge0\ \ \forall j\in\{\partial,d_{32},\mathrm{BSD},m,s,c\}`}
+        caption={es
+          ? 'Oracle de entrenamiento: z asigna un brazo a cada caso y cada g representa una restricción de preservación. Las decisiones verdaderas son supervisión de desarrollo, no entradas del método desplegado.'
+          : 'Training oracle: z assigns one arm to each case and each g is a preservation constraint. Truth-guided decisions are development supervision, not inputs to the released method.'}
+      />
+
+      <p className="measure">{es
+        ? 'En inferencia se calculan exactamente 50 rasgos observables: once describen intensidad, gradiente, foco y entropía; nueve por brazo describen conteo, soporte, percentiles de diámetro, d32, variación y apoyo del gradiente en la frontera; y cuatro por cada par describen desacuerdo de conteo, d32, soporte y frontera. No hay campo para máscara verdadera, condición, identidad de muestra o grupo, semilla, generador ni superficie protegida. Tres clasificadores de dos capas y ancho 64 votan. Un cabezal separado estima riesgo de espuma fina: unanimidad de riesgo elige Cellpose-SAM; en otro caso se exige unanimidad de brazo; desacuerdo o valor inválido cierra a LamellaStar.'
+        : 'Inference computes exactly 50 observable features: eleven describe intensity, gradient, focus and entropy; nine per arm describe count, support, diameter quantiles, d32, variation and boundary-gradient support; and four per arm pair describe disagreement in count, d32, support and boundary. There is no field for truth, condition, sample or group identity, seeds, generator data or protected-surface metadata. Three two-layer width-64 classifiers vote. A separate head estimates fine-froth risk: unanimous risk selects Cellpose-SAM; otherwise arm unanimity is required; disagreement or an invalid value closes to LamellaStar.'}</p>
+
+      <Figure caption={es
+        ? 'La cadena offline completa conserva los tres brazos, la decisión y la máscara elegida. El navegador reproduce ese resultado; no sustituye esta cadena con un algoritmo liviano.'
+        : 'The complete offline chain retains all three arms, the decision and the selected mask. The browser replays that result; it does not replace this chain with a lightweight algorithm.'}>
+        <svg viewBox="0 0 760 230" className="fig-svg wide" role="img" aria-labelledby="cdTitle cdDesc">
+          <title id="cdTitle">ConstraintDistill</title>
+          <desc id="cdDesc">{es
+            ? 'Imagen a tres brazos congelados, rasgos observables, tres votos y selección cerrada.'
+            : 'Image to three frozen arms, observable features, three votes and fail-closed selection.'}</desc>
+          <rect x="8" y="74" width="110" height="64" rx="8" className="dg-box" />
+          <text x="63" y="101" textAnchor="middle" className="dg-box-title">{es ? 'imagen' : 'image'}</text>
+          <text x="63" y="120" textAnchor="middle" className="dg-box-sub">H × W</text>
+          {['LamellaStar', 'Cellpose-SAM', 'MorphAffinity'].map((name, index) => (
+            <g key={name}>
+              <rect x="154" y={18 + index * 70} width="154" height="48" rx="8" className="dg-box" />
+              <text x="231" y={47 + index * 70} textAnchor="middle" className="dg-box-title">{name}</text>
+              <path d={`M118 106 L154 ${42 + index * 70}`} className="dg-edge" />
+            </g>
+          ))}
+          <rect x="350" y="74" width="122" height="64" rx="8" className="dg-box accent" />
+          <text x="411" y="101" textAnchor="middle" className="dg-box-title accent">50 {es ? 'rasgos' : 'features'}</text>
+          <text x="411" y="120" textAnchor="middle" className="dg-box-sub">{es ? 'sin verdad' : 'truth-free'}</text>
+          <path d="M308 42 L350 94 M308 112 L350 106 M308 182 L350 118" className="dg-edge" />
+          <rect x="514" y="74" width="104" height="64" rx="8" className="dg-box" />
+          <text x="566" y="101" textAnchor="middle" className="dg-box-title">3 {es ? 'votos' : 'votes'}</text>
+          <text x="566" y="120" textAnchor="middle" className="dg-box-sub">{es ? 'unanimidad' : 'unanimous'}</text>
+          <path d="M472 106 H514" className="dg-edge" />
+          <rect x="660" y="74" width="92" height="64" rx="8" className="dg-box fs-good" />
+          <text x="706" y="101" textAnchor="middle" className="dg-box-title">{es ? 'máscara' : 'mask'}</text>
+          <text x="706" y="120" textAnchor="middle" className="dg-box-sub">+ {es ? 'decisión' : 'decision'}</text>
+          <path d="M618 106 H660" className="dg-edge" />
+        </svg>
+      </Figure>
+
+      <p className="measure">{es
+        ? 'La evidencia protegida se abrió una sola vez por superficie. En desarrollo independiente alcanzó AP 0.59634; en confirmación independiente alcanzó 0.60452, frente a 0.52912 para LamellaStar y 0.51359 para Cellpose-SAM. Los límites inferiores pareados fueron 0.06958 y 0.08466, y pasaron también frontera, d32, distribución, uniones, divisiones y todos los pisos por condición. Después de congelar el método, la integración de producto produjo AP 0.59631 sobre las mismas 64 muestras de prueba compartidas por los 16 métodos y HOTA 0.9296 sobre las cinco secuencias de ocho cuadros.'
+        : 'Protected evidence was opened once per surface. Independent development reached AP 0.59634; independent confirmation reached 0.60452, against 0.52912 for LamellaStar and 0.51359 for Cellpose-SAM. Paired lower bounds were 0.06958 and 0.08466, and boundary, d32, distribution, merges, splits and every condition floor also passed. After the method was frozen, product integration produced AP 0.59631 on the same 64 test samples shared by all 16 methods and HOTA 0.9296 over five eight-frame sequences.'}</p>
+
+      <Callout variant="honest" title={es ? 'Alcance confirmado' : 'Confirmed scope'}>
+        <p>{es
+          ? 'El resultado confirma el selector sobre el contrato sintético controlado. No mide exactitud en espuma de flotación real, conversión física de píxeles a longitud ni utilidad metalúrgica. ConstraintDistill se ofrece como resultado offline precalculado en todos los casos y secuencias; no aparece en carga de imágenes porque ejecutar sus modelos dependientes en el navegador sería otra implementación sin paridad validada.'
+          : 'The result confirms the selector on the controlled synthetic contract. It does not measure accuracy on authentic flotation froth, physical pixel-to-length conversion or metallurgical utility. ConstraintDistill is available as a precomputed offline result on every case and sequence; it is absent from image upload because running its dependent models in the browser would be a different implementation without validated parity.'}</p>
+      </Callout>
     </div>
   );
 
@@ -1261,9 +1323,9 @@ export default function Methodology() {
   const sequenceTab = (
     <div className="prose">
       <p className="measure">{es
-        ? 'Una imagen fija pregunta qué tan buena es una máscara. Una celda de flotación pregunta otra cosa: mientras la superficie avanza, brilla y revienta, un método conserva la misma burbuja como la misma burbuja. Responder eso para un método es una anécdota; el carril de secuencias lo responde para la escalera completa bajo un solo protocolo. La cobertura es de 15 métodos, 5 secuencias y 8 cuadros: 75 pares publicados de método y secuencia y 600 cuadros de predicción. La expectativa se deriva del registro de métodos y no de una lista escrita a mano, así que un método no puede entrar a la escalera y saltarse este carril en silencio.'
-        : 'A still image asks how good a mask is. A flotation cell asks something else: while the surface advects, glares and bursts, does a method keep the same bubble as the same bubble. Answering that for one method is an anecdote; the sequence lane answers it for the whole ladder under one protocol. Coverage is 15 methods, 5 sequences and 8 frames: 75 published method-sequence pairs and 600 prediction frames. The expectation is derived from the method registry and not from a hand-written list, so a method cannot join the ladder and silently skip this lane.'}</p>
-      {/* 15 methods, 5 sequences, 8 frames, 75 pairs, 600 frames, registry-derived expectation: docs/temporal/02_the-full-method-matrix.md lines 10-13 */}
+        ? 'Una imagen fija pregunta qué tan buena es una máscara. Una celda de flotación pregunta otra cosa: mientras la superficie avanza, brilla y revienta, un método conserva la misma burbuja como la misma burbuja. Responder eso para un método es una anécdota; el carril de secuencias lo responde para la escalera completa bajo un solo protocolo. La cobertura es de 16 métodos, 5 secuencias y 8 cuadros: 80 pares publicados de método y secuencia y 640 cuadros de predicción. La expectativa se deriva del registro de métodos y no de una lista escrita a mano, así que un método no puede entrar a la escalera y saltarse este carril en silencio.'
+        : 'A still image asks how good a mask is. A flotation cell asks something else: while the surface advects, glares and bursts, does a method keep the same bubble as the same bubble. Answering that for one method is an anecdote; the sequence lane answers it for the whole ladder under one protocol. Coverage is 16 methods, 5 sequences and 8 frames: 80 published method-sequence pairs and 640 prediction frames. The expectation is derived from the method registry and not from a hand-written list, so a method cannot join the ladder and silently skip this lane.'}</p>
+      {/* 16 methods, 5 sequences, 8 frames, 80 pairs, 640 frames, registry-derived expectation: docs/temporal/02_the-full-method-matrix.md lines 10-13 */}
 
       <p className="measure">{es
         ? 'La verdad temporal es exacta y no rematchada. La geometría se muestrea una vez por secuencia y cada cuadro aplica un desplazamiento suave de sub-burbuja, con amplitud de 3.0 píxeles y fase recorriendo una vuelta completa en los ocho cuadros, junto con una semilla de apariencia distinta por cuadro. Las identidades son por lo tanto exactas y persistentes por construcción, no reemparejadas después. Las cinco secuencias aíslan cinco formas distintas en que la identidad se rompe: transporte nominal con identidades persistentes, espuma fina y densa donde la separación de instancias compite con la continuidad de trayectoria, tormenta de brillo donde los reflejos móviles borran la evidencia de lamela e inventan candidatos de evento, movimiento rápido que pone a prueba la asociación, y reventado donde el cambio topológico es la señal misma, con un nacimiento exacto en el cuadro 2 y una coalescencia en el cuadro 5.'
@@ -1271,8 +1333,8 @@ export default function Methodology() {
       {/* displacement 3.0 px, one phase turn over 8 frames, per-frame appearance seed, birth at frames//3 and coalescence at 2*frames//3: data-pipeline/fslab/science/froth_gen.py lines 162-232 */}
 
       <p className="measure">{es
-        ? 'Sobre esa verdad corren DOS protocolos que responden preguntas distintas, y la distinción decide si los números significan algo. El primero es segmentación por cuadro con asociación de identidad por IoU, y cubre los siete algoritmos de procesamiento de imágenes, los seis modelos aprendidos por cuadro y LamellaStar. Ninguno de esos catorce métodos posee un modelo temporal: cada uno segmenta cada cuadro de forma independiente y las identidades se asignan DESPUÉS, construyendo la matriz de solape entre cuadros consecutivos, resolviendo la asignación bipartita óptima sobre el negativo de la IoU y conservando un par solo cuando su IoU alcanza 0.25, con una identidad nueva cuando no hay pareja. Sus puntajes de identidad miden por lo tanto la estabilidad de las máscaras a lo largo del tiempo, no la calidad de un rastreador que el método contenga.'
-        : 'Over that truth run TWO protocols that answer different questions, and the distinction decides whether the numbers mean anything. The first is framewise segmentation with IoU identity association, and it covers the seven image-processing algorithms, the six framewise learned models and LamellaStar. None of those fourteen methods owns a temporal model: each segments every frame independently and identities are assigned AFTERWARDS, by building the overlap matrix between consecutive frames, solving the optimal bipartite assignment over the negated IoU and keeping a pair only when its IoU reaches 0.25, with a new identity when there is no match. Their identity scores therefore measure the stability of the masks over time, not the quality of a tracker the method contains.'}{' '}<Cite id="kuhn1955hungarian" paren /></p>
+        ? 'Sobre esa verdad corren DOS protocolos que responden preguntas distintas, y la distinción decide si los números significan algo. El primero es segmentación por cuadro con asociación de identidad por IoU, y cubre los siete algoritmos de procesamiento de imágenes, los seis modelos aprendidos por cuadro, LamellaStar y ConstraintDistill. Ninguno de esos quince métodos posee un modelo temporal: cada uno segmenta cada cuadro de forma independiente y las identidades se asignan DESPUÉS, construyendo la matriz de solape entre cuadros consecutivos, resolviendo la asignación bipartita óptima sobre el negativo de la IoU y conservando un par solo cuando su IoU alcanza 0.25, con una identidad nueva cuando no hay pareja. Sus puntajes de identidad miden por lo tanto la estabilidad de las máscaras a lo largo del tiempo, no la calidad de un rastreador que el método contenga.'
+        : 'Over that truth run TWO protocols that answer different questions, and the distinction decides whether the numbers mean anything. The first is framewise segmentation with IoU identity association, and it covers the seven image-processing algorithms, the six framewise learned models, LamellaStar and ConstraintDistill. None of those fifteen methods owns a temporal model: each segments every frame independently and identities are assigned AFTERWARDS, by building the overlap matrix between consecutive frames, solving the optimal bipartite assignment over the negated IoU and keeping a pair only when its IoU reaches 0.25, with a new identity when there is no match. Their identity scores therefore measure the stability of the masks over time, not the quality of a tracker the method contains.'}{' '}<Cite id="kuhn1955hungarian" paren /></p>
       {/* framewise mode, association threshold 0.25, linear_sum_assignment on negated IoU: data-pipeline/fslab/temporal.py lines 28-85 */}
 
       <Equation
@@ -1295,15 +1357,15 @@ export default function Methodology() {
         <svg viewBox="0 0 760 320" className="fig-svg wide" role="img" aria-labelledby="seqTitle seqDesc">
           <title id="seqTitle">{es ? 'Los dos protocolos temporales' : 'The two temporal protocols'}</title>
           <desc id="seqDesc">{es
-            ? 'Carril superior: catorce métodos segmentan cada cuadro por separado y una asignación bipartita con umbral de IoU 0.25 asigna identidades después, produciendo HOTA entre 0.150 y 0.917. Carril inferior: un método recibe doce máscaras verdaderas en el cuadro 0 y propaga, produciendo HOTA 1.000 por construcción y una IoU de identidad de 0.8985.'
-            : 'Upper lane: fourteen methods segment each frame separately and a bipartite assignment with an IoU threshold of 0.25 assigns identities afterwards, producing HOTA between 0.150 and 0.917. Lower lane: one method receives twelve true masks on frame 0 and propagates, producing HOTA 1.000 by construction and an identity IoU of 0.8985.'}</desc>
+            ? 'Carril superior: quince métodos segmentan cada cuadro por separado y una asignación bipartita con umbral de IoU 0.25 asigna identidades después, produciendo HOTA entre 0.150 y 0.930. Carril inferior: un método recibe doce máscaras verdaderas en el cuadro 0 y propaga, produciendo HOTA 1.000 por construcción y una IoU de identidad de 0.8985.'
+            : 'Upper lane: fifteen methods segment each frame separately and a bipartite assignment with an IoU threshold of 0.25 assigns identities afterwards, producing HOTA between 0.150 and 0.930. Lower lane: one method receives twelve true masks on frame 0 and propagates, producing HOTA 1.000 by construction and an identity IoU of 0.8985.'}</desc>
           <defs>
             <marker id="seqArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
               <path d="M0 0L10 5L0 10z" className="dg-arrowhead" />
             </marker>
           </defs>
 
-          <text x="8" y="20" className="dg-box-title">{es ? 'A · por cuadro + asociación IoU · C1-C7, L1-L6, N1' : 'A · framewise + IoU association · C1-C7, L1-L6, N1'}</text>
+          <text x="8" y="20" className="dg-box-title">{es ? 'A · por cuadro + asociación IoU · C1-C7, L1-L6, N1, N9' : 'A · framewise + IoU association · C1-C7, L1-L6, N1, N9'}</text>
           {[0, 1, 2, 3].map((frame) => {
             const x = 8 + frame * 132;
             return (
@@ -1323,7 +1385,7 @@ export default function Methodology() {
           })}
           <rect x="540" y="32" width="212" height="76" rx="8" className="dg-box accent" />
           <text x="554" y="52" className="dg-box-title accent">{es ? 'mide estabilidad de máscara' : 'measures mask stability'}</text>
-          <text x="554" y="72" className="dg-box-sub">{es ? 'HOTA 0.150 a 0.917' : 'HOTA 0.150 to 0.917'}</text>
+          <text x="554" y="72" className="dg-box-sub">{es ? 'HOTA 0.150 a 0.930' : 'HOTA 0.150 to 0.930'}</text>
           <text x="554" y="90" className="dg-box-sub">{es ? 'ningún modelo temporal' : 'no temporal model'}</text>
 
           <line x1="8" y1="150" x2="752" y2="150" className="dg-grid" />
@@ -1358,8 +1420,8 @@ export default function Methodology() {
       </Figure>
 
       <p className="measure">{es
-        ? 'Ordenar SAM 2.1 prompt/video contra el carril por cuadros le acreditaría una ventaja que el protocolo le entrega, así que el modo viaja con cada fila publicada, el selector de método agrupa por modo, y la tabla de comparación pone los métodos de video nativo en una sección aparte con la razón declarada en el lugar. Ningún agregado los mezcla, y esa es la quinta regla del contrato de agregación, no una cortesía editorial. Dentro del carril por cuadros el orden sí es informativo. Promediado sobre las cinco secuencias, la HOTA vale 0.917 para LamellaStar, 0.913 para Cellpose-SAM, 0.879 para la U-Net de frontera, 0.823 para el watershed de marcadores profundos, 0.806 para el de contexto global, 0.769 para el detector, 0.668 para el modelo estrellado, 0.631 para el watershed de distancia, 0.597 para el trazador de lamelas, 0.451 y 0.435 para los dos watershed restantes, 0.341 para el umbral global, 0.263 para la fusión de superpíxeles y 0.150 para la inmersión sin marcadores.'
-        : 'Ranking SAM 2.1 prompt/video against the framewise lane would credit it with an advantage the protocol hands it, so the mode travels with every published row, the method picker groups by mode, and the comparison table puts native-video methods in a separate section with the reason stated in place. No aggregate mixes them, and that is the fifth rule of the aggregation contract, not an editorial courtesy. Inside the framewise lane the order is informative. Averaged over the five sequences, HOTA is 0.917 for LamellaStar, 0.913 for Cellpose-SAM, 0.879 for the boundary U-Net, 0.823 for the deep-marker watershed, 0.806 for the global-context one, 0.769 for the detector, 0.668 for the star-convex model, 0.631 for the distance watershed, 0.597 for the lamella tracer, 0.451 and 0.435 for the two remaining watersheds, 0.341 for the global threshold, 0.263 for superpixel merging and 0.150 for marker-less immersion.'}</p>
+        ? 'Ordenar SAM 2.1 prompt/video contra el carril por cuadros le acreditaría una ventaja que el protocolo le entrega, así que el modo viaja con cada fila publicada, el selector de método agrupa por modo, y la tabla de comparación pone los métodos de video nativo en una sección aparte con la razón declarada en el lugar. Ningún agregado los mezcla, y esa es la quinta regla del contrato de agregación, no una cortesía editorial. Dentro del carril por cuadros el orden sí es informativo. Promediado sobre las cinco secuencias, la HOTA vale 0.9296 para ConstraintDistill, 0.917 para LamellaStar, 0.913 para Cellpose-SAM, 0.879 para la U-Net de frontera, 0.823 para el watershed de marcadores profundos, 0.806 para el de contexto global, 0.769 para el detector, 0.668 para el modelo estrellado, 0.631 para el watershed de distancia, 0.597 para el trazador de lamelas, 0.451 y 0.435 para los dos watershed restantes, 0.341 para el umbral global, 0.263 para la fusión de superpíxeles y 0.150 para la inmersión sin marcadores.'
+        : 'Ranking SAM 2.1 prompt/video against the framewise lane would credit it with an advantage the protocol hands it, so the mode travels with every published row, the method picker groups by mode, and the comparison table puts native-video methods in a separate section with the reason stated in place. No aggregate mixes them, and that is the fifth rule of the aggregation contract, not an editorial courtesy. Inside the framewise lane the order is informative. Averaged over the five sequences, HOTA is 0.9296 for ConstraintDistill, 0.917 for LamellaStar, 0.913 for Cellpose-SAM, 0.879 for the boundary U-Net, 0.823 for the deep-marker watershed, 0.806 for the global-context one, 0.769 for the detector, 0.668 for the star-convex model, 0.631 for the distance watershed, 0.597 for the lamella tracer, 0.451 and 0.435 for the two remaining watersheds, 0.341 for the global threshold, 0.263 for superpixel merging and 0.150 for marker-less immersion.'}</p>
       {/* five-sequence mean_hota per method: frontend/public/data/temporal/*.json */}
 
       <Equation
@@ -1446,7 +1508,19 @@ export default function Methodology() {
         />
       ),
     },
-    { id: 'frontier', label: es ? 'LamellaStar · centro y frontera' : 'LamellaStar · centre and boundary', content: frontierTab },
+    {
+      id: 'research',
+      label: es ? 'Métodos de investigación' : 'Research methods',
+      content: (
+        <SubTabs
+          ariaLabel={es ? 'Métodos de investigación confirmados' : 'Confirmed research methods'}
+          tabs={[
+            { id: 'lamellastar', label: es ? 'LamellaStar · centro y frontera' : 'LamellaStar · centre and boundary', content: frontierTab },
+            { id: 'constraint-distill', label: 'ConstraintDistill · constrained selection', content: constraintDistillTab },
+          ]}
+        />
+      ),
+    },
     { id: 'sequences', label: es ? 'Secuencias' : 'Sequences', content: sequenceTab },
   ];
 
@@ -1456,8 +1530,8 @@ export default function Methodology() {
         <h1>{es ? 'Cómo una imagen se convierte en evidencia comparable' : 'How an image becomes comparable evidence'}</h1>
         <p className="lede">
           {es
-            ? 'Quince métodos, familia por familia: el mecanismo real de cada uno, su ecuación cuando existe, su límite honesto, y el contrato único que hace que sus salidas nativas incompatibles terminen en el mismo mapa de instancias y en el mismo evaluador. Los dos protocolos temporales responden preguntas distintas y nunca se ordenan juntos.'
-            : 'Fifteen methods, family by family: the real mechanism of each one, its equation where one exists, its honest limit, and the single contract that makes their incompatible native outputs end in the same instance map and the same evaluator. The two temporal protocols answer different questions and are never ranked together.'}{' '}
+            ? 'Dieciséis métodos, familia por familia: el mecanismo real de cada uno, su ecuación cuando existe, su límite honesto, y el contrato único que hace que sus salidas nativas incompatibles terminen en el mismo mapa de instancias y en el mismo evaluador. Los dos protocolos temporales responden preguntas distintas y nunca se ordenan juntos.'
+            : 'Sixteen methods, family by family: the real mechanism of each one, its equation where one exists, its honest limit, and the single contract that makes their incompatible native outputs end in the same instance map and the same evaluator. The two temporal protocols answer different questions and are never ranked together.'}{' '}
           <InlineMath tex={String.raw`\hat Y:\Omega\to\{0,\dots,N\}`} />
         </p>
       </div>
