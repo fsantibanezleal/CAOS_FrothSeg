@@ -771,7 +771,37 @@ ParetoRouter is therefore a complete negative working-mechanism study, not an ac
 
 The failure is informative at the decision boundary. On a case-by-case basis, the router often found an arm with better overlap and boundary behavior, yet aggregate population quantities were sensitive to a small number of discrete selections. A future constrained policy must therefore estimate uncertainty around each hard risk, not only its expected value, and must reject to an arm that is demonstrably safe for the relevant constraint. That is a new hypothesis requiring new preregistration; the observed working outcomes cannot be recycled as independent validation.
 
+The retained fold predictions make that diagnosis reproducible at case level without converting an observed working allocation into an independent test.
 
+\subsection{ConstraintDistill confirmed controlled study}
+\label{sec:method-constraint-distill}
+ConstraintDistill replaces weighted outcome regression with constrained discrete supervision. Its three frozen arms are native LamellaStar, official Cellpose-SAM, and the fixed MorphAffinity repair. A mixed-integer program first finds, on working cases only, an allocation that maximizes total AP while satisfying the preregistered aggregate boundary, relative $d_{32}$, BSD, merge, split, and condition-floor constraints. If $z_{ia}\in\{0,1\}$ assigns case $i$ to arm $a$, the training oracle is
+\begin{equation}
+\max_z \sum_{i,a}z_{ia}\mathrm{AP}_{ia}\quad
+\text{s.t. }\sum_a z_{ia}=1\ \forall i,\quad
+g_j(z)\geq0\ \forall j\in\{\partial,d32,BSD,m,s,c\}.
+\end{equation}
+The oracle uses truth-derived outcomes and is never available at inference. Its role is to produce discrete training labels that already encode the conjunction, rather than asking a scalar utility to approximate incompatible scientific constraints.
+
+Three deterministic width-64 classifiers distill those labels from the same truth-free image, predicted-morphology, boundary-support, and pairwise-agreement feature families used by the preceding router. The inference API structurally excludes truth, condition, sample identity, group identity, rendering seeds, generator parameters, generation labels, and protected-surface metadata. A separate binary head estimates fine-froth risk. If all members predict fine risk, the rule selects Cellpose-SAM; otherwise a segmentation arm is selected only when all three members agree. Any disagreement, non-finite value, malformed feature vector, or required-arm failure closes to LamellaStar:
+\begin{equation}
+\hat a_i=\begin{cases}
+\mathrm{CellposeSAM},&\bigwedge_r \hat q_i^{(r)}=1,\\
+a,&\bigwedge_r \arg\max_b p_{ib}^{(r)}=a,\\
+\mathrm{LamellaStar},&\text{otherwise}.
+\end{cases}
+\end{equation}
+This is a selector over immutable masks, not a fourth decoder. It changes neither arm pixels nor foreground support and preserves every arm failure in the scoring population.
+
+The complete working mechanism used 320 group-disjoint cases and passed all eight registered clauses. It selected LamellaStar for 159 cases, Cellpose-SAM for 81, and MorphAffinity for 80. Mean AP was 0.650009375, exact-boundary F was 0.7421546875, relative $d_{32}$ error was 0.0279596875, BSD distance was 0.43609375, fine-froth mean merges were 49.35, and coarse-froth mean splits were 0.3. Only after that terminal working pass were the three full-working members frozen with seeds 2027010901 through 2027010903. Their training-oracle allocation was 150, 69, and 101 cases respectively. Checkpoint hashes, feature schema, arm identities, normalization, decision rule, and training receipt were bound before any protected plan was generated.
+
+Two initially generated surfaces were retired unopened when a pre-access smoke test showed that dynamic binding initialized CUDA before CPU-derived LamellaStar fields had been constructed. Neither plan was decrypted, no access claim was emitted, and no outcome was observed. The protocol was repaired so binding remained CPU-only, the aborted archive digests were retained, and fresh development and confirmation identities were generated. This history matters because a protected result is admissible only if the executable binding is already safe; replacing unopened surfaces is not equivalent to rerunning an observed test.
+
+The fresh development surface was opened once and passed every clause: candidate AP 0.59634375, boundary F 0.70481640625, relative $d_{32}$ error 0.029204296875, BSD distance 0.43476953125, fine-froth mean merges 42.4375, and coarse-froth mean splits 0.375. Its paired AP lower bounds over LamellaStar and Cellpose-SAM were 0.0692419921875 and 0.0822890625. The separately generated confirmation surface was then opened once. Candidate AP was 0.604515625 against 0.5291171875 for LamellaStar and 0.51358984375 for Cellpose-SAM. Boundary F was 0.70617109375, relative $d_{32}$ error 0.026446484375, BSD distance 0.4048515625, fine merges 46.375, and coarse splits 0.3125. Paired lower bounds were 0.06958203125 and 0.08465615234375; every condition floor passed.
+
+These results confirm the preregistered selector on controlled synthetic evidence. They do not establish plant accuracy, process causality, physical calibration, or a universal ranking. ConstraintDistill depends on three expensive offline arms and is therefore an offline method for canonical replay, not a lightweight upload control. Promotion requires release checkpoints for all dependencies, deterministic parity, complete still and temporal artifacts, and the same provenance and failure accounting as every other registered engine. The authentic-froth gate remains separate: licensed representative images, immutable per-bubble review masks, latent grouping, scale calibration, and independent acceptance are still unavailable.
+
+The confirmation archive also retains every member vote and fallback decision, allowing reviewers to distinguish gains caused by the targeted fine-risk override from gains caused by ordinary unanimous arm selection. That separation is necessary for later error analysis and for detecting whether a new domain shifts the router toward fallback rather than silently degrading one constituent model.
 
 \begin{figure}[ht]
 \centering

@@ -705,6 +705,86 @@ Together, the five studies show a coherent narrowing rather than a sequence of l
 
 No result in this section establishes plant accuracy. All measurements come from the controlled synthetic harness, whose exact truth supports diagnosis but whose renderer cannot represent every camera, ore, reagent, illumination, motion, or operating regime. The protected surfaces provide fresh synthetic evidence, not domain transfer. Until licensed, calibrated, representative flotation-froth annotations clear the external gate, even a future synthetic confirmation pass would support only a bounded controlled claim. This limitation is part of the method result, not a publication caveat added after deployment.
 
+\section{ConstraintDistill: constrained labels produce a confirmed controlled selector}
+\label{sec:paper-constraint-distill}
+ParetoRouter established that truth-free features could identify useful variation among frozen predictions, but its scalar objective allowed small predicted population risks to be traded against expected AP. ConstraintDistill tests a different hypothesis: derive discrete arm labels from a globally feasible constrained allocation, then learn only the arm decision and an explicit fine-froth risk override. The mechanism retains the same three frozen arms---LamellaStar, official Cellpose-SAM, and the fixed MorphAffinity repair---so its result isolates the selection rule rather than a new segmentation decoder. It never edits an arm mask, removes a failed case, or consumes protected metadata at inference.
+
+Let $i$ index a working case and $a$ index the three arms. The binary decision $z_{ia}$ is one when the training oracle assigns case $i$ to arm $a$. The oracle maximizes overlap while enforcing the complete scientific conjunction over the selected population:
+\begin{equation}
+\max_{z}\ \sum_{i,a}z_{ia}\mathrm{AP}_{ia},\qquad
+\sum_a z_{ia}=1,\quad z_{ia}\in\{0,1\}.
+\label{eq:paper-distill-objective}
+\end{equation}
+The optimization is a mixed-integer program on working outcomes. Its feasibility constraints include exact-boundary F, relative $d_{32}$ error, BSD distance, fine-froth merges, coarse-froth splits, and per-condition AP floors:
+\begin{equation}
+g_j(z)\geq0\quad
+j\in\{\partial,d32,BSD,m,s,c\},
+\label{eq:paper-distill-constraints}
+\end{equation}
+where every $g_j$ uses the comparator direction and margin frozen in the preregistration. Truth-derived AP and risk outcomes are legal inputs to this training-label program, but $z$ is not an executable oracle and cannot be used on an evaluation surface. The distinction is structural: optimization produces supervised labels on already declared working data; inference must reproduce useful choices from observable evidence alone.
+
+The permitted feature map is the concatenation of image appearance, predicted morphology for each arm, and pairwise prediction agreement:
+\begin{equation}
+\phi_i=[\phi_I(x_i),\phi_A(\hat Y_{i1}),\phi_A(\hat Y_{i2}),
+\phi_A(\hat Y_{i3}),\phi_P(1,2),\phi_P(1,3),\phi_P(2,3)].
+\label{eq:paper-distill-features}
+\end{equation}
+Image evidence includes normalized intensity quantiles, mean, variance, dark and glare fractions, gradient summaries, Laplacian focus, and entropy. Arm evidence includes failure status, count, foreground fraction, predicted diameter quantiles, $d_{32}$, diameter coefficient of variation, and image-gradient support along predicted boundaries. Pair evidence includes relative count and $d_{32}$ disagreement, foreground IoU, and boundary IoU. The inference constructor has no parameter for truth masks, truth metrics, condition labels, sample or group identity, geometry or appearance seeds, generator specifications, protected generation labels, or surface metadata. Tests call the public constructor adversarially and reject any schema expansion that could carry those fields.
+
+Each of three deterministic members contains two width-64 SiLU layers and two output heads. The first estimates the categorical oracle arm; the second estimates whether the case belongs to the fine-froth risk regime for which the frozen override was justified on working data. With member parameters $\theta_r$, the losses are
+\begin{equation}
+\mathcal L_r=-\sum_i\log p_{\theta_r}(a_i^*\mid\phi_i)
+-\lambda\sum_i[q_i\log\hat q_{ir}+(1-q_i)\log(1-\hat q_{ir})],
+\label{eq:paper-distill-loss}
+\end{equation}
+where $a_i^*$ is the constrained-oracle label and $q_i$ is the working fine-risk target. Feature normalization is fitted on the declared training population and frozen with the checkpoints. The three members use seeds 2027010901, 2027010902, and 2027010903. The full-working oracle allocated 150 cases to LamellaStar, 69 to Cellpose-SAM, and 101 to MorphAffinity. Checkpoint bytes, parameter schema, normalization arrays, arm release identities, and the training receipt were hashed before a protected plan existed.
+
+The decision rule is deliberately narrower than weighted routing. Unanimous fine-risk predictions select Cellpose-SAM. Outside that override, a segmentation arm is selected only under unanimous categorical agreement. All other states close to LamellaStar:
+\begin{equation}
+\hat a_i=\begin{cases}
+\mathrm{CellposeSAM},&\hat q_{i1}=\hat q_{i2}=\hat q_{i3}=1,\\
+a,&\arg\max_b p_{\theta_1}(b\mid\phi_i)
+=\arg\max_b p_{\theta_2}(b\mid\phi_i)
+=\arg\max_b p_{\theta_3}(b\mid\phi_i)=a,\\
+\mathrm{LamellaStar},&\text{otherwise}.
+\end{cases}
+\label{eq:paper-distill-decision}
+\end{equation}
+Malformed features, non-finite network values, a missing checkpoint, or any required-arm failure take the final branch. The fallback is conservative in execution, although the scientific gate still evaluates every selected output and does not assume that fallback is correct. In particular, a fallback case remains in denominators and condition summaries.
+
+The 320-case group-disjoint working mechanism passed all eight registered clauses. It selected LamellaStar on 159 cases, Cellpose-SAM on 81, and MorphAffinity on 80. Candidate AP was 0.650009375; exact-boundary F was 0.7421546875; relative $d_{32}$ error was 0.0279596875; BSD distance was 0.43609375; fine-froth mean merges were 49.35; and coarse-froth mean splits were 0.3. Both condition-floor clauses also passed. This terminal working result authorized checkpoint freezing and protected protocol design. It did not itself authorize a confirmed claim because all working outcomes had participated in development.
+
+Protected evidence used separately generated development and confirmation surfaces with encrypted plans, owner-only age identities, immutable manifests, and one-use burn records. Surface construction occurred only after model identity and dynamic binding had been frozen. A pre-access smoke test on the first surface pair found that binding initialized CUDA before CPU-derived LamellaStar fields were available. This was a protocol defect, not a model outcome: neither plan was decrypted, neither access claim was written, and no masks or metrics were observed. Both archives were retained as aborted-unopened evidence. The binding implementation was changed so the pre-access phase remained CPU-only, its behavior was tested by asserting that CUDA stayed uninitialized, and two fresh identities were created. Replacing unopened plans under a recorded protocol repair preserves independence; discarding an opened failure would not.
+
+The fresh development surface was burned and opened once. ConstraintDistill reached AP 0.59634375 against 0.521578125 for LamellaStar and 0.5086796875 for Cellpose-SAM. Exact-boundary F was 0.70481640625, relative $d_{32}$ error was 0.029204296875, BSD distance was 0.43476953125, fine-froth mean merges were 42.4375, and coarse-froth mean splits were 0.375. Paired AP lower bounds were 0.0692419921875 over LamellaStar and 0.0822890625 over Cellpose-SAM. Every condition floor and preservation clause passed. No parameters, margins, labels, or arm implementations changed after this read.
+
+The separately generated confirmation surface was then burned and opened once. Candidate AP was 0.604515625, while LamellaStar reached 0.5291171875 and Cellpose-SAM reached 0.51358984375. Exact-boundary F was 0.70617109375; relative $d_{32}$ error was 0.026446484375; BSD distance was 0.4048515625; fine-froth mean merges were 46.375; and coarse-froth mean splits were 0.3125. The paired lower bounds were 0.06958203125 and 0.08465615234375. The Cellpose-SAM comparison required a lower bound greater than 0.011828125, which the observed bound exceeded. All condition floors remained above their preregistered limits.
+
+The admission indicator remained conjunctive:
+\begin{equation}
+A_{\mathrm{CD}}=\mathbb{1}[L_{\mathrm{N1}}>0.03]
+\mathbb{1}[L_{\mathrm{CP}}>0.011828125]
+\prod_{j\in\{\partial,d32,BSD,m,s,c\}}\mathbb{1}[g_j\geq0].
+\label{eq:paper-distill-admission}
+\end{equation}
+All factors were one on both fresh surfaces. The result therefore supports a confirmed controlled-synthetic claim for the frozen selector, not merely a promising working mechanism. The result archive binds surface identities, source and arm hashes, checkpoint hashes, permitted feature schema, per-member outputs, final arm decisions, selected masks, metric rows, paired resampling results, condition summaries, resource observations, and clause recomputation. Compact repository evidence binds the heavy external result by SHA-256 so the claim can be audited without committing protected payloads.
+
+Confirmation does not collapse the domain boundary. Exact synthetic truth supports the causal statement that the fixed selection rule improved this controlled task under fresh generation seeds and the registered comparators. It does not establish accuracy on flotation-froth cameras, robustness to ore and reagent shifts, validity of pixel-to-length conversion, or usefulness for metallurgical control. The adjacent microscopy result for the base model already demonstrates that a synthetic result can coexist with severe domain mismatch. Licensed representative froth sequences, immutable per-bubble masks, latent grouping, physical scale, and independent review remain required for plant acceptance.
+
+ConstraintDistill is also not a browser-light method. A decision requires predictions from LamellaStar, official Cellpose-SAM, and MorphAffinity; MorphAffinity itself depends on AffinityGraph evidence. The complete chain belongs in the offline batch and replay pipeline with pinned checkpoints, runtime dependencies, deterministic environment records, and explicit failure accounting. The website may display canonical precomputed still and temporal outputs for every registered method, but the upload lane must not pretend that a small browser routine reproduces this stack. Live upload remains limited to engines whose scientific implementations have validated lightweight twins.
+
+The mechanism result narrows the explanation for success. ParetoRouter tried to predict continuous outcomes and rank arms by a weighted sum. ConstraintDistill instead moves the hard conjunction into training-label construction and limits inference to imitating a feasible allocation under unanimous consensus. The fine-risk head adds one targeted override for the regime where merging dominates population error. This does not mathematically guarantee future feasibility; learned labels can still be wrong and aggregate constraints are not decomposable case by case. Independent surfaces were therefore essential. Their two passes show that the frozen rule retained its advantages under newly sampled controlled cases rather than only fitting the working allocation.
+
+Several limitations remain inside the controlled domain. The training oracle depends on the selected comparator set and constraint margins. A different arm collection can change feasibility and labels. The unanimous rule can overuse the fallback when member uncertainty rises, and the fine-risk override assumes that the observable signature learned on controlled data remains meaningful. The confirmation size bounds detectable differences but does not enumerate every renderer configuration. These limitations constrain generalization; they do not invalidate the registered result on the two fresh surfaces.
+
+Operational reproducibility also requires preserving the dependency graph rather than distributing only the small routing checkpoints. The categorical decision is meaningful only for the exact LamellaStar, Cellpose-SAM, MorphAffinity, and AffinityGraph releases bound during training. Replacing one arm with a newer checkpoint changes the feature distribution, the oracle-label semantics, and the fallback baseline even if the router bytes remain unchanged. A release manifest must therefore identify every transitive model asset and runtime, and parity testing must compare both arm masks and final selected masks. Missing or mismatched dependencies fail closed; they are not repaired by substituting a visually similar implementation.
+
+Temporal use adds another bounded question. The confirmed surfaces score still cases, whereas sequence replay requires running the same frozen decision independently or under a separately specified temporal policy. Carrying a selected arm from one frame to the next could reduce flicker, but it would introduce state that was absent from the confirmed rule. The production temporal pipeline therefore records per-frame member votes, selected arm, fallback reason, and downstream identity metrics without adding an unvalidated smoothing heuristic. This preserves the confirmed still mechanism while making temporal instability visible for future research.
+
+The one-use evidence procedure is equally important to interpretation. Development and confirmation were not two random reruns selected from a larger collection. Each surface had a preregistered identity, encrypted generation plan, recorded access transition, and terminal result. Both passed; no failed opened surface was discarded. The earlier retired pair remained unopened and is explicitly recorded because its defect occurred before admissible access. These controls make the result stronger than a favorable repeated seed while keeping it narrower than authentic-domain validation.
+
+The correct product claim is therefore precise: ConstraintDistill is a fully implemented, checkpointed, independently confirmed selector over three frozen segmentation arms on the controlled synthetic FrothSeg contract. It passed paired AP improvement, boundary, morphometry, distribution, topology, and condition-floor clauses on both one-use development and confirmation surfaces. It remains unvalidated on authentic flotation froth and must be presented as controlled evidence. This wording preserves the result's significance without reintroducing the unsupported universal or plant-level superiority language that the evidence protocol was designed to prevent.
+
 \section{Unified evidence protocol}
 \label{sec:paper-evidence-protocol}
 The unified protocol defines when a segmentation result becomes eligible evidence. It binds source identity, license and domain, latent grouping, split role, executable configuration, environment, model asset, prediction payload, metrics, resources, and replay artifact into one traceable record. A mask detached from any of these boundaries is an image output, not an admissible comparison cell. This rule applies equally to deterministic morphology, trained networks, official foundation runtimes, and prompt-conditioned propagation.

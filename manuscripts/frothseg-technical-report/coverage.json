@@ -26,7 +26,8 @@
     "BS-5": "sec:method-affinity-graph",
     "BS-6": "sec:method-affinity-guard",
     "BS-7": "sec:method-morph-affinity",
-    "BS-8": "sec:method-pareto-router"
+    "BS-8": "sec:method-pareto-router",
+    "BS-9": "sec:method-constraint-distill"
   },
   "contracts": {
     "derived-artifact": "sec:contract-derived",
