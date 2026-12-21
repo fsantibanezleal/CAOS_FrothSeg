@@ -6,6 +6,7 @@
 - [x] Add adversarial leakage, fail-close, configuration, row-binding, and authorization gates.
 - [x] Execute the first authenticated mechanism gate.
 - [x] Freeze and authenticate full-working members before creating generation 9 and generation 10.
-- [ ] Create and seal independent generation 9 and generation 10 surfaces with distinct owner identities.
+- [x] Retain generation 9 and 10 as sealed-unspent aborted evidence after the pre-burn smoke found a CUDA-order defect.
+- [ ] Create and seal independent generation 11 and generation 12 surfaces with distinct new owner identities.
 - [ ] Run development once; run confirmation once only after development passes.
 

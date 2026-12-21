@@ -119,7 +119,7 @@ def run_surface(
         verdict = admission(arms, split=split)
         document = {
             "schema": f"frothseg.constraint-distill-{surface_name}-result/v1",
-            "surface": f"all 256 generation-{9 if surface_name == 'development' else 10} cases; permanently spent single-use access",
+            "surface": f"all 256 generation-{11 if surface_name == 'development' else 12} cases; permanently spent single-use access",
             "arms": arms, "selector_decisions": decisions, "admission": verdict,
             "access_sha256": _sha256(output / _names(surface_name)["access"]),
         }
@@ -127,7 +127,7 @@ def run_surface(
         _record_result(
             output, n8_output, surface_name,
             {"schema": f"frothseg.constraint-distill-{surface_name}-result/v1",
-             "surface": f"generation-{9 if surface_name == 'development' else 10} access permanently spent",
+             "surface": f"generation-{11 if surface_name == 'development' else 12} access permanently spent",
              "admission": {"passed": False, "verdict": "infrastructure-no-verdict"},
              "infrastructure_failure": {"class": type(error).__name__, "message": str(error)}},
         )

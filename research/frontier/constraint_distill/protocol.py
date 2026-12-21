@@ -35,7 +35,11 @@ from research.frontier.lamella_refine.protocol import (  # noqa: E402
     atomic_write_json,
     confirmation_plan as n3_plan,
 )
-from research.frontier.morph_affinity.protocol import canonical_bindings as comparator_bindings  # noqa: E402
+from research.frontier.lamella_refine.protocol import canonical_comparator_bindings  # noqa: E402
+from research.frontier.morph_affinity.protocol import (  # noqa: E402
+    canonical_n5_binding,
+    execution_closure_hashes,
+)
 
 from .mechanism import authorize_protected_design  # noqa: E402
 from .protected_model import verify_identity  # noqa: E402
@@ -49,14 +53,14 @@ IMAGE_SIZE = 192
 KEYS = ("sample_id", "group_id", "geometry_seed", "appearance_seed")
 SURFACES = {
     "development": {
-        "generation": 9,
-        "source_id": "frothseg-synthetic-v9-development",
-        "recipient_env": "CAOS_N9_DEVELOPMENT_AGE_RECIPIENT",
+        "generation": 11,
+        "source_id": "frothseg-synthetic-v11-development",
+        "recipient_env": "CAOS_N11_DEVELOPMENT_AGE_RECIPIENT",
     },
     "confirmation": {
-        "generation": 10,
-        "source_id": "frothseg-synthetic-v10-confirmation",
-        "recipient_env": "CAOS_N9_CONFIRMATION_AGE_RECIPIENT",
+        "generation": 12,
+        "source_id": "frothseg-synthetic-v12-confirmation",
+        "recipient_env": "CAOS_N12_CONFIRMATION_AGE_RECIPIENT",
     },
 }
 
@@ -178,7 +182,7 @@ def _prior_sets() -> dict[str, dict[str, set]]:
 
 def validate_plans(plans: Mapping[str, Sequence[dict]]) -> dict:
     if set(plans) != set(SURFACES):
-        raise ValueError("generation 9 and generation 10 plans are both required")
+        raise ValueError("generation 11 and generation 12 plans are both required")
     prior = _prior_sets()
     proofs = {}
     for surface, rows_value in plans.items():
@@ -206,7 +210,7 @@ def validate_plans(plans: Mapping[str, Sequence[dict]]) -> dict:
     first, second = _sets(plans["development"]), _sets(plans["confirmation"])
     cross = {key: sorted(first[key] & second[key])[:10] for key in KEYS}
     if any(cross[key] for key in KEYS):
-        raise ValueError("generation 9 overlaps generation 10")
+        raise ValueError("generation 11 overlaps generation 12")
     return {"passed": True, "generation6": "absent", "prior": proofs, "cross": cross}
 
 
@@ -248,8 +252,35 @@ def code_hashes() -> dict[str, str]:
     }
 
 
+def _frozen_candidate_binding(output: Path) -> dict:
+    identity_path = output / "candidate-identity.json"
+    seal_path = output / "candidate-identity.seal.json"
+    if not identity_path.is_file() or not seal_path.is_file():
+        raise RuntimeError("N9 frozen candidate identity is missing")
+    identity = json.loads(identity_path.read_text(encoding="utf-8"))
+    seal = json.loads(seal_path.read_text(encoding="utf-8"))
+    if seal.get("identity_sha256") != _sha256(identity_path):
+        raise RuntimeError("N9 frozen candidate identity digest mismatch")
+    checkpoints = identity.get("checkpoints") or []
+    for row in checkpoints:
+        path = output / str(row.get("path", ""))
+        if (
+            not path.is_file()
+            or path.parent.resolve() != output.resolve()
+            or row.get("bytes") != path.stat().st_size
+            or row.get("sha256") != _sha256(path)
+        ):
+            raise RuntimeError("N9 frozen checkpoint binding changed")
+    return {
+        "identity_sha256": _sha256(identity_path),
+        "checkpoints": checkpoints,
+        "mechanism_report_sha256": identity.get("mechanism_report_sha256"),
+        "protected_model_code_sha256": identity.get("protected_model_code_sha256"),
+    }
+
+
 def canonical_bindings(output: Path, n8_output: Path) -> dict:
-    identity = verify_identity(output, n8_output)
+    del n8_output
     n5_output = output.parent / "n5-affinity-graph"
     n7_output = output.parent / "n7-morph-affinity"
     prior = {}
@@ -264,11 +295,26 @@ def canonical_bindings(output: Path, n8_output: Path) -> dict:
         if seal.get("state") != "sealed-unspent":
             raise RuntimeError("N7 surfaces must remain sealed-unspent")
         prior[surface] = {key: _sha256(path) for key, path in names.items()}
+    aborted = {}
+    for name in (
+        "development-g9.manifest.json",
+        "development-g9.seal.json",
+        "development-g9.npz.age",
+        "confirmation-g10.manifest.json",
+        "confirmation-g10.seal.json",
+        "confirmation-g10.npz.age",
+    ):
+        path = output / name
+        if not path.is_file():
+            raise RuntimeError("N9 aborted protected evidence is missing")
+        aborted[name] = _sha256(path)
     return {
-        "candidate_identity_sha256": _sha256(output / "candidate-identity.json"),
-        "candidate_checkpoints": identity["checkpoints"],
-        "comparators": comparator_bindings(n5_output),
+        "candidate": _frozen_candidate_binding(output),
+        "n5": canonical_n5_binding(n5_output),
+        "comparators": canonical_comparator_bindings(),
+        "execution_closure_sha256": execution_closure_hashes(),
         "n7_sealed_unspent_commitments": prior,
+        "aborted_generation9_10_sha256": aborted,
     }
 
 
@@ -297,7 +343,7 @@ def _create_surfaces(
         if not recipients[surface]:
             raise RuntimeError(f"{SURFACES[surface]['recipient_env']} is required")
     if recipients["development"] == recipients["confirmation"]:
-        raise RuntimeError("generation 9 and 10 require distinct age recipients")
+        raise RuntimeError("generation 11 and 12 require distinct age recipients")
     manifests = {}
     for surface in SURFACES:
         other = "confirmation" if surface == "development" else "development"

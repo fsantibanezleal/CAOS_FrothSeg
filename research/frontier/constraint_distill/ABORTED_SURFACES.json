@@ -1,0 +1,23 @@
+{
+  "schema": "frothseg.constraint-distill-aborted-surfaces/v1",
+  "reason": "Dynamic verification initialized CUDA before fresh N1 field preparation. The defect was found by an unprotected two-case smoke before either protected surface was burned or opened.",
+  "accessed": false,
+  "burn_claims_created": false,
+  "surfaces": {
+    "generation9": {
+      "state": "sealed-unspent-aborted",
+      "archive_bytes": 9830938,
+      "archive_sha256": "8727d154650149d1ae9b2e42f2d3629090146548be397eea2f8974b872883cda",
+      "manifest_sha256": "957bab0cc2654357e044ceb7c50681e5c715a405a39925d73bade6b2789a31f6",
+      "seal_sha256": "ceedcb20bf42d6e6f7f4df34d80b497fde85e694c8a56a385153ac9bb150b820"
+    },
+    "generation10": {
+      "state": "sealed-unspent-aborted",
+      "archive_bytes": 9817524,
+      "archive_sha256": "cc3bd5bfb4275ede07c6b9e22386ab1a66a97494665a77f7459810524ee11059",
+      "manifest_sha256": "bdd746d9342bdb312ca4bbaf1fd307cbec91208d622dffdc7e1f8d192c728257",
+      "seal_sha256": "93b5d6b0ed167d5695c35a3ac15375e4d950fdb0526384dfa7b9ae6a396032ae"
+    }
+  },
+  "replacement": "Fresh generation 11 development and generation 12 confirmation under distinct new identities after a committed CPU-only binding correction."
+}
