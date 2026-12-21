@@ -57,6 +57,18 @@
     ],
     "BS-3": [
       "01-froth-evidence/04-lamellastar-evidence.ipynb"
+    ],
+    "BS-4": [
+      "01-froth-evidence/04-lamellastar-evidence.ipynb"
+    ],
+    "BS-5": [
+      "01-froth-evidence/04-lamellastar-evidence.ipynb"
+    ],
+    "BS-6": [
+      "01-froth-evidence/04-lamellastar-evidence.ipynb"
+    ],
+    "BS-7": [
+      "01-froth-evidence/04-lamellastar-evidence.ipynb"
     ]
   },
   "contracts": {
@@ -71,6 +83,10 @@
     ]
   },
   "stages": {
+    "ingest": [
+      "01-froth-evidence/01-from-frame-to-instances.ipynb",
+      "01-froth-evidence/04-lamellastar-evidence.ipynb"
+    ],
     "generate": [
       "01-froth-evidence/02-watershed-separation.ipynb",
       "01-froth-evidence/03-published-method-comparison.ipynb"
@@ -94,6 +110,10 @@
     "evaluate": [
       "01-froth-evidence/02-watershed-separation.ipynb",
       "01-froth-evidence/03-published-method-comparison.ipynb"
+    ],
+    "benchmark": [
+      "01-froth-evidence/03-published-method-comparison.ipynb",
+      "01-froth-evidence/04-lamellastar-evidence.ipynb"
     ],
     "export": [
       "01-froth-evidence/02-watershed-separation.ipynb",

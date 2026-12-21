@@ -261,7 +261,7 @@ Since the exact-boundary indicator equals zero, $A_O=0$ regardless of AP and top
 
 This early stop is a scientific result rather than a missing implementation step. Expensive training was conditional on evidence that an idealized version of the proposed signal could satisfy the intended claims. That condition failed. Spending GPU time afterward would have violated the preregistration and could not repair the logical absence of mechanism headroom. The stop also prevents research momentum from consuming protected surfaces merely because infrastructure exists. Compute availability is not permission to bypass a failed clause.
 
-The fresh confirmation surface was designed as a one-use independent generation with encrypted archive handling and an atomic access ledger. It remains sealed and unopened because the prerequisite chain never reached confirmation. Its cases, appearances, metrics, and outcomes have not been used to choose the detail head, thresholds, or narrative. The access entitlement is not burned by describing the protocol. A future candidate cannot inherit that entitlement automatically; it must establish a new preregistered identity and satisfy every earlier gate before guarded confirmation execution can occur.
+The fresh confirmation surface was designed as a one-use independent generation with encrypted archive handling and an atomic access record. It remains sealed and unopened because the prerequisite chain never reached confirmation. Its cases, appearances, metrics, and outcomes have not been used to choose the detail head, thresholds, or narrative. The access entitlement is not burned by describing the protocol. A future candidate cannot inherit that entitlement automatically; it must establish a new preregistered identity and satisfy every earlier gate before guarded confirmation execution can occur.
 
 Retained evidence includes the comparator manifest and hashes, oracle configuration, calibration-case identities, paired per-case metrics, common failure accounting, clause evaluation, code identity, environment, and terminal stop record. The absence of a model checkpoint is expected and meaningful. No promoted model release, browser engine, or registry row is created. Documentation can name the mechanism and report its negative study, but it must not create a filesystem-shaped promise that an admitted release exists. Artifact cataloging therefore distinguishes protocol evidence under the governed training root from promoted model assets in the repository.
 
@@ -275,11 +275,338 @@ The product-language consequence is direct. LamellaRefine is not an accepted met
 
 The final result narrows the next research question. Local seam information can alter overlap and selected topology, yet perfect seam substitution did not meet the exact boundary margin under the frozen reference decoder. A future approach must explain why it should improve precise boundary placement, not merely repeat a residual head with more epochs. Until such a candidate is preregistered and independently admitted, LamellaStar remains the pinned research reference, the generation-3 confirmation surface remains sealed, and no claim of superiority or field readiness is supported.
 
-This decision also protects model identity. Had training proceeded, each seed would have required its own checkpoint, optimizer history, calibration result, and terminal evidence, followed by a frozen candidate manifest before protected evaluation. None of those downstream objects exists, and documentation must not imply otherwise. The only executed identity is the oracle transaction bound to its comparator, calibration representatives, code, and clause results. A later model cannot adopt the LamellaRefine name and claim continuity while changing the target, residual channels, decoder, or margins; those changes define a new candidate and evidentiary lineage.
+This decision also protects model identity. Had training proceeded, each seed would have required its own checkpoint, optimizer history, calibration result, and terminal evidence, followed by an immutable model manifest before protected evaluation. None of those downstream objects exists, and documentation must not imply otherwise. The only executed identity is the oracle transaction bound to its comparator, calibration representatives, code, and clause results. A later model cannot adopt the LamellaRefine name and claim continuity while changing the target, residual channels, decoder, or margins; those changes define a new candidate and evidentiary lineage.
 
 The negative oracle is nevertheless reproducible and useful. A verifier can reconstruct the exact seam target on admitted calibration labels, run pinned comparator fields through the declared substitution, retain common failures, and recover the paired AP, topology, and boundary decisions. Successful reproduction confirms the stopping logic, not a deployable segmentation score. This is the proper role for privileged counterfactuals: they can reject an implausible training program cheaply and transparently while remaining outside method catalogs, release assets, and authentic-domain claims.
 
 Accordingly, the study closes with a verified negative decision, not an unfinished promise. Its evidence is sufficient to audit the gate and insufficient to advertise a trained method, exactly as the preregistration intended.
+
+The LamellaRefine stop did not justify abandoning instance-aware representation. It instead narrowed the question: an exact seam substitution could change overlap and topology without meeting the exact-boundary requirement, so a successor needed to encode ownership rather than merely sharpen one boundary channel. Three later studies and one feasibility stop followed that logic. InstanceVector tested centroid-relative ownership with exact targets before training. AffinityGraph replaced global centres with local same-instance edges and proceeded through GPU training to development. AffinityGuard tested whether case selection alone could preserve the learned graph's gains. MorphAffinity expanded the selector with a mask-changing consensus repair and a native Cellpose-SAM arm. Each study had a frozen hypothesis, a declared stopping rule, and candidate-owned protected evidence. None was admitted.
+
+\section{InstanceVector: exact ownership fields do not survive the fixed assignment}
+\label{sec:paper-instance-vector}
+InstanceVector proposed five outputs: foreground, horizontal and vertical displacement to the instance centroid, signed boundary distance, and centre confidence. For a pixel $p$ in instance $k$ with centroid $c_k$, the ideal displacement field was
+\begin{equation}
+\mathbf{v}^{*}(p)=\operatorname{clip}\left(\frac{c_k-p}{96},-1,1\right).
+\label{eq:paper-instance-vector}
+\end{equation}
+These fields can distinguish two touching objects even when their semantic foreground probability is identical. The fixed decoder, however, still had to turn continuous fields into discrete centres, suppress nearby markers, partition foreground, remove small regions, and relabel surviving instances. The preregistered mechanism oracle supplied exact versions of all targets on one appearance from each of 32 calibration groups. It therefore tested the most favorable representation-and-decoder combination before any learning error, accelerator state, or checkpoint choice could intervene.
+
+The oracle was decisively negative. Mean AP was 0.21946875 against the frozen LamellaStar value 0.53165625, so
+\begin{equation}
+\Delta\mathrm{AP}_{\mathrm{IV}}=-0.31218750.
+\label{eq:paper-instance-vector-ap}
+\end{equation}
+Exact-boundary F decreased from 0.62330625 to 0.542428125. Relative $d_{32}$ error rose from 0.0272625 to 0.494175, BSD Wasserstein distance rose from 0.75178125 to 3.1704375, fine-froth mean merges rose from 65.5 to 108, and coarse-froth mean splits rose from 6.5 to 9. All six clauses failed. This pattern shows that the decoder did not merely lose a small overlap margin; it damaged both topology and population geometry despite receiving privileged exact targets.
+
+The likely mechanism is a mismatch between global centroid vectors and visible froth geometry. Edge-clipped, elongated, and locally concave supports do not provide a unique stable centre in the portion visible to the camera. The continuous vector field can be exact under its definition while its gradients and centre peaks remain unsuitable for a watershed marker policy. Threshold interactions then amplify the mismatch. Because the exact-target upper bound failed, training a network to approximate those fields had no registered path to success. The study stopped before CUDA, training, validation, development, test, reserve, or confirmation access. The already sealed generation-4 archive remains unopened and candidate-owned. This is a completed mechanism rejection, not missing model work.
+
+The signed-distance target was intended to stabilize assignment where centroid directions changed rapidly. For instance support $S_k$ and its boundary $\partial S_k$, the normalized field was defined by the closest-boundary distance with an inside/outside sign,
+\begin{equation}
+d^{*}(p)=
+\begin{cases}
++\operatorname{dist}(p,\partial S_k)/d_{\max}, & p\in S_k,\\
+-\operatorname{dist}(p,\cup_k\partial S_k)/d_{\max}, & p\notin\cup_k S_k,
+\end{cases}
+\label{eq:paper-instance-signed-distance}
+\end{equation}
+with clipping to the decoder's bounded range. Centre confidence used a compact Gaussian response around each centroid,
+\begin{equation}
+h^{*}(p)=\max_k\exp\left(-\frac{\|p-c_k\|_2^2}{2\sigma_c^2}\right),
+\label{eq:paper-instance-centre}
+\end{equation}
+so the oracle supplied ideal marker evidence rather than extracting centroids from noisy vectors alone. These definitions made the pre-GPU test generous: every target was computed from exact instance labels, the reference image fields remained fixed, and the decoder received no estimation noise.
+
+Had the oracle passed, the registered training objective would have combined foreground classification, masked vector regression, signed-distance regression, centre confidence, and vector-gradient consistency. In compact form,
+\begin{equation}
+\mathcal{L}_{\mathrm{IV}}=\mathcal{L}_{\mathrm{fg}}+4\mathcal{L}_{\mathrm{vec}}
++2\mathcal{L}_{\mathrm{sd}}+2\mathcal{L}_{\mathrm{ctr}}+\mathcal{L}_{\nabla\mathrm{vec}}.
+\label{eq:paper-instance-loss}
+\end{equation}
+The weights, three-level residual encoder-decoder, 32 base channels, AdamW optimizer, deterministic epoch order, and first-epoch tie rule were all frozen before the oracle. Recording those downstream choices matters even though training did not begin: it proves that the oracle was testing a concrete executable hypothesis rather than an underspecified idea that could be revised until it passed.
+
+The decoder contract was equally specific. Foreground thresholds were restricted to 0.5 and 0.6; centre confidence to 0.10, 0.15, or 0.20; boundary magnitude to 0.10 or 0.20; centre distance to two or three pixels; displacement-gradient threshold to 0.20 or 0.30; and minimum instance area to five or eight pixels. Lexicographic order resolved metric ties. Exact oracle targets were evaluated across that complete grid, so the negative result cannot be attributed to one arbitrary threshold. Conversely, the grid is part of the stopped identity: adding a different marker extractor or a larger suppression sweep after seeing the result would create a new method, not repair this experiment.
+
+The admission statistic treated every scientific obligation as a necessary condition,
+\begin{equation}
+A_{\mathrm{IV}}=\mathbb{1}[\Delta\mathrm{AP}>0.05]
+\mathbb{1}[\Delta F_{\partial}\geq0]
+\mathbb{1}[\Delta m_{\mathrm{fine}}<0]
+\mathbb{1}[\Delta s_{\mathrm{coarse}}<0]
+\mathbb{1}[\Delta e_{32}\leq0]
+\mathbb{1}[\Delta W_{1}\leq0].
+\label{eq:paper-instance-admission}
+\end{equation}
+All six factors were zero. The large AP deficit rules out an interpretation based on a marginal tolerance choice, while the directionally consistent topology and morphometry failures show that the representation did not preserve the intended bubble population. Reporting the complete clause vector avoids the common error of calling a mechanism promising because one visual contour appears interpretable.
+
+Two diagnostic facts are especially important. First, exact vector targets can encode object identity continuously while the discrete decoder still produces the wrong number of objects. Centre suppression and watershed flooding are non-smooth operations: a small change in peak topology can create or delete a marker, and that discrete event affects an entire basin. Second, centroid geometry is not intrinsic to the visible lamella network. An edge-truncated bubble may have its true centroid outside the frame, and a deformed cap can contain several visually plausible centre regions. The oracle therefore exposed a structural dependency between target definition and object geometry that additional epochs would not remove.
+
+The protocol used group representatives rather than arbitrary image rows. One appearance from each of 32 calibration groups prevented repeated rendering of one geometry from inflating confidence. The same failure-row implementation retained malformed or empty predictions with finite penalties instead of dropping them. Reference fields, oracle targets, decoded labels, and metrics were bound to source and code hashes in the external evidence record. These controls make the negative result reproducible: an auditor can rebuild the exact targets and decoder decisions without decrypting generation 4 or trusting a screenshot.
+
+Stopping also protected later inference claims. No checkpoint, calibration release, model registry entry, web replay artifact, or live selector option exists for InstanceVector. Its absence from the product controls is not a documentation omission. The only admissible public statement is that the exact-target mechanism failed under the frozen synthetic calibration protocol. A future approach might use embedding clustering, learned seed grouping, or a topology-aware vector integration scheme, but it must declare how that mechanism resolves edge truncation and non-convex support before receiving a new identity and fresh evidence.
+
+The broader lesson is that a representation should be judged together with the assignment operator that consumes it. Exact supervision is not a guarantee of exact instances when the decoder performs thresholding, nonmaximum suppression, graph construction, or watershed. Pre-GPU mechanism gates make that interaction visible before optimization obscures it. In this case the gate saved three planned 100-epoch runs and kept protected surfaces closed while still yielding a falsifiable result about centroid-relative ownership in froth imagery.
+
+Several alternative explanations were excluded by the oracle design. Optimization instability cannot explain the outcome because no network was trained. Model capacity cannot explain it because the decoder received exact target arrays rather than predicted arrays. Split leakage cannot explain it because the oracle used fixed calibration representatives and never read validation or protected confirmation. A malformed comparator cannot explain it because the frozen LamellaStar fields and metrics were verified before substitution. The remaining object of inference is therefore narrow: under the declared target definitions, parameter grid, and assignment operator, even ideal signals failed to preserve the required instance population.
+
+The error directions also argue against a single bad threshold. A centre threshold that was too permissive might explain excessive splits, while an overly strict threshold might explain merges, but the selected grid already crossed both centre and foreground alternatives. Meanwhile AP, exact boundary, $d_{32}$, BSD, fine merges, and coarse splits all moved in the wrong direction relative to the reference. A threshold explanation would need to reverse six observables simultaneously without changing the registered representation. The complete grid found no such setting, which is why the terminal record reports a mechanism null rather than a calibration miss.
+
+Visible-centroid ambiguity is especially severe near image boundaries. The ground-truth instance may extend outside the field, so the centroid computed from the visible support differs from the physical bubble centre and can move sharply as framing changes. Two appearances of one latent geometry can therefore induce materially different target vectors at the crop. A network could learn the defined visible centroid, but the downstream markers would still be sensitive to acquisition framing. This threatens condition stability and explains why edge-aware grouping must be part of any successor rather than an afterthought.
+
+The negative result does not imply that displacement representations are universally ineffective. They have succeeded in domains where object interiors, centres, and boundaries obey different geometry and where the decoder is co-designed with the target. The claim here is limited to this froth generator, these exact fields, and this fixed marker-and-watershed assignment. Scientific usefulness comes from that specificity: future work can change one premise explicitly and test whether the failure mechanism disappears, rather than citing a generic success elsewhere as evidence that this implementation should have trained.
+
+Population preservation gave the gate practical meaning. If only AP had been required, an oracle might be judged on overlap while concealing severe diameter bias. The observed $d_{32}$ error of 0.494175 would make the derived process signal unusable relative to the 0.0272625 reference error. BSD distance above 3.17 likewise indicates a distributional shift, not a small contour perturbation. The topology counters show how that shift arose: more merges inflate large objects and more splits populate the fine tail. These connected diagnostics justify the decision better than any one failed scalar.
+
+Finally, the stop protects publication language. InstanceVector may be discussed as a tested ownership representation and its exact-target failure may guide research. It may not be called a trained model, an available engine, or a method that underperformed on a protected test. The correct nouns are mechanism study, oracle, calibration representatives, and unopened confirmation. Keeping those distinctions stable across code, manuscripts, notebooks, and the companion site prevents implementation completeness from being confused with scientific admission.
+
+This boundary remains essential for every later comparison.
+
+\section{AffinityGraph: local ownership improves AP but distorts population evidence}
+\label{sec:paper-affinity-graph}
+AffinityGraph removed centre estimation and predicted local right and down same-instance relations. For adjacent pixels $p$ and $q$, the exact target was
+\begin{equation}
+a^{*}_{pq}=\mathbb{1}[Y(p)=Y(q)\land Y(p)>0].
+\label{eq:paper-affinity-target}
+\end{equation}
+Thresholded affinities form an undirected pixel graph whose connected components define instances. The exact-target oracle passed all six clauses, so three deterministic GPU members trained for 100 epochs each. This ordering separates two questions cleanly: the oracle established that the representation and decoder could express the required result, while training and development tested whether the image-conditioned model could predict those relations robustly.
+
+Development AP was 0.57609375, compared with 0.52403125 for LamellaStar and 0.508875 for Cellpose-SAM. Paired improvements were 0.0520625 and 0.06721875, with grouped-bootstrap lower bounds 0.04265546875 and 0.058234375. Exact-boundary F rose to 0.8259953125 and fine-froth mean merges fell to 50.0. Those gains confirm that local affinities captured valuable seam structure. Yet relative $d_{32}$ error increased to 0.27648125 and BSD distance to 1.538171875. Coarse-froth splits averaged 0.5, which was much better than LamellaStar's 7.0 but worse than Cellpose-SAM's 0.0. Registered condition floors also failed.
+
+The admission rule was intentionally conjunctive:
+\begin{equation}
+A_{\mathrm{AG}}=\mathbb{1}[\Delta\mathrm{AP}>0.03744]
+\prod_{j\in\mathcal{P}}\mathbb{1}[g_j\geq0],
+\label{eq:paper-affinity-admission}
+\end{equation}
+where $\mathcal{P}$ includes boundary, morphometry, distribution, topology, condition, completeness, and paired-interval preservation. The AP term equaled one, but the full product equaled zero. This is not an overly conservative reading of a leaderboard. FrothSeg is intended to support bubble-size and population analysis, so a decoder that improves matching while shifting $d_{32}$ and the size distribution does not preserve the measurement task. Generation 5 remains sealed-unspent because development never authorized confirmation. The trained checkpoints and positive AP result are retained, but AffinityGraph is not promoted as an accepted product method.
+
+The graph decoder makes ownership explicit. Let $V=\{p:\sigma(z_f(p))\geq\tau_f\}$ be admitted foreground pixels and let $N(p)$ contain the represented right and lower neighbors. The retained edge set is
+\begin{equation}
+E=\{(p,q):p,q\in V,\ q\in N(p),\ \sigma(z_{pq})\geq\tau_a\},
+\label{eq:paper-affinity-graph}
+\end{equation}
+and the label image is the connected-component index of $G=(V,E)$ after minimum-area filtering. This construction is permutation invariant with respect to instance identifiers and does not assume a maximum object count. It also turns isolated false-negative edges into cuts that fragment one coarse bubble, while isolated false-positive edges merge fine neighbors. The observed development topology therefore follows directly from local classification errors rather than from an opaque proposal stage.
+
+Training used a three-head residual encoder-decoder with foreground, right-affinity, and down-affinity logits. The five inputs were grayscale plus the four frozen LamellaStar ensemble fields; no LamellaStar parameter changed. The registered objective was
+\begin{equation}
+\mathcal{L}_{\mathrm{AG}}=\mathcal{L}_{\mathrm{BCE}}(z_f,y_f)
++4\!\sum_{d\in\{r,b\}}\mathcal{L}_{\mathrm{BCE}}(z_d,a_d^{*})
++\mathcal{L}_{\mathrm{consistency}},
+\label{eq:paper-affinity-loss}
+\end{equation}
+where the consistency term penalized high affinity across foreground transitions and low affinity inside an instance. AdamW, learning rate $2\times10^{-4}$, weight decay $10^{-4}$, batch size eight, deterministic epoch order, and composite validation-loss checkpoint selection were fixed. The first epoch won an exact tie, preventing checkpoint choice from reading later evidence opportunistically.
+
+The exact-target oracle established a meaningful upper bound before training. It used one appearance from each of 32 calibration groups and substituted exact foreground and local affinities into the same decoder. Passing AP, boundary, topology, $d_{32}$, and BSD clauses showed that the representation could express a satisfactory partition when its edges were correct. That result authorized compute; it did not predict that image-conditioned affinities would preserve every observable. The distinction between expressivity and learnability is visible here: the oracle passed, the learned model improved several metrics, and the final preservation conjunction still failed.
+
+The ensemble averaged member logits before thresholding rather than voting over completed label maps. If $z^{(s)}$ denotes the selected checkpoint output for seed $s$, inference used
+\begin{equation}
+\bar z=\frac{1}{3}\sum_{s=1}^{3}z^{(s)},\qquad
+\hat Y=\operatorname{CC}\!\left(\bar z_f,\bar z_r,\bar z_b;\tau_f,\tau_a,n_{\min}\right).
+\label{eq:paper-affinity-ensemble}
+\end{equation}
+This choice preserves calibrated probability evidence but keeps the decoder discontinuity after aggregation. It also binds the scientific identity to all three checkpoints. A one-member browser approximation or majority vote over labels would be a different method unless parity were demonstrated on declared fixtures.
+
+The paired development analysis resampled latent groups rather than treating appearances as independent. For metric $Q$, the observed difference and bootstrap interval were based on shared cases,
+\begin{equation}
+\Delta_Q=\frac{1}{N}\sum_{i=1}^{N}\left(Q_i^{\mathrm{AG}}-Q_i^{\mathrm{comp}}\right),
+\qquad [L_Q,U_Q]=\operatorname{Boot}_{0.95}^{\mathrm{group}}(\Delta_Q).
+\label{eq:paper-affinity-bootstrap}
+\end{equation}
+The positive AP lower bounds show that the improvement was not created by a few duplicated appearances. They do not waive preservation factors, because those factors answer different questions. AP measures matched overlap; $d_{32}$ and Wasserstein distance measure the population extracted from objects; merge and split counts describe topology; condition floors prevent a favorable average from hiding a known failure regime.
+
+The morphometry failure follows from Sauter weighting. Because $d_{32}=\sum_j d_j^3/\sum_j d_j^2$, a split replaces one large diameter by several smaller terms and a merge creates an oversized term with disproportionate cubic weight. Local affinity errors can therefore produce a large $d_{32}$ change even when most foreground pixels and many object matches remain correct. BSD distance reacts across the full empirical diameter distribution and exposed a broader shift than one scalar diameter. These metrics are not redundant with AP and should not be optimized away.
+
+Condition-floor failures add another layer. The model learned from a synthetic working distribution with fixed rendering families, while validation included glare, motion, defocus, microbubble clouds, coarse froth, and compound regimes. A mean improvement can coexist with a large negative difference on one condition when edge confidence depends on contrast or scale. The registered floor of minus 0.05 AP limited that trade and prevented a candidate from claiming general improvement by sacrificing an operationally meaningful regime.
+
+Compute evidence was retained because the study actually trained. Each seed has a selected checkpoint, optimizer and scheduler recovery state, epoch trace, CUDA environment, peak-memory record, and run seal. The candidate identity binds these with the decoder and calibration. Development output retains all 64 finite rows, comparator rows, paired differences, and clause decisions. Confirmation generation 5 remains encrypted and sealed-unspent. That division lets an auditor reproduce training or arithmetic without converting the unopened surface into a shared test set.
+
+AffinityGraph supplies useful negative knowledge at several levels. Local ownership is more expressive than centroid vectors under the fixed decoder; learned affinities improve AP, exact boundary placement, and fine-froth merging; and whole-image graph decoding still corrupts size evidence and coarse topology. The proper successor must control where and how those edges alter instances. It cannot merely add epochs, choose the best condition after the fact, or relabel positive AP as admission. Retained checkpoints are research inputs for a separately preregistered mechanism, not an accepted product release.
+
+The development result also separates boundary evidence from morphometric fidelity. Exact-boundary F rewards alignment of predicted and true boundary pixels, and the affinity model improved it markedly. Yet a small number of topological cuts can divide a large object while leaving most local boundary pixels plausible. Conversely, one false bridge can merge two objects along a short seam while preserving the outer contour. Boundary F therefore describes geometric placement but not object-count conservation. The paired use of topology counters and size-distribution metrics is what reveals those sparse but consequential graph errors.
+
+Calibration cannot solve this structural issue by choosing a higher edge threshold alone. Raising $\tau_a$ removes uncertain positive edges and tends to increase splits; lowering it admits more edges and tends to increase merges. Minimum-area filtering can suppress tiny fragments but also removes legitimate microbubbles. Foreground threshold changes support and hence both edge availability and diameter. The frozen grid identified the best AP trade, but no scalar setting guarantees both coarse connectivity and fine separation across all conditions. A successor needs contextual or arm-specific risk, not simply a wider sweep over the same monotone controls.
+
+Ensemble averaging reduced seed noise but did not eliminate representation bias. All three members shared the architecture, inputs, targets, loss, renderer, and decoder, so they could agree on the same condition-dependent mistake. The positive paired interval measures case-level AP improvement of the frozen ensemble; it is not evidence that uncertainty has vanished. The candidate identity retains seed membership precisely because replacing the ensemble with one favorable member would alter both prediction and variability. Any future use of the checkpoints must keep that lineage visible.
+
+The result was also protected against denominator manipulation. Every required validation case produced a scored row or a finite failure row. Condition summaries used the same case population for the candidate and both comparators. No empty output, CUDA exception, or malformed label could disappear from the mean. This matters for a graph decoder because component explosions and empty foreground are plausible failure modes. The retained zero failure count makes the observed preservation failures scientific outcomes rather than artifacts of incomplete execution.
+
+The unopened generation-5 surface preserves an independent question that AffinityGraph never earned permission to ask. A later candidate cannot claim it merely because it reuses AffinityGraph checkpoints; candidate ownership includes the mechanism, decoder, calibration, and admission chain. Reusing the ciphertext after inspecting development would blur stopping boundaries and permit iterative tuning against a nominal confirmation generation. The protocol instead requires a successor to use fresh evidence, even if some frozen arms are shared.
+
+For application design, AffinityGraph belongs in research documentation and offline tooling, not the accepted web selector. The trained model can be reproduced, ablated, and inspected because its checkpoints exist, but the product must not present its development AP without adjacent preservation failures. If a methodology page shows the gain, it should show $d_{32}$, BSD, coarse splits, condition floors, and confirmation state in the same evidentiary context. That placement turns a seemingly strong score into the accurate lesson: local affinity is useful evidence that still requires a safer decision mechanism.
+
+The study thus motivates selective combination without pre-approving one. It establishes valuable candidate fields and an executable decoder, but it does not establish that confidence can identify safe cases. That hypothesis must be tested independently. AffinityGuard attempted the simplest whole-mask selector and was rejected by feasibility; MorphAffinity later expanded the action space. The chronological relationship is scientific, not promotional: each successor responds to a measured failure while the prior null remains immutable.
+
+\section{AffinityGuard: a selector cannot repair a failure absent from both arms}
+\label{sec:paper-affinity-guard}
+AffinityGuard proposed a truth-free case gate over native LamellaStar and frozen AffinityGraph. It measured count disagreement, predicted $d_{32}$ disagreement, and foreground IoU:
+\begin{equation}
+r_n=\frac{|n_A-n_L|}{\max(n_L,1)},\quad
+r_{32}=\frac{|d_{32,A}-d_{32,L}|}{\max(d_{32,L},10^{-6})},\quad
+J=\frac{|F_A\cap F_L|}{|F_A\cup F_L|}.
+\label{eq:paper-guard-features}
+\end{equation}
+The learned graph would be selected only when its count did not decrease, both ratios stayed below calibrated thresholds, and support IoU stayed above its threshold. Otherwise the gate returned native LamellaStar exactly. The design could choose between two existing masks but could not alter either mask.
+
+That restriction made the registered coarse-split clause impossible. On the four coarse-froth development cases, LamellaStar and AffinityGraph split counts were $(9,1)$, $(8,1)$, $(5,0)$, and $(6,0)$. Even a truth-guided oracle selector had the lower bound
+\begin{equation}
+\bar{s}_{\min}=\frac{1+1+0+0}{4}=0.5,
+\label{eq:paper-guard-bound}
+\end{equation}
+while Cellpose-SAM's required comparator mean was 0.0. Every deterministic or learned selector confined to the two arms must choose one of those observed counts per case; none can reach zero. Because admission required no worse topology than either comparator, implementation, calibration, or a protected surface could not change the outcome.
+
+The study therefore stopped before code, training, generation-6 creation, or protected evaluation. This feasibility proof is a scientific contribution because it distinguishes a model-quality problem from an action-space problem. Better confidence features cannot make a selector output a topology unavailable in both arms. A successor had to add a mask-changing operation or another native arm. Preserving this arithmetic stop prevents repeated engineering of an impossible gate and avoids consuming protected evidence merely to rediscover the same bound.
+
+The proposed decision rule was fully specified before the bound was checked. With count threshold $\tau_n$, diameter threshold $\tau_{32}$, and support threshold $\tau_J$, the graph arm would be chosen only when
+\begin{equation}
+g(x)=\mathbb{1}[n_A\geq n_L]\mathbb{1}[r_n\leq\tau_n]
+\mathbb{1}[r_{32}\leq\tau_{32}]\mathbb{1}[J\geq\tau_J],
+\label{eq:paper-guard-rule}
+\end{equation}
+and the output was $\hat Y=g(x)\hat Y_A+(1-g(x))\hat Y_L$ in the sense of whole-mask selection. The grid contained 48 threshold triples. Calibration would have required AP above LamellaStar by more than 0.03, non-worse exact boundary, $d_{32}$, BSD, fine merges and coarse splits, and no condition loss below minus 0.05 AP. A null would have stopped before development.
+
+Whole-mask selection has a simple attainable-set geometry. For case $i$ and observable $q$, every selector output lies in
+\begin{equation}
+\mathcal{Q}_i=\{q(\hat Y_{L,i}),q(\hat Y_{A,i})\},
+\qquad q(\hat Y_{g,i})\in\mathcal{Q}_i.
+\label{eq:paper-guard-attainable}
+\end{equation}
+For a metric minimized case by case, an oracle selector lower bound is the mean of the per-case minima. Any truth-free selector is at least as large. This bound requires no assumption about feature quality, classifier capacity, or calibration sample size. It is therefore stronger than a failed trained gate: it shows that the registered output family itself excludes the required result.
+
+The coarse-split requirement was aggregate rather than per-case, but the same reasoning applies because the mean is separable,
+\begin{equation}
+\inf_g\frac{1}{N_c}\sum_{i=1}^{N_c}s(\hat Y_{g,i})
+=\frac{1}{N_c}\sum_{i=1}^{N_c}\min\{s(\hat Y_{L,i}),s(\hat Y_{A,i})\}=0.5.
+\label{eq:paper-guard-oracle}
+\end{equation}
+The comparator requirement was zero. No randomization helps because expected selection remains a convex combination of the same nonnegative counts and cannot fall below the pointwise minimum. A learned router could choose the better arm perfectly and would still fail. This is why generating an encrypted confirmation surface or tuning the 48 configurations would have been scientifically unjustified.
+
+The preservation conjunction can be viewed as a feasible set in metric space,
+\begin{equation}
+\mathcal{F}=\{y:\mathrm{AP}(y)>\mathrm{AP}_{\max}+0.03744,
+\ F_{\partial}(y)\geq F_{\partial,\max},
+\ e_{32}(y)\leq e_{32,\min},
+\ W_1(y)\leq W_{1,\min},
+\ m(y)\leq m_{\min},\ s(y)\leq s_{\min}\}.
+\label{eq:paper-guard-feasible}
+\end{equation}
+AffinityGuard's output family did not intersect $\mathcal{F}$ because its minimum attainable coarse-split coordinate was 0.5 while the feasible maximum was 0.0. Framing the result this way separates the impossible constraint from thresholds that might still be calibrated for other objectives.
+
+The truth-free features were nevertheless well motivated. Count disagreement detects obvious fragmentation or merging, predicted $d_{32}$ disagreement detects a population-scale shift, and union IoU detects large support changes. Requiring graph count not to fall below LamellaStar targeted the learned arm's intended split correction. These features could have controlled some morphometry failures. They could not distinguish whether the remaining single split on two coarse cases should be merged, because neither output provided the correct zero-split alternative. Confidence measures describe the available actions; they do not create a new action.
+
+This distinction prevents a common misuse of selective prediction. Abstention or fallback can improve reliability when the fallback satisfies the required property on cases where the primary model fails. It cannot guarantee a property violated by every arm. The same limitation applies to mixture-of-experts systems whose gating network is evaluated without considering the experts' attainable outputs. Before training a sophisticated router, an oracle allocation should test whether some assignment of existing arms meets the registered aggregate constraints.
+
+The protocol correctly ordered that feasibility check before implementation. No source file, checkpoint, calibration result, generation plan, age identity, or protected archive was needed to establish the bound. The compact result retains the four split-count pairs and decision. This minimized both compute and information exposure. It also avoids creating an unused generation-6 surface that later work might be tempted to repurpose after its candidate failed.
+
+Reproducibility is arithmetic rather than infrastructure-heavy. An auditor verifies the frozen LamellaStar and AffinityGraph development rows, extracts the four coarse-froth split counts, recomputes the pointwise minima and their mean, and compares 0.5 with the Cellpose-SAM mean 0.0. No GPU, private key, stochastic bootstrap, or model inference is required. If any source row or comparator identity changes, the proof belongs to a new candidate and must not overwrite this result.
+
+The negative finding directed the next design change precisely. A viable successor needed either Cellpose-SAM as an additional native output or a transformation that could merge AffinityGraph fragments. It also had to retain truth-free selection because ground-truth metrics are unavailable on new images. MorphAffinity supplied both changes. That progression illustrates disciplined method development: a failed bound alters the action space, not merely the gating architecture, and the prior impossibility result remains visible rather than disappearing behind the successor.
+
+AffinityGuard is therefore neither an accepted method nor an unimplemented promise. It is a closed design-feasibility study with a proven incompatibility between its two-arm action set and its comparator-preservation specification. The product should teach this result in methodology and evidence material, but it should not show an engine selector, mask, latency, or checkpoint that does not exist. The precise absence of those artifacts is part of the scientifically correct outcome.
+
+The feasibility result depends on the registered comparator clause, so that clause deserves explicit justification. Cellpose-SAM produced zero coarse splits on the four common cases. The proposed candidate was required to be no worse than either comparator because its purpose was to retain AffinityGraph's AP gain without sacrificing the strongest observed topology. Relaxing the clause to compare only with LamellaStar would have changed the scientific question after AffinityGraph's failure became known. The zero target was therefore not an arbitrary perfection demand; it was the observed performance of a fixed native arm already present in the experiment.
+
+One might propose abstaining on the two cases whose minimum split count is one. That would not satisfy the registered complete-case contract. An abstention is a missing segmentation, not a zero-split segmentation, and failure rows remain in every denominator. Treating abstention as zero would reward absence and corrupt the topology metric. Similarly, dropping the coarse cases would alter the condition population after inspection. The arithmetic bound remains valid under the actual failure accounting, which is why it can authorize an early stop.
+
+Another apparent escape is randomized selection. If a router chooses LamellaStar with probability $p_i$ and AffinityGraph otherwise, expected splits on case $i$ equal $p_i s_{L,i}+(1-p_i)s_{A,i}$, which is bounded below by the smaller observed count. Randomness cannot create a label map with fewer components than both arms. Stochastic gating may express epistemic uncertainty, but it does not enlarge the support of possible outputs. The same reasoning rejects a soft confidence average unless it changes masks, in which case it is no longer the preregistered whole-mask selector.
+
+Feature expressiveness is likewise irrelevant to the impossibility. The proposed ratios were simple, but an unrestricted classifier using the entire image and both masks could at best identify the oracle arm per case. Because the oracle lower bound already fails, adding texture descriptors, deep embeddings, or more calibration data cannot satisfy the clause. This prevents research effort from drifting toward increasingly complex routers whose outputs remain confined to the same inadequate set.
+
+The stop also demonstrates responsible use of prior development evidence. AffinityGraph's consumed validation rows were sufficient to prove the bound because the selector's arms were exactly those frozen outputs. They were not reused as independent evidence of a new candidate's performance. No AP claim or fresh admission decision was made. The prior rows served only as a mathematical witness that the proposed action family could not meet its own specification. Any later mask-changing candidate still required fresh development evidence.
+
+From a software perspective, the absence of implementation reduces rather than weakens reproducibility. There is no ambiguity about which threshold setting, package version, or checkpoint produced a hidden score. The complete result consists of a frozen preregistration, four input pairs, one mean calculation, the comparator target, and the decision to stop. A verifier can reproduce it with basic arithmetic. Creating placeholder code or a nonfunctional web option would misrepresent the product by suggesting a method exists where only a rejected design does.
+
+The result further clarifies the difference between calibration null and design infeasibility. A calibration null means a fully defined executable family was evaluated on allowed calibration data and no configuration passed. Design infeasibility means the output family cannot satisfy a clause even under oracle choice, so calibration itself is unnecessary. AffinityGuard belongs to the second category. MorphAffinity later belongs to the first: it expanded the action family enough to make zero coarse splits attainable, ran its full grid, and then failed other preservation clauses.
+
+This progression makes the feasibility proof reusable. Before any future router study, the set of base-arm outputs can be checked against each hard constraint through an oracle allocation. If the attainable set does not intersect the preservation region, the team should add an arm or a mask-changing operator before training a gate. If it does intersect, cross-fitted routing becomes a meaningful hypothesis. This ordering saves compute, preserves protected data, and makes negative results interpretable.
+
+AffinityGuard therefore contributes a method-design test rather than a segmentation algorithm. It shows that selective prediction must be evaluated against the geometry of expert outputs, not only against anticipated classification accuracy. In the product's evidence hierarchy, that is a legitimate negative result with a precise stop state. It informs the next experiment while leaving the accepted method matrix unchanged.
+
+\section{MorphAffinity: consensus repair passes AP and coarse topology but not the full bar}
+\label{sec:paper-morph-affinity}
+MorphAffinity responded by adding both a Cellpose-guided repair and native Cellpose-SAM selection. Each AffinityGraph component $u$ was associated with the Cellpose instance $v$ having maximum overlap, with support
+\begin{equation}
+c(u,v)=\frac{|u\cap v|}{|u|}.
+\label{eq:paper-morph-containment}
+\end{equation}
+Eligible fragments mapped to the same Cellpose instance were merged by relabeling existing pixels. The repair preserved foreground support exactly; it could change instance topology but could not import Cellpose-only pixels. The selector then compared repaired AffinityGraph, raw AffinityGraph, native LamellaStar, and native Cellpose-SAM through truth-free count, predicted $d_{32}$, foreground-IoU, and containment features. Its one allowed calibration evaluated 432 configurations over all 64 fixed working-calibration cases.
+
+The best configuration achieved AP 0.594265625 versus 0.53078125 for LamellaStar and 0.515703125 for Cellpose-SAM. Its margin over the stronger comparator was
+\begin{equation}
+0.594265625-0.53078125=0.063484375>0.03.
+\label{eq:paper-morph-margin}
+\end{equation}
+Exact-boundary F was 0.7417203125 and coarse-froth mean splits were 0.0, so the repair solved the topology condition that made AffinityGuard impossible. Nevertheless, relative $d_{32}$ error was 0.0736, BSD distance was 0.707609375, fine-froth mean merges were 53.5, and the LamellaStar condition floor failed. No configuration passed every clause. The sealed result is therefore a terminal calibration null, not a selector awaiting a more favorable development set.
+
+Custody makes that conclusion enforceable. Before calibration, independent generation-7 development and generation-8 confirmation surfaces were built from operating-system cryptographic entropy, encrypted under distinct owner-held identities, and committed without public reconstructible seeds. Neither was opened. The terminal null permanently prohibits the development burn, which in turn prohibits confirmation. The full calibration report and its seal remain in governed external storage; a compact summary records the selected row, failed clauses, execution state, surface identities, and external digests. Rerunning the grid or tuning its thresholds after reading this result would define a different experiment.
+
+The repair acts only on AffinityGraph labels already supported by its foreground. Let $r(u)$ be the Cellpose instance with maximum overlap for graph component $u$. For eligible components, the repaired equivalence relation is
+\begin{equation}
+u\sim u'\iff r(u)=r(u')\land c(u,r(u))\geq\tau_c
+\land c(u',r(u'))\geq\tau_c,
+\label{eq:paper-morph-equivalence}
+\end{equation}
+and all labels in one equivalence class receive a common identifier. The support invariant is
+\begin{equation}
+\forall p:\quad \mathbb{1}[\hat Y_{\mathrm{repair}}(p)>0]
+=\mathbb{1}[\hat Y_{\mathrm{AG}}(p)>0].
+\label{eq:paper-morph-support}
+\end{equation}
+These equations isolate the contribution: Cellpose provides grouping evidence, not foreground pixels. An improvement cannot be attributed to importing a different semantic mask, while a failure can be traced to the grouping or later arm selection.
+
+For repaired and raw graph arms, selection computed a feature vector against LamellaStar and Cellpose-SAM,
+\begin{equation}
+\phi(y,z)=\left(
+\frac{|n_y-n_z|}{\max(n_z,1)},
+\frac{|d_{32,y}-d_{32,z}|}{\max(d_{32,z},10^{-6})},
+\operatorname{IoU}(F_y,F_z),
+\overline{c}(y,z)
+\right).
+\label{eq:paper-morph-features}
+\end{equation}
+Eligibility required finite values and simultaneous count, diameter, support, and containment thresholds against at least one native reference. The ordered policy tried repaired AffinityGraph, raw AffinityGraph, and then a native fallback. The fallback chose between LamellaStar and Cellpose-SAM by distance to a median predicted $d_{32}$ fixed on calibration, with LamellaStar winning exact ties. Inference or feature errors closed to LamellaStar and remained in the denominator.
+
+The calibration grid size followed directly from five independent threshold sets,
+\begin{equation}
+|\Theta|=3_{\tau_c}\times4_{\tau_n}\times4_{\tau_{32}}
+\times3_{\tau_J}\times3_{\tau_{\bar c}}=432.
+\label{eq:paper-morph-grid}
+\end{equation}
+Every configuration retained 64 candidate rows, selector decisions, comparator summaries, and all clause results. The report recomputed each summary from retained rows before sealing. It also bound the exact 64 sample identifiers and working-cache digest, preventing a fabricated calibration from substituting a different split or omitting difficult cases.
+
+The selected row reveals a real trade. Containment 0.9 demanded strong Cellpose support before merging, while 0.2 count and diameter ratios allowed moderate disagreement and support IoU 0.8 tolerated some union difference. This combination recovered coarse topology and increased AP, indicating that the consensus repair addressed the structural limitation identified by AffinityGuard. Yet the $d_{32}$ error of 0.0736 remained worse than both native comparators, and BSD 0.707609375 exceeded the better comparator. Fine-froth merges of 53.5 also exceeded the required minimum, while at least one condition violated the LamellaStar floor.
+
+Calibration admission was
+\begin{equation}
+A_{\mathrm{MA}}(\theta)=\mathbb{1}[\mathrm{AP}_{\theta}>\mathrm{AP}_{\max}+0.03]
+\prod_{j\in\mathcal{P}_{\mathrm{cal}}}\mathbb{1}[g_j(\theta)\geq0],
+\qquad \max_{\theta\in\Theta}A_{\mathrm{MA}}(\theta)=0.
+\label{eq:paper-morph-admission}
+\end{equation}
+The highest-AP row is not an admitted row because four preservation factors equal zero. Persisting the complete grid, rather than only the winner, proves that no alternate registered threshold satisfied the conjunction. It also blocks post hoc claims that another configuration would have passed without changing the experiment.
+
+The two protected surfaces were sealed before calibration to prevent outcome-dependent generation. Each contained 128 independent groups and two appearances per group across 16 conditions. Their private plans were generated by the operating-system cryptographic random-number generator and existed in plaintext only inside the encrypted archive. Public manifests retained counts, ciphertext hashes, code and model bindings, plan commitments, and overlap-proof summaries, but no seeds or reconstructible rows. Development and confirmation used distinct recipients and reciprocal commitments.
+
+This custody design corrected a pre-execution weakness. Early draft seed bases were public, which would have allowed anyone with the public renderer to reconstruct nominally protected cases despite archive encryption. The defect was found before any surface or calibration existed. Replacing those bases with private high-entropy plans was an admissible preregistration amendment because no outcome had been observed; the amended document hash became part of the executable closure. This is an example of pre-execution review improving scientific validity before evidence creation rather than explaining a defect afterward.
+
+Opening a surface requires an atomic exclusive burn. The protocol writes a permanent claim, marks the public seal spent, decrypts with the corresponding owner identity, revalidates internal plan and array commitments, and only then scores. A crash after burn consumes the entitlement and produces a negative-infrastructure record without a scientific result. Calibration null prevented the first burn, so both public seals still state sealed-unspent. Their continued existence does not authorize reuse by a later candidate because the plans and custody were bound to MorphAffinity's code and hypothesis.
+
+The 77 MB calibration report remains external because it contains all 432 by 64 rows and decisions. Repository evidence is deliberately compact: selected metrics and configuration, pass/fail clauses, execution states, surface digests, and external report and seal hashes. This satisfies two different needs. Full evidence remains available for authorized audit, while the source repository avoids treating a large derived report as code. The compact summary cannot be used to rerun selection or replace the authenticated full report.
+
+MorphAffinity demonstrates that topology repair and native-arm selection are necessary but not sufficient. It solved the exact coarse-split feasibility defect and produced the strongest observed calibration AP in this sequence. Its remaining failures point toward prediction of population risk rather than a broader threshold sweep. A successor might estimate per-arm AP and morphometry risk from image quality, arm agreement, boundary support, and ensemble uncertainty, but it must train on working data with group-disjoint cross-fitting and receive fresh protected surfaces. It may not learn from unopened generation-7 or generation-8 truth.
+
+The result also reinforces domain limits. Every number comes from controlled synthetic data with exact truth. A successful future selector could support a bounded statement about a fresh synthetic generation, but not flotation-plant accuracy, process causality, or physical-size validity. Those claims require licensed authentic images, per-bubble annotations, grouping, scale calibration, and a preregistered untouched test. Keeping that external gate open prevents a technically sophisticated synthetic pipeline from being mistaken for field validation.
+
+MorphAffinity is therefore a fully implemented, adversarially tested, terminal negative calibration study. It has executable code, a fixed method, encrypted evidence custody, a one-shot result, and compact provenance. It has no admitted development score, no confirmation score, no registry row, and no live upload option. Publication of the null is part of completeness: it records both the genuine AP and topology gains and the preservation failures that prohibit promotion.
+
+The calibration outcome also identifies what a successor must predict. The best row chose different native and repaired arms across cases, so no one decoder dominated every condition. A future router must estimate both recognition value and population risk from truth-free inputs while remaining conservative under disagreement. Image quality, predicted morphology, boundary-gradient support, pairwise mask agreement, and ensemble dispersion are plausible features. They are hypotheses only; they must be evaluated with group-disjoint cross-fitting on working data before any fresh surface is created.
+
+That successor cannot treat the N7 calibration as independent validation. The 64 cases and complete grid are now observed design evidence. They may motivate a new hypothesis or participate in explicitly declared training, but they cannot supply an admission score. Generations 7 and 8 remain candidate-owned and unopened. New protected development and confirmation plans must be independently generated and bound after the successor's code, feature schema, checkpoints, utility, fallback, and training record are frozen.
+
+The negative result is thus both narrow and productive. It rejects one fixed selective consensus policy without rejecting the demonstrated value of local affinities or Cellpose-guided grouping. It preserves the distinction between an oracle opportunity, a calibrated candidate, an admitted method, and a plant-validated measurement. Maintaining those layers is the central scientific contribution of the sequence: progress is measured by satisfied contracts, not by the largest available AP.
+
+Together, the four studies show a coherent narrowing rather than a sequence of leaderboard attempts. Exact global ownership fields failed at the mechanism gate. Local affinities passed their mechanism gate and improved AP but damaged morphometry. A two-arm selector was proven unable to meet the coarse-topology comparator. A mask-changing, four-arm selector repaired coarse topology and improved AP but still failed population and condition preservation. The observed lesson is that instance recognition, boundary placement, topology, and process-relevant morphology are distinct constraints. A later candidate must predict when each arm's population evidence is trustworthy, not merely which mask has the most plausible foreground or the highest expected AP.
+
+No result in this section establishes plant accuracy. All measurements come from the controlled synthetic harness, whose exact truth supports diagnosis but whose renderer cannot represent every camera, ore, reagent, illumination, motion, or operating regime. The protected surfaces provide fresh synthetic evidence, not domain transfer. Until licensed, calibrated, representative flotation-froth annotations clear the external gate, even a future synthetic confirmation pass would support only a bounded controlled claim. This limitation is part of the method result, not a publication caveat added after deployment.
 
 \section{Unified evidence protocol}
 \label{sec:paper-evidence-protocol}
