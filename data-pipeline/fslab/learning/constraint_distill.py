@@ -124,11 +124,13 @@ def _decode_affinity(
     right = foreground[:, :-1] & foreground[:, 1:] & (fields[1, :, :-1] >= affinity_threshold)
     if right.any():
         left_index, right_index = index[:, :-1][right], index[:, 1:][right]
-        rows.extend((left_index, right_index)); cols.extend((right_index, left_index))
+        rows.extend((left_index, right_index))
+        cols.extend((right_index, left_index))
     down = foreground[:-1] & foreground[1:] & (fields[2, :-1] >= affinity_threshold)
     if down.any():
         upper, lower = index[:-1][down], index[1:][down]
-        rows.extend((upper, lower)); cols.extend((lower, upper))
+        rows.extend((upper, lower))
+        cols.extend((lower, upper))
     if rows:
         row, column = np.concatenate(rows), np.concatenate(cols)
         graph = sparse.coo_matrix(
