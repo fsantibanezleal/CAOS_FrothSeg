@@ -1,0 +1,11 @@
+# ConstraintDistill adversarial validation
+
+| Requirement | Adversarial check | Gate |
+|---|---|---|
+| CD-001 | Attempt to pass truth to the inference decision and require a signature failure. | `research/frontier/constraint_distill/test_distiller.py::test_adversarial_inference_never_accepts_truth_or_metadata_and_fails_closed` |
+| CD-002 | Remove an arm or supply incomplete training evidence and require refusal. | `research/frontier/constraint_distill/test_distiller.py::test_adversarial_constraint_oracle_uses_only_training_indices_and_satisfies_fixed_margins` |
+| CD-003 | Change a frozen margin, architecture value, or retained report configuration and require refusal. | `research/frontier/constraint_distill/test_distiller.py::test_adversarial_frozen_configuration_rejects_post_result_tuning`, `research/frontier/constraint_distill/test_mechanism.py::test_adversarial_config_and_candidate_row_forgery_are_refused` |
+| CD-004 | Force disagreement, malformed output, invalid features, and fine-risk unanimity; require the exact fail-close or override. | `research/frontier/constraint_distill/test_distiller.py::test_adversarial_inference_never_accepts_truth_or_metadata_and_fails_closed` |
+| CD-005 | Substitute a candidate row while recomputing summaries and clauses; require retained-decision verification to detect it. | `research/frontier/constraint_distill/test_mechanism.py::test_adversarial_config_and_candidate_row_forgery_are_refused` |
+| CD-006 | Seal a null and request protected design; require refusal. Seal a consistent pass and authorize only the later protocol. | `research/frontier/constraint_distill/test_mechanism.py::test_adversarial_authenticated_null_refuses_protected_design_and_tampering`, `research/frontier/constraint_distill/test_mechanism.py::test_adversarial_only_complete_authenticated_pass_authorizes_protected_design` |
+

@@ -1,0 +1,11 @@
+# ConstraintDistill research admission
+
+| ID | Requirement | Executable gate |
+|---|---|---|
+| CD-001 | Inference SHALL receive only image and frozen-arm prediction features; truth, condition, identity, seeds, generator data, and protected metadata SHALL be absent. | `research/frontier/constraint_distill/test_distiller.py::test_adversarial_inference_never_accepts_truth_or_metadata_and_fails_closed` |
+| CD-002 | Every training oracle SHALL use only its outer training folds and SHALL apply the frozen boundary, d32, BSD, topology, and condition constraints. | `research/frontier/constraint_distill/test_distiller.py::test_adversarial_constraint_oracle_uses_only_training_indices_and_satisfies_fixed_margins` |
+| CD-003 | Architecture, optimizer, seeds, loss, margins, folds, and inference thresholds SHALL be immutable after the authenticated mechanism result. | `research/frontier/constraint_distill/test_distiller.py::test_adversarial_frozen_configuration_rejects_post_result_tuning`, `research/frontier/constraint_distill/test_mechanism.py::test_adversarial_config_and_candidate_row_forgery_are_refused` |
+| CD-004 | Arm selection SHALL require three-member agreement, except unanimous fine-risk override to Cellpose-SAM; malformed input, member disagreement, or arm failure SHALL close to N1. | `research/frontier/constraint_distill/test_distiller.py::test_adversarial_inference_never_accepts_truth_or_metadata_and_fails_closed` |
+| CD-005 | The mechanism report SHALL retain all 320 arm and candidate rows, member outputs, decisions, folds, group audits, code hashes, and working-cache identity, then recompute its verdict before sealing. | `research/frontier/constraint_distill/test_mechanism.py::test_adversarial_config_and_candidate_row_forgery_are_refused` |
+| CD-006 | A mechanism null SHALL prohibit protected design. A pass SHALL authorize only a separately frozen generation-9/10 protocol and SHALL not establish superiority. | `research/frontier/constraint_distill/test_mechanism.py::test_adversarial_authenticated_null_refuses_protected_design_and_tampering`, `research/frontier/constraint_distill/test_mechanism.py::test_adversarial_only_complete_authenticated_pass_authorizes_protected_design` |
+
