@@ -740,6 +740,37 @@ The full report retains all 432 configurations, 64 rows per configuration, nativ
 
 Those observations motivate a distinct later router, not a rerun. The 64 calibration cases are now observed design evidence, and generations 7 and 8 remain candidate-owned. Any successor must freeze its own features, training record, decision rule, and fallback before creating fresh protected development and confirmation plans.
 
+The reported oracle allocation is also bounded correctly. It demonstrates that the available arms contained a clause-satisfying allocation on these 64 cases, but it does not supply an executable selector because it used truth-derived outcomes. Conversely, the grid null does not prove that every possible truth-free policy must fail. It proves that the preregistered repair, features, ordered policy, and 432 threshold configurations failed their joint contract. This distinction preserves the useful mechanism finding without converting an unattainable oracle or a selected high-AP row into scientific admission.
+
+\subsection{ParetoRouter negative working-mechanism study}
+\label{sec:method-pareto-router}
+ParetoRouter tested whether observable image quality and disagreement among frozen predictions could recover the useful per-case partition that a truth-guided feasibility calculation had shown to exist. Its arms were native LamellaStar, official Cellpose-SAM, and the fixed containment-0.9 MorphAffinity repair. The router never modified a mask. It predicted six outcome quantities for every arm: AP, exact-boundary F, relative $d_{32}$ error, BSD distance, merges, and splits. It then selected the arm with the greatest preregistered utility, provided all three deterministic members agreed; disagreement, malformed features, non-finite outputs, or required-arm failure closed to LamellaStar.
+
+The allowed feature vector contained image quantiles, mean, variance, dark and glare fractions, gradient statistics, Laplacian focus, and entropy. Per-arm features described failure state, count, foreground fraction, predicted diameter quantiles, $d_{32}$, diameter coefficient of variation, and image-gradient support at predicted boundaries. Pairwise features described count and $d_{32}$ disagreement, foreground IoU, and boundary IoU. Truth masks and truth-derived metrics were training targets only. Sample, group, condition, generation, geometry, appearance, and generator identifiers were structurally absent from inference.
+
+The fixed utility for arm $a$ was
+\begin{equation}
+u_a=\widehat{\mathrm{AP}}_a+0.20\widehat F_{\partial,a}
+-1.50\widehat e_{32,a}-0.25\widehat W_{\mathrm{BSD},a}
+-0.003\widehat m_a-0.03\widehat s_a.
+\end{equation}
+Each multi-task member used two width-64 SiLU layers and predicted the six metrics for all three arms. Three seeds trained for 300 full-batch AdamW epochs in each of five folds. Input and target standardization used only the training folds. Group identifiers assigned folds by SHA-256 but never entered the features, so every one of the 320 working decisions was produced by models trained without that case's group.
+
+The out-of-fold mechanism selected LamellaStar for 132 cases, Cellpose-SAM for 61, and MorphAffinity for 127. Candidate mean AP was 0.670121875, compared with 0.575215625 for LamellaStar, 0.5099625 for Cellpose-SAM, and 0.63519375 for MorphAffinity. Exact-boundary F reached 0.770953125 and BSD distance 0.42018125. The AP, boundary, BSD, and both condition-floor clauses passed. These values show that the truth-free router learned substantial case structure without reading protected evidence.
+
+Admission remained conjunctive,
+\begin{equation}
+A_{\mathrm{PR}}=\mathbb{1}[\mathrm{AP}>\mathrm{AP}_{\max}+0.03]
+\prod_{j\in\{\partial,d32,BSD,m,s,c\}}\mathbb{1}[g_j\geq0].
+\end{equation}
+Relative $d_{32}$ error was 0.0335796875 against the better comparator floor 0.0298221875. Fine-froth mean merges were 50.25 against 49.35, and coarse-froth mean splits were 0.5 against 0.2. Those three preservation factors failed, so the terminal mechanism result was negative despite the large AP improvement. The failure demonstrates that predicting a weighted utility does not guarantee satisfaction of every hard population constraint, especially when small risk-prediction errors change a discrete arm choice.
+
+The result retained all 320 cases and all fifteen fold-specific members. The working archive, manifest, and seal bind source bytes, frozen-arm identities, feature schema, fold assignment, standardization, model states, member predictions, arm decisions, scored rows, and clause recomputation. No test, reserve, or protected generation was read. No generation-9 or generation-10 surface was designed or created because the working mechanism did not authorize that next protocol. Rerunning the fixed study is prohibited.
+
+ParetoRouter is therefore a complete negative working-mechanism study, not an accepted segmentation method. Its AP improvement is real within cross-fitted working evidence, but that evidence is not independent confirmation and the mandatory morphometry and topology clauses failed. The compact result retains the arm allocation, measurements, failed clauses, execution state, and external report digests. A successor must change the routing mechanism under a new preregistration and must still pass a complete working gate before protected evaluation. The companion product may explain the result in methodology and evidence material, but no registry row, live engine, or superiority statement follows.
+
+The failure is informative at the decision boundary. On a case-by-case basis, the router often found an arm with better overlap and boundary behavior, yet aggregate population quantities were sensitive to a small number of discrete selections. A future constrained policy must therefore estimate uncertainty around each hard risk, not only its expected value, and must reject to an arm that is demonstrably safe for the relevant constraint. That is a new hypothesis requiring new preregistration; the observed working outcomes cannot be recycled as independent validation.
+
 
 
 \begin{figure}[ht]

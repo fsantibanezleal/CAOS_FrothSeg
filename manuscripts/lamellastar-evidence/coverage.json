@@ -14,6 +14,7 @@
     "BS-5": "sec:paper-affinity-graph",
     "BS-6": "sec:paper-affinity-guard",
     "BS-7": "sec:paper-morph-affinity",
+    "BS-8": "sec:paper-pareto-router",
     "NC-1": "sec:paper-evidence-protocol"
   }
 }

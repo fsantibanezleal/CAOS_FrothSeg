@@ -604,7 +604,104 @@ That successor cannot treat the N7 calibration as independent validation. The 64
 
 The negative result is thus both narrow and productive. It rejects one fixed selective consensus policy without rejecting the demonstrated value of local affinities or Cellpose-guided grouping. It preserves the distinction between an oracle opportunity, a calibrated candidate, an admitted method, and a plant-validated measurement. Maintaining those layers is the central scientific contribution of the sequence: progress is measured by satisfied contracts, not by the largest available AP.
 
-Together, the four studies show a coherent narrowing rather than a sequence of leaderboard attempts. Exact global ownership fields failed at the mechanism gate. Local affinities passed their mechanism gate and improved AP but damaged morphometry. A two-arm selector was proven unable to meet the coarse-topology comparator. A mask-changing, four-arm selector repaired coarse topology and improved AP but still failed population and condition preservation. The observed lesson is that instance recognition, boundary placement, topology, and process-relevant morphology are distinct constraints. A later candidate must predict when each arm's population evidence is trustworthy, not merely which mask has the most plausible foreground or the highest expected AP.
+The oracle calculation must remain separate from the executable policy. Its clause-satisfying allocation proves only that the finite arm set contained a favorable per-case partition on the already observed calibration cases. Because that allocation was selected with truth-derived scores, it cannot be deployed and cannot estimate how often a truth-free selector would make the same decisions. The 432-configuration null makes the complementary claim: within the preregistered feature tests, ordering, fallbacks, and thresholds, no executable row met the full conjunction. It does not establish impossibility for every future router. Keeping these statements separate prevents both an unsupported inference from the oracle and an overgeneralization from the negative grid.
+
+The preservation failures also identify different error mechanisms. Excess fine-froth merges indicate that grouping evidence sometimes joined distinct small bubbles, whereas the elevated $d_{32}$ error and BSD distance show that the resulting population was distorted even when overlap improved. The condition-floor failure adds a distributional warning: a favorable global mean can hide a localized operating-regime loss. A successor must predict these risks explicitly and conservatively, with group-disjoint working evaluation, before it can justify any new protected surface.
+
+\section{ParetoRouter: cross-fitted selection improves AP but misses population floors}
+\label{sec:paper-pareto-router}
+MorphAffinity showed that no fixed threshold configuration could satisfy every calibration clause, yet a truth-guided allocation over native LamellaStar, native Cellpose-SAM, and the fixed MorphAffinity repair did satisfy the same clauses on calibration. That allocation selected 33, 15, and 16 cases respectively and reached AP 0.603125 with preserved boundary, $d_{32}$, BSD, merge, split, and condition measurements. Because it used truth, it was only an attainable upper bound. ParetoRouter tested the narrower executable hypothesis that observable image properties and prediction agreement could recover a safe arm allocation without truth, protected metadata, or a new segmentation decoder.
+
+The input contract separated permitted inference evidence from training-only supervision. Image features contained normalized intensity quantiles, mean, variance, dark and glare fractions, Sobel magnitude summaries, Laplacian focus, and entropy. Each arm contributed failure state, instance count, foreground fraction, predicted diameter quantiles, $d_{32}$, diameter coefficient of variation, and gradient support along its predicted boundaries. Each arm pair contributed relative count disagreement, relative $d_{32}$ disagreement, foreground IoU, and boundary IoU. Inference assembled these values as
+\begin{equation}
+\phi(x,\hat Y_1,\hat Y_2,\hat Y_3)=
+[\phi_I(x),\phi_A(\hat Y_1),\phi_A(\hat Y_2),\phi_A(\hat Y_3),
+\phi_P(1,2),\phi_P(1,3),\phi_P(2,3)].
+\label{eq:paper-router-features}
+\end{equation}
+Truth masks, truth-derived metrics, condition labels, sample identifiers, group identifiers, generation labels, geometry seeds, appearance seeds, and generator specifications were prohibited from this vector.
+
+The model predicted six outcomes for each arm: AP, exact-boundary F, relative $d_{32}$ error, BSD distance, merges, and splits. It used two width-64 hidden layers with SiLU activation and a linear multi-task output. Standardization was fitted on the training portion of each fold only,
+\begin{equation}
+\tilde\phi_j=\frac{\phi_j-\mu_{j,\mathrm{train}}}
+{\max(\sigma_{j,\mathrm{train}},10^{-6})},\qquad
+\tilde y_k=\frac{y_k-\bar y_{k,\mathrm{train}}}
+{\max(s_{k,\mathrm{train}},10^{-6})}.
+\label{eq:paper-router-standardization}
+\end{equation}
+This detail prevents the held-out fold from influencing scale, including through target dispersion. The inverse transform was applied before utility computation so that every coefficient retained the units fixed in the preregistration.
+
+For member $r$, arm $a$, and case $i$, the network returned
+\begin{equation}
+\hat{\mathbf q}^{(r)}_{ia}=
+(\widehat{\mathrm{AP}},\widehat F_{\partial},\widehat e_{32},
+\widehat W_{\mathrm{BSD}},\widehat m,\widehat s)^{(r)}_{ia}.
+\label{eq:paper-router-targets}
+\end{equation}
+The target metrics came from common scoring of the three frozen predictions on working cases. They were available for training but unavailable at selection time. The arms themselves were immutable: LamellaStar used its pinned ensemble and decoder, Cellpose-SAM used the official fine-tuned checkpoint and native runtime, and MorphAffinity used containment 0.9 with the fixed foreground-preserving repair. The router could choose among masks but could not modify one.
+
+Selection used a preregistered scalar utility,
+\begin{equation}
+u(\hat{\mathbf q})=\widehat{\mathrm{AP}}+0.20\widehat F_{\partial}
+-1.50\widehat e_{32}-0.25\widehat W_{\mathrm{BSD}}
+-0.003\widehat m-0.03\widehat s.
+\label{eq:paper-router-utility}
+\end{equation}
+The weights encode the intended preference for overlap and boundary evidence under penalties for morphometry, distribution, and topology risk. They were fixed before training. They are not a learned combined score and do not replace the independent admission clauses. Their role is to rank arms at inference when the true metrics are absent; final evaluation still checks every observable separately.
+
+Five deterministic folds were assigned by hashing latent group identity. If $g_i$ is the group for case $i$, its fold was
+\begin{equation}
+f(i)=\operatorname{int}(\operatorname{SHA256}(g_i))\bmod 5.
+\label{eq:paper-router-fold}
+\end{equation}
+All appearances from one group stayed in the same fold. Group identity was used only for this partition and never entered model features. For each fold, three members with seeds 2027010801, 2027010802, and 2027010803 trained for 300 full-batch AdamW epochs at learning rate 0.002 and weight decay 0.0001. A case was routed only by members trained without its group, yielding deterministic group-out-of-fold predictions for all 320 working cases.
+
+The member-consensus rule was deliberately conservative,
+\begin{equation}
+\hat a_i=
+\begin{cases}
+a, & \arg\max_b u(\hat{\mathbf q}^{(1)}_{ib})
+=\arg\max_b u(\hat{\mathbf q}^{(2)}_{ib})
+=\arg\max_b u(\hat{\mathbf q}^{(3)}_{ib})=a,\\
+\text{LamellaStar}, & \text{otherwise}.
+\end{cases}
+\label{eq:paper-router-consensus}
+\end{equation}
+Malformed feature vectors, non-finite predictions, or required-arm inference failures also closed to LamellaStar. Every selected mask remained in the common failure accounting, so model uncertainty could not improve a mean by dropping a difficult case.
+
+The cross-fitted study selected LamellaStar for 132 cases, Cellpose-SAM for 61, and MorphAffinity for 127. Mean AP reached 0.670121875, exceeding LamellaStar at 0.575215625, Cellpose-SAM at 0.5099625, and the same working MorphAffinity arm at 0.63519375. Exact-boundary F was 0.770953125 and BSD distance was 0.42018125. The AP margin, boundary, BSD, and both condition-floor clauses passed. These results establish that observable evidence captured substantial variation in which frozen arm matched truth best, even under group-disjoint prediction.
+
+The hard preservation gate remained conjunctive,
+\begin{equation}
+A_{\mathrm{PR}}=\mathbb{1}[\mathrm{AP}>\mathrm{AP}_{\max}+0.03]
+\mathbb{1}[F_{\partial}\geq F_{\partial,\max}]
+\mathbb{1}[e_{32}\leq e_{32,\min}]
+\mathbb{1}[W_{\mathrm{BSD}}\leq W_{\mathrm{BSD},\min}]
+\mathbb{1}[m\leq m_{\min}]\mathbb{1}[s\leq s_{\min}]
+\mathbb{1}[c\geq-0.05].
+\label{eq:paper-router-admission}
+\end{equation}
+Relative $d_{32}$ error was 0.0335796875 against the better comparator floor 0.0298221875. Fine-froth mean merges were 50.25 against 49.35, and coarse-froth mean splits were 0.5 against 0.2. Three factors were therefore zero. The large AP gain could not override those failures.
+
+The result explains a limitation of scalar routing utility. A weighted predictor can prefer an arm whose anticipated AP benefit outweighs a small anticipated risk penalty, while the scientific contract treats any population-floor violation as disqualifying. Regression error near a hard threshold compounds this mismatch: a small underprediction of split or merge risk can change a discrete arm choice and affect the aggregate constraint. The member-consensus fallback reduces epistemic instability but does not guarantee that unanimous members are calibrated at the preservation boundary.
+
+Cross-fitting strengthens the mechanism result without turning it into independent confirmation. Each decision was made out of group, preventing one geometry's paired appearance from training and scoring the same fold. All 320 train, validation, and calibration cases were nevertheless part of method development. Their outcomes are now observed, and the terminal report cannot be rerun or used as protected evidence. The study asks whether a router mechanism is plausible enough to justify a fresh protocol; it does not authorize a product claim from working data.
+
+No protected surface was created. The preregistration explicitly required a complete working-mechanism pass before designing generation 9 or generation 10. Because the mechanism failed, there is no age identity, encrypted plan, access claim, development result, confirmation result, test read, or reserve read for ParetoRouter. N7 generations 7 and 8 remain sealed and were neither opened nor inspected for overlap. The absence of new protected artifacts is the correct terminal state, not a missing implementation step.
+
+The external working report binds the 320-case archive, feature schema, arm releases, fold assignments, training-only target construction, standardization parameters, fifteen trained members, member predictions, decisions, selected masks, metric rows, and recomputed clauses. The repository compact result records the arm allocation, primary measurements, comparator floors, passed and failed clauses, execution boundary, artifact digests, and external report and seal hashes. This makes the negative result auditable without committing the heavy working archive or presenting it as a model release.
+
+ParetoRouter is not a lightweight upload engine. Producing its three arms requires the LamellaStar ensemble, official Cellpose-SAM, AffinityGraph-derived MorphAffinity repair, feature extraction, and fifteen fold-specific models during cross-fitted study. A later frozen deployment router could be smaller, but it would still depend on the same base predictions and would require output-parity and scientific admission. The current model collection exists only as working mechanism evidence and has no registry row or web control.
+
+The next research question is narrower than simply training another router. A successor must respect hard preservation risk during learning or selection rather than encode it only through a scalar penalty. Constrained arm choice, calibrated upper confidence bounds for risk, or a reject option tied to an actually safe arm are possible directions, but their attainable set must first be checked against the same comparators. Any change defines a new candidate with a new terminal working result. It cannot retune utility weights against ParetoRouter's observed failures and keep the same identity.
+
+As with every result in this study, the domain claim remains controlled synthetic evidence. The group-disjoint design limits leakage among rendered appearances, but it does not reproduce plant cameras, reagents, ore conditions, scale calibration, or operating dynamics. Even a future protected synthetic pass would not establish field accuracy or process causality. Licensed representative froth images, physical calibration, independent per-bubble review, and a preregistered authentic test remain necessary.
+
+ParetoRouter therefore contributes a fully implemented negative selection study. It demonstrates that truth-free cross-fitted routing can improve AP, boundary evidence, BSD distance, and condition stability across frozen arms, while also demonstrating that those gains do not guarantee preservation of $d_{32}$, fine merges, or coarse splits. Publishing both sides of that result prevents the AP improvement from being mistaken for admission and gives the next method a precise set of unresolved constraints.
+
+The arm allocation further rules out a simple interpretation that the router merely copied the strongest average comparator. It selected each of the three arms many times, including Cellpose-SAM on 61 cases despite its lower global AP, which is consistent with heterogeneous local competence. The terminal failure instead arises from the difference between optimizing expected weighted utility and enforcing aggregate hard limits. Any successor must make that difference explicit, for example through calibrated risk bounds or a rejection rule whose fallback satisfies the relevant population constraint. Such a mechanism would be a new candidate and would require its own untouched working result.
+
+Together, the five studies show a coherent narrowing rather than a sequence of leaderboard attempts. Exact global ownership fields failed at the mechanism gate. Local affinities passed their mechanism gate and improved AP but damaged morphometry. A two-arm selector was proven unable to meet the coarse-topology comparator. A mask-changing, four-arm selector repaired coarse topology and improved AP but still failed population and condition preservation. Group-cross-fitted routing improved AP further but missed three hard population floors. The observed lesson is that instance recognition, boundary placement, topology, and process-relevant morphology are distinct constraints. A later candidate must predict when each arm's population evidence is trustworthy, not merely which mask has the most plausible foreground or the highest expected AP.
 
 No result in this section establishes plant accuracy. All measurements come from the controlled synthetic harness, whose exact truth supports diagnosis but whose renderer cannot represent every camera, ore, reagent, illumination, motion, or operating regime. The protected surfaces provide fresh synthetic evidence, not domain transfer. Until licensed, calibrated, representative flotation-froth annotations clear the external gate, even a future synthetic confirmation pass would support only a bounded controlled claim. This limitation is part of the method result, not a publication caveat added after deployment.
 
