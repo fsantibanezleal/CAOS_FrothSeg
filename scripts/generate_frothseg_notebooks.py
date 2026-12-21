@@ -127,7 +127,7 @@ LESSONS = [
         "calls": [2, 3, 4, 5, 6],
         "answer_method": "LamellaStar",
         "figure_files": [None, None, None],
-        "beyond": ["BS-1"],
+        "beyond": [f"BS-{index}" for index in range(1, 10)],
     },
 ]
 
@@ -807,7 +807,7 @@ def write_coverage() -> None:
     level4 = f"{TOPIC}/04-lamellastar-evidence.ipynb"
     methods = {f"C{i}": [level2, level3] for i in range(1, 8)}
     methods.update({f"L{i}": [level3] for i in range(1, 8)})
-    methods["BS-1"] = [level4]
+    methods.update({f"BS-{index}": [level4] for index in range(1, 10)})
     coverage = {
         "methods": methods,
         "contracts": {
