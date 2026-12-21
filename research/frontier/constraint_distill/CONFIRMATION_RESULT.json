@@ -1,0 +1,68 @@
+{
+  "schema": "frothseg.constraint-distill-compact-confirmation/v1",
+  "candidate": "ConstraintDistill",
+  "state": "confirmed-synthetic-result",
+  "passed": true,
+  "surface": {
+    "generation": 12,
+    "cases": 256,
+    "groups": 128,
+    "conditions": 16,
+    "permanently_spent": true,
+    "access_claimed_once": true
+  },
+  "summaries": {
+    "candidate": {
+      "mean_ap": 0.604515625,
+      "mean_exact_boundary_fscore": 0.70617109375,
+      "mean_d32_relative_error": 0.026446484375,
+      "mean_bsd_wasserstein": 0.4048515625,
+      "fine_froth_mean_merges": 46.375,
+      "coarse_froth_mean_splits": 0.3125,
+      "failure_count": 0
+    },
+    "n1": {
+      "mean_ap": 0.5291171875,
+      "mean_exact_boundary_fscore": 0.623284765625,
+      "mean_d32_relative_error": 0.031703515625,
+      "mean_bsd_wasserstein": 0.7865390625,
+      "fine_froth_mean_merges": 61.5625,
+      "coarse_froth_mean_splits": 5.1875,
+      "failure_count": 0
+    },
+    "cellpose_sam": {
+      "mean_ap": 0.51358984375,
+      "mean_exact_boundary_fscore": 0.594646484375,
+      "mean_d32_relative_error": 0.03879375,
+      "mean_bsd_wasserstein": 0.60021484375,
+      "fine_froth_mean_merges": 46.375,
+      "coarse_froth_mean_splits": 0.3125,
+      "failure_count": 0
+    }
+  },
+  "paired_intervals": {
+    "n1": {
+      "mean_delta": 0.0753984375,
+      "lower_95": 0.06958203125,
+      "upper_95": 0.08127744140625,
+      "resamples": 10000,
+      "seed": 2027010905
+    },
+    "cellpose_sam": {
+      "mean_delta": 0.09092578125,
+      "lower_95": 0.08465615234375,
+      "upper_95": 0.0974689453125,
+      "resamples": 10000,
+      "seed": 2027010905
+    }
+  },
+  "all_preservation_and_condition_clauses_passed": true,
+  "interpretation": "Confirmed on two independent synthetic generations. No plant-accuracy claim is permitted without accepted real froth evidence.",
+  "external_evidence": {
+    "result_bytes": 1280467,
+    "result_sha256": "ee4d5f0ac95fd18e0838d01baa85c346c3b2058dd7da53ef6e2008b82e36aef2",
+    "result_seal_sha256": "2b8ccc1f1e5c2e625486ddbc1852902590e84f6e15aec95f42fbb0fdfcd65b38",
+    "access_sha256": "548f99b230171758f209bad4fea27d278b54bed1f8d30acb61cc8f4b67ce59c5",
+    "surface_seal_sha256": "f3ec5d11cb184df203ab4dedce72fe5f7683503f253180806b90f5988597aac5"
+  }
+}

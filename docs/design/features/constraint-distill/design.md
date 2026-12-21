@@ -22,3 +22,7 @@ The first authenticated execution retained all 320 cases and passed every workin
 
 Generation 11 was permanently spent and opened once after the corrected CPU-only custody verification passed. ConstraintDistill reached AP 0.59634375 against N1 at 0.521578125 and Cellpose-SAM at 0.5086796875. The paired 95 percent lower bounds were 0.0692419921875 and 0.0822890625. All boundary, d32, BSD, fine-merge, coarse-split, condition-retention, and condition-floor clauses passed. Generation 12 remains sealed-unspent; the development result is not yet confirmation and does not authorize registry or web promotion by itself.
 
+## Independent confirmation result
+
+Generation 12 was permanently spent and opened once only after development passed. ConstraintDistill reached AP 0.604515625 against N1 at 0.5291171875 and Cellpose-SAM at 0.51358984375. The paired 95 percent lower bounds were 0.06958203125 against N1 and 0.08465615234375 against Cellpose-SAM, above the registered zero and 0.011828125 thresholds. All boundary, d32, BSD, fine-merge, coarse-split, condition-retention, and condition-floor clauses passed. This confirms the proposal on two independent synthetic generations. It does not establish plant accuracy because accepted real froth evidence remains absent.
+

@@ -9,5 +9,6 @@
 - [x] Retain generation 9 and 10 as sealed-unspent aborted evidence after the pre-burn smoke found a CUDA-order defect.
 - [x] Create and seal independent generation 11 and generation 12 surfaces with distinct new owner identities.
 - [x] Run generation-11 development once and retain its complete passing evidence.
-- [ ] Run confirmation once after the authenticated development pass.
+- [x] Run generation-12 confirmation once and retain its complete passing evidence.
+- [ ] Promote the confirmed implementation vertically into the production registry, offline benchmark, replay artifacts, documentation, and notebooks.
 
