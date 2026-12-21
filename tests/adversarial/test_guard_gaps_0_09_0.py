@@ -93,8 +93,12 @@ def declare_binary(repo: Path, glob: str, rel: str, payload: bytes) -> None:
             "missing: the planted binary is unavailable | fixture:plant | bytes | "
             "tests/adversarial/test_guard_gaps_0_09_0.py | real |\n"
         )
-        assert "\n\n## History" in text
-        text = text.replace("\n\n## History", f"\n{row}\n## History", 1)
+        # Append to the contract table itself.  FrothSeg has a research-slot
+        # table between the contracts and history, so using History as the
+        # anchor would append this row to the wrong Markdown table.
+        marker = "\n\n## Planned research slots" if "\n\n## Planned research slots" in text else "\n\n## History"
+        assert marker in text
+        text = text.replace(marker, f"\n{row}{marker}", 1)
         catalog.write_text(text, encoding="utf-8")
     else:
         set_cell(repo, CATALOG, DOCUMENT_ROW, DOCUMENTS, glob)

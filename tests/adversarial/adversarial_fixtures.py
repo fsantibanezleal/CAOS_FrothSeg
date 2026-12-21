@@ -58,7 +58,18 @@ def sdd_repo(tmp_path: Path) -> Path:
     return add_schema(make_tree(tmp_path / "repo", *SDD_INPUTS))
 
 
-DOC_INPUTS = ("scripts/check_documents.py", "scripts/check_contracts.py", "tests/contracts/contract_schemas.py", "docs/contracts", "data", "models")
+DOC_INPUTS = (
+    "scripts/check_documents.py",
+    "scripts/check_contracts.py",
+    "tests/contracts/contract_schemas.py",
+    "docs/contracts",
+    # The document guard parses JSON against schemas and only checks that a
+    # non-JSON document's catalog row names a contract test.  Keep the real
+    # JSON corpus in this focused fixture; copying every checkpoint made each
+    # plant duplicate more than 1 GiB without adding an assertion.
+    "data/derived/**/*.json",
+    "models/**/*.json",
+)
 
 
 @pytest.fixture
