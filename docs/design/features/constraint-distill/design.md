@@ -14,3 +14,7 @@ The architecture and margins were selected through exploratory analysis on the c
 
 The constraint oracle can be infeasible on a training fold; this terminates the candidate rather than relaxing a clause. The distiller can fail to generalize the oracle allocation; all eight mechanism clauses then remain visible. A fine-risk override can preserve merges while losing AP or d32. Member disagreement can overuse N1. Any of those is a valid negative result and cannot be repaired after reading protected evidence.
 
+## Executed mechanism result
+
+The first authenticated execution retained all 320 cases and passed every working-mechanism clause. ConstraintDistill selected N1 for 159 cases, Cellpose-SAM for 81, and MorphAffinity for 80. Mean AP was 0.650009375, exact-boundary F was 0.7421546875, d32 relative error was 0.0279596875, BSD distance was 0.43609375, fine-froth merges were 49.35, and coarse-froth splits were 0.3. This result is exploratory because the design was selected on the same working matrix. It authorizes protected-protocol implementation only; it is not a superiority result and does not promote the method to the product registry or website.
+
