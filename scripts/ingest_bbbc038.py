@@ -1,11 +1,12 @@
 """Ingest BBBC038v1 (Data Science Bowl 2018) as the real adjacent-domain source.
 
-Why this dataset exists in a froth repository: as of 2026-07-28 there is no openly licensed,
-real, per-bubble-annotated froth dataset anywhere public (see CAOS_MANAGE
-`wip/frothseg/real-data-source-search-2026-07-28.md`). Every method in the ladder had therefore
-only ever been measured on the in-repo synthetic generator, which leaves one large doubt open:
-does any of it survive contact with real photographs, or is the whole comparison an artefact of
-one generator's statistics?
+Why this dataset exists in a froth repository: the 2026-12-20 source refresh found openly
+licensed real froth images, but no candidate yet satisfies the held-out instance contract.
+Magotteaux lacks per-bubble masks and physical calibration; the reviewed Roboflow candidates
+lack one or more of immutable export, provenance, grouping, calibration, and independent review.
+Every accepted scored method had therefore only been measured on the in-repo synthetic generator,
+which leaves one large doubt open: does any of it survive contact with real photographs, or is the
+whole comparison an artefact of one generator's statistics?
 
 BBBC038 answers exactly that question and no other. It is real microscopy of densely touching,
 roughly convex objects whose boundaries are the only separating evidence, with per-object

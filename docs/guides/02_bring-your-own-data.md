@@ -2,12 +2,13 @@
 
 Bring-your-own data is one input route into the full product, not the whole
 product.
-FrothSeg does not commit third-party real images, and as of 2026-07-28 there is no
-openly licensed public froth instance dataset to point at either (see
-`manifests/source-registry.json`, `froth_source_search`). Site data is the realistic
-source and it is normally private. It enters through the governed offline contract
-below; an ad-hoc upload remains a bounded qualitative path. The door is **CONTRACT 1**,
-the image gate.
+FrothSeg does not commit third-party real images. Openly licensed public froth imagery
+now exists, but the reviewed sources are not accepted held-out instance datasets (see
+`manifests/source-registry.json`, `froth_source_search`). Magotteaux lacks per-bubble masks
+and physical scale; the Roboflow candidates lack one or more of immutable export,
+provenance, grouping, scale, and independent review. Site data remains the most direct
+governed source. It enters through the offline contract below; an ad-hoc upload remains a
+bounded qualitative path. The door is **CONTRACT 1**, the image gate.
 
 ## What this is, and what it is not
 
@@ -22,10 +23,11 @@ the image gate.
 
 ## Register your own annotated frames
 
-There is no public froth dataset to fetch. The route to a real held-out lane is your own
-frames, annotated once, and that is a better route than a public one: the camera is known,
-the scale is real and measurable, and the licence is yours, so nothing downstream inherits
-a restriction. Fifty to a hundred frames from a single cell is enough to start.
+No reviewed public candidate can yet be fetched directly into the scored lane. The route to
+a real held-out lane remains your own frames, annotated once: the camera is known, the scale
+is measurable, and the licence is controlled. Fifty to a hundred frames from a single cell
+is enough to start. Public candidates may enter later only after their exact blocked fields
+in the source registry are resolved.
 
 Export the annotations as COCO instance segmentation, then create a
 `frothseg.real-metadata/v1` JSON overlay keyed by `file_name`. Every row must provide a
