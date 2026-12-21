@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 
 
-EXPECTED_METHODS = 15
+EXPECTED_METHODS = 16
 EXPECTED_TEST_SAMPLES = 64
 EXPECTED_CELLS = EXPECTED_METHODS * EXPECTED_TEST_SAMPLES
 EXPECTED_CASES = 13
@@ -19,6 +19,7 @@ EXPECTED_FRAMES = 8
 EXPECTED_PREDICTION_FRAMES = EXPECTED_METHODS * EXPECTED_SEQUENCES * EXPECTED_FRAMES
 MODEL_RECORDS = (
     "cellpose-sam-cpsam-v2",
+    "constraint-distill-v1",
     "deep-marker-watershed-v1",
     "gc-fsegnet-v1",
     "lamellastar-v1",

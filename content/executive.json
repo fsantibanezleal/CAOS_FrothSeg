@@ -10,7 +10,7 @@
   "headline_figures": [
     {
       "heading": { "en": "Compared approaches", "es": "Enfoques comparados" },
-      "value": { "en": "15", "es": "15" },
+      "value": { "en": "16", "es": "16" },
       "unit": { "en": "implemented segmentation methods in one controlled benchmark", "es": "metodos de segmentacion implementados en un banco controlado" },
       "source": "frothseg-evidence"
     },
@@ -79,8 +79,8 @@
       },
       {
         "heading": { "en": "Controlled leader", "es": "Lider controlado" },
-        "value": { "en": "0.510", "es": "0,510" },
-        "unit": { "en": "mean average precision for Cellpose-SAM on the synthetic held-out set", "es": "precision promedio media de Cellpose-SAM en el conjunto sintetico reservado" },
+        "value": { "en": "0.596", "es": "0,596" },
+        "unit": { "en": "mean average precision for ConstraintDistill on the synthetic held-out set", "es": "precision promedio media de ConstraintDistill en el conjunto sintetico reservado" },
         "source": "frothseg-evidence"
       }
     ],
@@ -214,7 +214,7 @@
     ],
     "status": {
       "heading": { "en": "Best controlled result", "es": "Mejor resultado controlado" },
-      "value": { "en": "0.510", "es": "0,510" },
+      "value": { "en": "0.596", "es": "0,596" },
       "unit": { "en": "mean average precision on 64 synthetic held-out cases", "es": "precision promedio media en 64 casos sinteticos reservados" },
       "date": { "en": "December 2026", "es": "diciembre de 2026" },
       "source": "frothseg-evidence"
